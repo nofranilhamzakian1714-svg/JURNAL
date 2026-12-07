@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NOIR TRADING JOURNAL — Multi-Account Liquid Glass</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #08090C;
+      --border-specular: rgba(255, 255, 255, 0.26);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.08) 0%, transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(255, 255, 255, 0.055) 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, rgba(255, 255, 255, 0.045) 0%, transparent 45%);
+    }
+
+    /* High-contrast STRONG/NOIR Serif exclusively for hero title & balance */
+    .font-noir-display {
+      font-family: 'Playfair Display', 'Bodoni Moda', Georgia, serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Liquid Glass Container */
+    .liquid-card {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.028) 48%,
+        rgba(255, 255, 255, 0.055) 100%
+      );
+      backdrop-filter: blur(26px) saturate(135%);
+      -webkit-backdrop-filter: blur(26px) saturate(135%);
+      border: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-specular);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 20px 44px -14px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.04);
+      border-radius: 26px;
+    }
+
+    .liquid-subcard {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.062) 0%, rgba(255, 255, 255, 0.022) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 10px 26px -10px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+    }
+
+    /* Liquid Glass Inputs */
+    .liquid-input {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(10, 11, 15, 0.88) 0%, rgba(22, 24, 30, 0.8) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.65),
+        0 1px 0 rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s ease;
+      color-scheme: dark;
+    }
+
+    .liquid-input:focus {
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 0 0 3px rgba(255, 255, 255, 0.1),
+        inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+
+    .liquid-input::placeholder {
+      color: rgba(148, 163, 184, 0.45);
+      font-weight: 400;
+    }
+
+    /* Liquid Glass Pill Buttons */
+    .glass-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.095) 0%,
+        rgba(255, 255, 255, 0.032) 55%,
+        rgba(255, 255, 255, 0.072) 100%
+      );
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 6px 16px -4px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      color: #cbd5e1;
+      border-radius: 9999px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-pill:hover {
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.065) 55%,
+        rgba(255, 255, 255, 0.13) 100%
+      );
+      border-color: rgba(255, 255, 255, 0.34);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .glass-pill:active {
+      transform: scale(0.97);
+    }
+
+    /* Active Metallic Silver Liquid Glass Pill */
+    .glass-pill-active {
+      background: linear-gradient(
+        155deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(226, 232, 240, 0.86) 52%,
+        rgba(255, 255, 255, 0.95) 100%
+      ) !important;
+      color: #08090C !important;
+      border: 1px solid #ffffff !important;
+      box-shadow:
+        0 8px 24px -4px rgba(255, 255, 255, 0.28),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(15, 23, 42, 0.18) !important;
+      font-weight: 700 !important;
+    }
+
+    /* Custom Monochrome Liquid Glass Dropdown Menu */
+    .glass-dropdown-panel {
+      background: linear-gradient(
+        165deg,
+        rgba(20, 22, 28, 0.96) 0%,
+        rgba(10, 11, 15, 0.98) 100%
+      );
+      backdrop-filter: blur(32px) saturate(140%);
+      -webkit-backdrop-filter: blur(32px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      border-radius: 20px;
+    }
+
+    .glass-option-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .glass-option-item:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+    }
+
+    .glass-option-item.selected {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-white selection:text-black">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-[92vw]"></div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 pb-16 space-y-5">
+
+    <!-- Top Header & Account Bar -->
+    <header class="liquid-card p-4 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-[10px] tracking-[0.2em] uppercase text-slate-300 font-semibold mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            NOIR LEDGER // MT5 &amp; TRADINGVIEW
+          </div>
+          <h1 class="font-noir-display text-2xl sm:text-4xl tracking-tight text-white uppercase leading-none">
+            TRADING JOURNAL
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <!-- Custom Liquid Glass Account Dropdown -->
+          <div class="relative" id="account-dropdown-wrapper">
+            <button type="button" onclick="toggleAccountDropdown()" id="account-dropdown-btn"
+              class="glass-pill px-4 py-2.5 text-xs sm:text-sm min-w-[168px] justify-between">
+              <span class="flex items-center gap-2 truncate">
+                <span class="w-2 h-2 rounded-full bg-white/80"></span>
+                <span id="active-account-label" class="truncate">Akun Utama (USD)</span>
+              </span>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <div id="account-dropdown-menu" class="hidden absolute left-0 sm:right-0 sm:left-auto mt-2 w-64 glass-dropdown-panel p-2 z-40">
+              <div class="px-2.5 py-1.5 text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Pilih Akun Trading</div>
+              <div id="account-dropdown-list" class="space-y-1 max-h-56 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="openNewAccountModal()" class="glass-pill px-3.5 py-2.5 text-xs sm:text-sm">
+            <span>+ Akun Baru</span>
+          </button>
+
+          <!-- Direct Google Sheets Open & Login Buttons -->
+          <a id="header-open-sheet-btn"
+             href="https://docs.google.com/spreadsheets/d/1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ/edit"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-pill glass-pill-active px-3.5 py-2.5 text-xs sm:text-sm">
+            <span>Buka Sheet ↗</span>
+          </a>
+
+          <a id="header-login-sheet-btn"
+             href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ%2Fedit"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-pill px-3.5 py-2.5 text-xs sm:text-sm">
+            <svg class="w-3.5 h-3.5 text-slate-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+            </svg>
+            <span>Login Google Sheet</span>
+          </a>
+
+          <button type="button" onclick="openSheetsModal()" class="glass-pill px-3.5 py-2.5 text-xs sm:text-sm">
+            <span id="sheets-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span>Sheets</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Balance & Overall Deposit Control -->
+      <div class="mt-5 pt-5 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        <div class="lg:col-span-6 space-y-1">
+          <div class="text-[11px] uppercase tracking-[0.16em] text-slate-400 font-semibold">
+            SALDO BERJALAN (<span id="hero-account-name">AKUN UTAMA</span>)
+          </div>
+          <div id="hero-balance" class="font-noir-display text-3xl sm:text-5xl text-white tracking-tight break-words">
+            0 USD
+          </div>
+          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-400">
+            <span>Deposit Awal: <strong id="hero-deposit-display" class="text-slate-200">0 USD</strong></span>
+            <span>•</span>
+            <span>Net P&amp;L: <strong id="hero-net-pnl" class="text-slate-200">0 USD</strong></span>
+          </div>
+        </div>
+
+        <!-- Single Overall Deposit Card -->
+        <div class="lg:col-span-6 liquid-subcard p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-slate-300 font-semibold">Deposit Keseluruhan Akun</span>
+            <span id="currency-scale-hint" class="text-[11px] text-slate-400">100 pip (0.01) = 10 USD</span>
+          </div>
+
+          <!-- Currency Selector Pills -->
+          <div class="grid grid-cols-4 gap-2" id="deposit-currency-pills">
+            <button type="button" onclick="selectAccountCurrency('USD')" data-cur="USD" class="glass-pill py-2 text-xs">USD</button>
+            <button type="button" onclick="selectAccountCurrency('USC')" data-cur="USC" class="glass-pill py-2 text-xs">USC</button>
+            <button type="button" onclick="selectAccountCurrency('IDR')" data-cur="IDR" class="glass-pill py-2 text-xs">IDR</button>
+            <button type="button" onclick="selectAccountCurrency('IDC')" data-cur="IDC" class="glass-pill py-2 text-xs">IDC</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="flex-1">
+              <input type="text" inputmode="decimal" id="overall-deposit-input" placeholder="Nominal deposit..." class="liquid-input text-sm" />
+            </div>
+            <div id="idr-rate-wrapper" class="hidden sm:w-40">
+              <input type="text" inputmode="decimal" id="usd-idr-rate-input" placeholder="Kurs 1 USD (16000)" class="liquid-input text-sm" title="Kurs 1 USD ke IDR" />
+            </div>
+            <button type="button" onclick="saveOverallDeposit()" class="glass-pill glass-pill-active px-5 py-2.5 text-xs sm:text-sm shrink-0">
+              Simpan Deposit
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI Metrics Grid -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Return (%)</div>
+        <div id="kpi-return" class="text-lg sm:text-xl font-bold text-white mt-1">0%</div>
+        <div class="text-[11px] text-slate-500 mt-0.5">Dari deposit</div>
+      </div>
+
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Win Rate</div>
+        <div id="kpi-winrate" class="text-lg sm:text-xl font-bold text-white mt-1">0%</div>
+        <div id="kpi-wl-count" class="text-[11px] text-slate-500 mt-0.5">0W / 0L</div>
+      </div>
+
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Profit Factor</div>
+        <div id="kpi-pf" class="text-lg sm:text-xl font-bold text-white mt-1">0.00</div>
+        <div id="kpi-wl-ratio" class="text-[11px] text-slate-500 mt-0.5">Gross W / L</div>
+      </div>
+
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Expectancy</div>
+        <div id="kpi-expectancy" class="text-lg sm:text-xl font-bold text-white mt-1">0 USD</div>
+        <div id="kpi-avg-r" class="text-[11px] text-slate-500 mt-0.5">Avg R: 0R</div>
+      </div>
+
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Max Drawdown</div>
+        <div id="kpi-dd" class="text-lg sm:text-xl font-bold text-white mt-1">0%</div>
+        <div id="kpi-dd-val" class="text-[11px] text-slate-500 mt-0.5">0 USD</div>
+      </div>
+
+      <div class="liquid-subcard p-3.5 sm:p-4">
+        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total Trade</div>
+        <div id="kpi-total-trades" class="text-lg sm:text-xl font-bold text-white mt-1">0</div>
+        <div id="kpi-best-session" class="text-[11px] text-slate-500 mt-0.5">Sesi: -</div>
+      </div>
+    </section>
+
+    <!-- Main Content: Trade Input Form & Equity Chart -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Left: Fast Trade Entry Form -->
+      <section class="lg:col-span-7 liquid-card p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">Catat Eksekusi Trade</h2>
+            <p class="text-xs text-slate-400">Otomatis hitung R:R, P&amp;L sesuai satuan akun, dan sinkron ke Google Sheets.</p>
+          </div>
+          <button type="button" onclick="resetTradeForm()" class="glass-pill px-3 py-1.5 text-xs">Reset</button>
+        </div>
+
+        <!-- Row 1: Date & Custom Liquid Glass Pair Dropdown -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Tanggal Trade</label>
+            <input type="date" id="trade-date" class="liquid-input" />
+          </div>
+
+          <div class="relative" id="pair-dropdown-wrapper">
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Pair / Aset (MT5 &amp; TradingView)</label>
+            <button type="button" onclick="togglePairDropdown()" id="pair-dropdown-btn"
+              class="liquid-input flex items-center justify-between text-left cursor-pointer">
+              <span id="selected-pair-label" class="font-bold text-white">XAUUSD</span>
+              <span class="flex items-center gap-2">
+                <span id="selected-pair-category" class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">Metal</span>
+                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Custom Liquid Glass Searchable Pair Dropdown -->
+            <div id="pair-dropdown-menu" class="hidden absolute left-0 right-0 mt-2 glass-dropdown-panel p-2.5 z-40">
+              <input type="text" id="pair-search-input" oninput="filterPairs(this.value)"
+                placeholder="Cari pair (XAUUSD, EURUSD, NAS100, BTCUSD)..."
+                class="liquid-input text-xs py-2 px-3 mb-2" />
+              <div id="pair-dropdown-list" class="max-h-60 overflow-y-auto space-y-1 pr-0.5"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Direction & Market Session (Responsive so mobile never clips) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Arah Posisi</label>
+            <div class="grid grid-cols-2 gap-2" id="direction-pills">
+              <button type="button" onclick="selectDirection('Buy')" data-dir="Buy" class="glass-pill py-2.5 px-3 text-xs">
+                BUY / LONG
+              </button>
+              <button type="button" onclick="selectDirection('Sell')" data-dir="Sell" class="glass-pill py-2.5 px-3 text-xs">
+                SELL / SHORT
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Sesi Market</label>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="session-pills">
+              <button type="button" onclick="selectSession('Asia')" data-ses="Asia" class="glass-pill py-2.5 px-2 text-xs">Asia</button>
+              <button type="button" onclick="selectSession('London')" data-ses="London" class="glass-pill py-2.5 px-2 text-xs">London</button>
+              <button type="button" onclick="selectSession('NY')" data-ses="NY" class="glass-pill py-2.5 px-2 text-xs">NY</button>
+              <button type="button" onclick="selectSession('Overlap')" data-ses="Overlap" class="glass-pill py-2.5 px-2 text-xs">Overlap</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Multi-Select Methods -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Metode / Konfluensi Entry (Bisa Pilih Banyak)</label>
+            <span id="selected-methods-count" class="text-[11px] text-slate-400">1 dipilih</span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="method-pills"></div>
+        </div>
+
+        <!-- Row 4: Custom Liquid Glass Outcome Status Dropdown + Quick Pills -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Status Hasil Trade</label>
+            <div class="relative" id="status-dropdown-wrapper">
+              <button type="button" onclick="toggleStatusDropdown()" class="glass-pill px-3 py-1 text-[11px]">
+                <span id="selected-status-label">TP</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div id="status-dropdown-menu" class="hidden absolute right-0 mt-1.5 w-44 glass-dropdown-panel p-1.5 z-40 space-y-1">
+                <div onclick="selectStatus('TP')" class="glass-option-item text-xs" data-st-opt="TP">TP (Take Profit)</div>
+                <div onclick="selectStatus('SL')" class="glass-option-item text-xs" data-st-opt="SL">SL (Stop Loss)</div>
+                <div onclick="selectStatus('BEP')" class="glass-option-item text-xs" data-st-opt="BEP">BEP (Break Even)</div>
+                <div onclick="selectStatus('Cut Profit')" class="glass-option-item text-xs" data-st-opt="Cut Profit">Cut Profit</div>
+                <div onclick="selectStatus('Cut Loss')" class="glass-option-item text-xs" data-st-opt="Cut Loss">Cut Loss</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2" id="status-pills">
+            <button type="button" onclick="selectStatus('TP')" data-st="TP" class="glass-pill py-2 px-2 text-xs">TP</button>
+            <button type="button" onclick="selectStatus('SL')" data-st="SL" class="glass-pill py-2 px-2 text-xs">SL</button>
+            <button type="button" onclick="selectStatus('BEP')" data-st="BEP" class="glass-pill py-2 px-2 text-xs">BEP</button>
+            <button type="button" onclick="selectStatus('Cut Profit')" data-st="Cut Profit" class="glass-pill py-2 px-2 text-xs">Cut Profit</button>
+            <button type="button" onclick="selectStatus('Cut Loss')" data-st="Cut Loss" class="glass-pill py-2 px-2 text-xs">Cut Loss</button>
+          </div>
+        </div>
+
+        <!-- Row 5: Price & Lot Inputs -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Open Price</label>
+            <input type="text" inputmode="decimal" id="price-open" oninput="updateLivePreview()" placeholder="3783.62" class="liquid-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">SL Price</label>
+            <input type="text" inputmode="decimal" id="price-sl" oninput="updateLivePreview()" placeholder="3788.63" class="liquid-input" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">TP Price</label>
+            <input type="text" inputmode="decimal" id="price-tp" oninput="updateLivePreview()" placeholder="3773.56" class="liquid-input" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Exit Price (Opsional)</label>
+            <input type="text" inputmode="decimal" id="price-exit" oninput="updateLivePreview()" placeholder="Ikut TP / SL" class="liquid-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Lot Size (MT5)</label>
+            <input type="text" inputmode="decimal" id="lot-size" value="0.01" oninput="updateLivePreview()" class="liquid-input" />
+          </div>
+        </div>
+
+        <!-- Row 6: TradingView Snapshot Link -->
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Link Gambar Entry TradingView</label>
+          <div class="flex gap-2">
+            <input type="url" id="tv-link" placeholder="https://www.tradingview.com/x/..." class="liquid-input text-xs sm:text-sm" />
+            <button type="button" onclick="previewTvLink()" class="glass-pill px-4 py-2.5 text-xs shrink-0">Cek Link</button>
+          </div>
+        </div>
+
+        <!-- Real-time Live Calculation Strip -->
+        <div class="liquid-subcard p-3.5 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 items-center">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Planned R:R</div>
+            <div id="preview-planned-rr" class="text-sm sm:text-base font-bold text-white mt-0.5">1 : 0</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Actual R:R</div>
+            <div id="preview-actual-rr" class="text-sm sm:text-base font-bold text-white mt-0.5">0R</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Est. P&amp;L</div>
+            <div id="preview-pnl" class="text-sm sm:text-base font-bold text-white mt-0.5">0 USD</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Saldo Baru</div>
+            <div id="preview-new-balance" class="text-sm sm:text-base font-bold text-white mt-0.5">0 USD</div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="button" onclick="submitTrade()" class="w-full glass-pill glass-pill-active py-3.5 text-sm font-bold tracking-wide">
+          Simpan Trade &amp; Sinkron ke Sheets
+        </button>
+      </section>
+
+      <!-- Right: Equity Curve Chart & Method Performance -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+        <!-- Equity Curve Card -->
+        <div class="liquid-card p-4 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">Kurva Ekuitas Saldo</h2>
+              <p class="text-xs text-slate-400">Pertumbuhan saldo per transaksi akun aktif</p>
+            </div>
+            <span id="chart-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-slate-200">
+              0 Trade
+            </span>
+          </div>
+
+          <div class="relative w-full h-56 sm:h-64 rounded-2xl bg-black/40 border border-white/10 p-2">
+            <canvas id="equity-canvas" class="w-full h-full block"></canvas>
+          </div>
+        </div>
+
+        <!-- Method Performance Breakdown -->
+        <div class="liquid-card p-4 sm:p-6 flex-1">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white">Performa Per Metode</h2>
+              <p class="text-xs text-slate-400">Akurasi &amp; net P&amp;L tiap konfluensi</p>
+            </div>
+          </div>
+          <div id="method-breakdown-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Trade History Section -->
+    <section class="liquid-card p-4 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Riwayat Transaksi (<span id="history-account-title">Akun Utama</span>)</h2>
+          <p class="text-xs text-slate-400">Klik tautan chart TradingView untuk meninjau ulang setup entry.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportCsv()" class="glass-pill px-3.5 py-2 text-xs">Ekspor CSV</button>
+          <button type="button" onclick="clearAccountTrades()" class="glass-pill px-3.5 py-2 text-xs text-rose-300 border-rose-400/25">Hapus Riwayat</button>
+        </div>
+      </div>
+
+      <!-- Mobile Card List -->
+      <div id="history-mobile-list" class="grid grid-cols-1 gap-3 md:hidden"></div>
+
+      <!-- Desktop Table -->
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-3">Tanggal</th>
+              <th class="py-3 px-3">Pair</th>
+              <th class="py-3 px-3">Sesi</th>
+              <th class="py-3 px-3">Arah</th>
+              <th class="py-3 px-3">Metode</th>
+              <th class="py-3 px-3">Lot</th>
+              <th class="py-3 px-3">Status</th>
+              <th class="py-3 px-3">R:R</th>
+              <th class="py-3 px-3 text-right">Net P&amp;L</th>
+              <th class="py-3 px-3 text-right">Saldo</th>
+              <th class="py-3 px-3 text-center">Chart</th>
+              <th class="py-3 px-3 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="history-desktop-tbody" class="divide-y divide-white/[0.07] text-xs"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Create New Account -->
+  <div id="new-account-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="liquid-card w-full max-w-md p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold text-white">Buat Akun Trading Baru</h3>
+        <button type="button" onclick="closeNewAccountModal()" class="glass-pill w-8 h-8 text-xs">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Nama Akun / Broker</label>
+          <input type="text" id="new-acc-name" placeholder="Contoh: Valetax Cent / Exness USD" class="liquid-input" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Mata Uang Akun</label>
+          <div class="grid grid-cols-4 gap-2" id="new-acc-currency-pills">
+            <button type="button" onclick="selectNewAccCurrency('USD')" data-ncur="USD" class="glass-pill glass-pill-active py-2 text-xs">USD</button>
+            <button type="button" onclick="selectNewAccCurrency('USC')" data-ncur="USC" class="glass-pill py-2 text-xs">USC</button>
+            <button type="button" onclick="selectNewAccCurrency('IDR')" data-ncur="IDR" class="glass-pill py-2 text-xs">IDR</button>
+            <button type="button" onclick="selectNewAccCurrency('IDC')" data-ncur="IDC" class="glass-pill py-2 text-xs">IDC</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Deposit Awal Keseluruhan</label>
+          <input type="text" inputmode="decimal" id="new-acc-deposit" placeholder="Contoh: 1000" class="liquid-input" />
+        </div>
+
+        <div id="new-acc-rate-wrapper" class="hidden">
+          <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Kurs 1 USD ke IDR</label>
+          <input type="text" inputmode="decimal" id="new-acc-rate" value="16000" class="liquid-input" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeNewAccountModal()" class="glass-pill px-4 py-2.5 text-xs">Batal</button>
+        <button type="button" onclick="createNewAccount()" class="glass-pill glass-pill-active px-5 py-2.5 text-xs">Buat Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Google Sheets Integration & Direct Login -->
+  <div id="sheets-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="liquid-card w-full max-w-2xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-white">Integrasi &amp; Akses Google Sheets</h3>
+          <p class="text-xs text-slate-400">Buka atau login akun Google untuk memeriksa data yang masuk ke sheet.</p>
+        </div>
+        <button type="button" onclick="closeSheetsModal()" class="glass-pill w-8 h-8 text-xs">✕</button>
+      </div>
+
+      <!-- Quick Action Bar: Open Sheet & Login Google Sheet -->
+      <div class="liquid-subcard p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="text-xs font-bold text-white">Akses Langsung Spreadsheet JURNAL</div>
+          <div class="text-[11px] text-slate-400">Cek tab Journal &amp; Dashboard atau pilih akun Google untuk masuk.</div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="modal-open-sheet-btn"
+             href="https://docs.google.com/spreadsheets/d/1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ/edit"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-pill glass-pill-active px-4 py-2 text-xs">
+            Buka Sheet ↗
+          </a>
+          <a id="modal-login-sheet-btn"
+             href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ%2Fedit"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="glass-pill px-4 py-2 text-xs">
+            Login Google Sheet
+          </a>
+        </div>
+      </div>
+
+      <!-- Editable Google Sheets File URL -->
+      <div class="space-y-2">
+        <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Link File Google Sheets</label>
+        <input type="url" id="sheets-file-url-input"
+               value="https://docs.google.com/spreadsheets/d/1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ/edit"
+               placeholder="https://docs.google.com/spreadsheets/d/.../edit"
+               class="liquid-input text-xs" />
+      </div>
+
+      <!-- Editable Apps Script Webhook URL -->
+      <div class="space-y-2">
+        <label class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">URL Web App Apps Script (/exec)</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="sheets-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="liquid-input text-xs" />
+          <button type="button" onclick="saveSheetsSettings()" class="glass-pill glass-pill-active px-5 py-2.5 text-xs shrink-0">Simpan Pengaturan</button>
+        </div>
+      </div>
+
+      <!-- Simple 2-Tab Google Apps Script Code -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Kode Google Apps Script (Auto-Tab Journal &amp; Dashboard)</span>
+          <button type="button" onclick="copyAppsScript()" class="glass-pill px-3 py-1.5 text-xs">Salin Kode Script</button>
+        </div>
+        <pre id="apps-script-code" class="p-3.5 rounded-2xl bg-black/70 border border-white/10 text-[11px] text-slate-300 overflow-x-auto leading-relaxed">function doPost(e) {
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+
+    var rawAccount = (data.accountName || "Akun Utama").toString().trim();
+    var cleanAccount = rawAccount.replace(/[\\\/\?\*\[\]\:]/g, "-").substring(0, 38) || "Akun Utama";
+    var currency = (data.currency || "USD").toString().toUpperCase();
+
+    var journalName = cleanAccount + " - Journal";
+    var dashName = cleanAccount + " - Dashboard";
+
+    var journalSheet = ss.getSheetByName(journalName);
+    var isNew = false;
+
+    if (!journalSheet) {
+      journalSheet = ss.insertSheet(journalName);
+      isNew = true;
+    }
+
+    var dashSheet = ss.getSheetByName(dashName);
+    if (!dashSheet) {
+      dashSheet = ss.insertSheet(dashName);
+    }
+
+    if (isNew || journalSheet.getLastRow() &lt; 6) {
+      setupSimpleJournal(journalSheet, rawAccount, currency);
+      setupSimpleDashboard(dashSheet, rawAccount, currency, journalName);
+    }
+
+    var nextNo = Math.max(1, journalSheet.getLastRow() - 5);
+    var netPnl = Number(data.netPnl) || 0;
+    var statusText = data.status || (netPnl &gt; 0 ? "Win" : netPnl &lt; 0 ? "Lose" : "BEP");
+
+    var rowData = [
+      nextNo,
+      data.date || "",
+      data.session || "",
+      data.pair || "",
+      data.direction || "",
+      Number(data.lot) || 0,
+      data.methods || "",
+      Number(data.riskAmount) || 0,
+      Number(data.rewardAmount) || 0,
+      netPnl,
+      Number(data.runningBalance) || 0,
+      statusText,
+      data.tvLink || ""
+    ];
+
+    journalSheet.appendRow(rowData);
+    var r = journalSheet.getLastRow();
+
+    var range = journalSheet.getRange(r, 1, 1, 13);
+    range.setFontFamily("Inter")
+         .setFontSize(10)
+         .setFontColor("#1F2937")
+         .setVerticalAlignment("middle")
+         .setBorder(true, true, true, true, false, false, "#E5E7EB", SpreadsheetApp.BorderStyle.SOLID);
+
+    journalSheet.getRange(r, 1, 1, 6).setHorizontalAlignment("center");
+    journalSheet.getRange(r, 8, 1, 5).setHorizontalAlignment("right");
+    journalSheet.getRange(r, 12).setHorizontalAlignment("center");
+    journalSheet.getRange(r, 8, 1, 4).setNumberFormat("#,##0.##");
+
+    var pnlCell = journalSheet.getRange(r, 10);
+    var statusCell = journalSheet.getRange(r, 12);
+
+    if (netPnl &gt; 0 || statusText.toLowerCase().indexOf("win") === 0 || statusText === "TP") {
+      pnlCell.setBackground("#DCFCE7").setFontColor("#166534").setFontWeight("bold");
+      statusCell.setBackground("#DCFCE7").setFontColor("#166534").setFontWeight("bold");
+    } else if (netPnl &lt; 0 || statusText.toLowerCase().indexOf("lose") === 0 || statusText === "SL") {
+      pnlCell.setBackground("#FEE2E2").setFontColor("#991B1B").setFontWeight("bold");
+      statusCell.setBackground("#FEE2E2").setFontColor("#991B1B").setFontWeight("bold");
+    } else {
+      pnlCell.setBackground("#F3F4F6").setFontColor("#374151");
+      statusCell.setBackground("#F3F4F6").setFontColor("#374151");
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success", sheet: journalName, row: r }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function setupSimpleJournal(sheet, accountName, currency) {
+  sheet.clear();
+  sheet.setHiddenGridlines(false);
+
+  sheet.getRange("A1:M1").merge()
+    .setValue("JURNAL TRADING — " + accountName.toUpperCase() + " (" + currency + ")")
+    .setBackground("#111827")
+    .setFontColor("#FFFFFF")
+    .setFontFamily("Inter")
+    .setFontSize(13)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 34);
+
+  sheet.getRange("A2:M2").merge()
+    .setValue("Catatan Transaksi Harian • Mata Uang: " + currency)
+    .setBackground("#F9FAFB")
+    .setFontColor("#4B5563")
+    .setFontFamily("Inter")
+    .setFontSize(9)
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  sheet.setRowHeight(2, 22);
+
+  var headers = [
+    "No", "Tanggal", "Sesi", "Pair", "Arah", "Lot",
+    "Metode", "Risk", "Reward", "Net P&L", "Saldo", "Result", "TradingView"
+  ];
+
+  sheet.getRange(5, 1, 1, headers.length)
+    .setValues([headers])
+    .setBackground("#1F2937")
+    .setFontColor("#FFFFFF")
+    .setFontFamily("Inter")
+    .setFontSize(10)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  sheet.setRowHeight(5, 28);
+  sheet.setFrozenRows(5);
+
+  var widths = [50, 105, 85, 95, 70, 65, 190, 95, 95, 110, 115, 85, 220];
+  for (var i = 0; i &lt; widths.length; i++) {
+    sheet.setColumnWidth(i + 1, widths[i]);
+  }
+}
+
+function setupSimpleDashboard(sheet, accountName, currency, journalName) {
+  sheet.clear();
+  sheet.setHiddenGridlines(false);
+
+  sheet.getRange("A1:G1").merge()
+    .setValue("RINGKASAN AKUN — " + accountName.toUpperCase() + " (" + currency + ")")
+    .setBackground("#111827")
+    .setFontColor("#FFFFFF")
+    .setFontFamily("Inter")
+    .setFontSize(13)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center")
+    .setVerticalAlignment("middle");
+  sheet.setRowHeight(1, 34);
+
+  var safeTab = "'" + journalName.replace(/'/g, "''") + "'";
+
+  var summaryRows = [
+    ["Saldo Berjalan (" + currency + ")", "=IFERROR(INDEX(" + safeTab + "!K6:K, COUNTA(" + safeTab + "!A6:A)), 0)", "#,##0.##"],
+    ["Total Net P&L (" + currency + ")", "=IFERROR(SUM(" + safeTab + "!J6:J), 0)", "+#,##0.##;-#,##0.##;0"],
+    ["Total Trade", "=IFERROR(COUNTA(" + safeTab + "!A6:A), 0)", "#,##0"],
+    ["Win Rate", "=IFERROR(COUNTIF(" + safeTab + "!J6:J, \"&gt;0\") / COUNTA(" + safeTab + "!A6:A), 0)", "0.0%"],
+    ["Profit Factor", "=IFERROR(SUMIF(" + safeTab + "!J6:J, \"&gt;0\") / ABS(SUMIF(" + safeTab + "!J6:J, \"&lt;0\")), 0)", "0.00"]
+  ];
+
+  sheet.getRange("A3:B3")
+    .setValues([["Metrik Utama", "Nilai"]])
+    .setBackground("#1F2937")
+    .setFontColor("#FFFFFF")
+    .setFontFamily("Inter")
+    .setFontSize(10)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center");
+  sheet.setRowHeight(3, 26);
+
+  for (var i = 0; i &lt; summaryRows.length; i++) {
+    var rowIdx = 4 + i;
+    sheet.getRange(rowIdx, 1).setValue(summaryRows[i][0])
+      .setFontFamily("Inter").setFontSize(10).setFontColor("#374151").setBackground("#F9FAFB");
+    sheet.getRange(rowIdx, 2).setFormula(summaryRows[i][1])
+      .setFontFamily("Inter").setFontSize(10).setFontWeight("bold").setFontColor("#111827")
+      .setHorizontalAlignment("right").setNumberFormat(summaryRows[i][2]);
+    sheet.getRange(rowIdx, 1, 1, 2).setBorder(true, true, true, true, false, false, "#E5E7EB", SpreadsheetApp.BorderStyle.SOLID);
+    sheet.setRowHeight(rowIdx, 24);
+  }
+
+  var methods = ["Support", "Resistance", "Liquidity", "Fibonacci", "Order Block", "BOS", "Agresif"];
+  sheet.getRange("D3:F3")
+    .setValues([["Metode", "Jumlah Trade", "Net P&L"]])
+    .setBackground("#1F2937")
+    .setFontColor("#FFFFFF")
+    .setFontFamily("Inter")
+    .setFontSize(10)
+    .setFontWeight("bold")
+    .setHorizontalAlignment("center");
+
+  for (var m = 0; m &lt; methods.length; m++) {
+    var mRow = 4 + m;
+    sheet.getRange(mRow, 4).setValue(methods[m])
+      .setFontFamily("Inter").setFontSize(10).setFontColor("#374151").setBackground("#F9FAFB");
+    sheet.getRange(mRow, 5).setFormula("=IFERROR(COUNTIF(" + safeTab + "!G6:G, \"*\" &amp; D" + mRow + " &amp; \"*\"), 0)")
+      .setFontFamily("Inter").setFontSize(10).setHorizontalAlignment("center").setNumberFormat("#,##0");
+    sheet.getRange(mRow, 6).setFormula("=IFERROR(SUMIF(" + safeTab + "!G6:G, \"*\" &amp; D" + mRow + " &amp; \"*\", " + safeTab + "!J6:J), 0)")
+      .setFontFamily("Inter").setFontSize(10).setHorizontalAlignment("right").setNumberFormat("+#,##0.##;-#,##0.##;0");
+    sheet.getRange(mRow, 4, 1, 3).setBorder(true, true, true, true, false, false, "#E5E7EB", SpreadsheetApp.BorderStyle.SOLID);
+    sheet.setRowHeight(mRow, 24);
+  }
+
+  sheet.setColumnWidth(1, 210);
+  sheet.setColumnWidth(2, 130);
+  sheet.setColumnWidth(3, 30);
+  sheet.setColumnWidth(4, 140);
+  sheet.setColumnWidth(5, 115);
+  sheet.setColumnWidth(6, 130);
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1qITZ4nKaupwSYNXFrqTrRACyqLxP982OYbpVoYaj5hQ/edit';
+
+    // Complete MT5 & TradingView Instrument Specifications
+    const MT5_INSTRUMENTS = [
+      { symbol: 'XAUUSD', name: 'Gold vs US Dollar', category: 'Metal', contractSize: 100 },
+      { symbol: 'XAGUSD', name: 'Silver vs US Dollar', category: 'Metal', contractSize: 5000 },
+      { symbol: 'USOIL', name: 'WTI Crude Oil', category: 'Commodity', contractSize: 100 },
+      { symbol: 'EURUSD', name: 'Euro vs US Dollar', category: 'Major', contractSize: 100000 },
+      { symbol: 'GBPUSD', name: 'British Pound vs US Dollar', category: 'Major', contractSize: 100000 },
+      { symbol: 'USDJPY', name: 'US Dollar vs Japanese Yen', category: 'Major', contractSize: 1000 },
+      { symbol: 'USDCHF', name: 'US Dollar vs Swiss Franc', category: 'Major', contractSize: 100000 },
+      { symbol: 'AUDUSD', name: 'Australian Dollar vs US Dollar', category: 'Major', contractSize: 100000 },
+      { symbol: 'USDCAD', name: 'US Dollar vs Canadian Dollar', category: 'Major', contractSize: 100000 },
+      { symbol: 'NZDUSD', name: 'New Zealand Dollar vs US Dollar', category: 'Major', contractSize: 100000 },
+      { symbol: 'GBPJPY', name: 'British Pound vs Japanese Yen', category: 'Cross', contractSize: 1000 },
+      { symbol: 'EURJPY', name: 'Euro vs Japanese Yen', category: 'Cross', contractSize: 1000 },
+      { symbol: 'EURGBP', name: 'Euro vs British Pound', category: 'Cross', contractSize: 100000 },
+      { symbol: 'AUDJPY', name: 'Australian Dollar vs Japanese Yen', category: 'Cross', contractSize: 1000 },
+      { symbol: 'US30', name: 'Dow Jones Industrial Average', category: 'Index', contractSize: 1 },
+      { symbol: 'NAS100', name: 'Nasdaq 100 Index', category: 'Index', contractSize: 1 },
+      { symbol: 'SPX500', name: 'S&P 500 Index', category: 'Index', contractSize: 1 },
+      { symbol: 'BTCUSD', name: 'Bitcoin vs US Dollar', category: 'Crypto', contractSize: 1 },
+      { symbol: 'ETHUSD', name: 'Ethereum vs US Dollar', category: 'Crypto', contractSize: 1 }
+    ];
+
+    const TRADING_METHODS = [
+      'Support',
+      'Resistance',
+      'Liquidity',
+      'Fibonacci',
+      'Order Block',
+      'BOS',
+      'Agresif'
+    ];
+
+    const STORAGE_KEY = 'noir_trading_journal_v6';
+
+    // Silent Background Error Shield & Input Sanitization Layer
+    const Guard = {
+      num(raw, fallback = NaN) {
+        try {
+          if (typeof raw === 'number') {
+            return Number.isFinite(raw) ? raw : fallback;
+          }
+          if (raw === null || raw === undefined) return fallback;
+          const cleaned = String(raw)
+            .trim()
+            .replace(/\s+/g, '')
+            .replace(/,/g, '.')
+            .replace(/[^0-9.\-]/g, '');
+          if (!cleaned || cleaned === '-' || cleaned === '.' || cleaned === '-.') return fallback;
+          const parts = cleaned.split('.');
+          const normalized = parts.length > 2 ? `${parts[0]}.${parts.slice(1).join('')}` : cleaned;
+          const parsed = Number(normalized);
+          return Number.isFinite(parsed) ? parsed : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      },
+
+      positive(raw, fallback = 0) {
+        const val = this.num(raw, fallback);
+        return Number.isFinite(val) && val > 0 ? val : fallback;
+      },
+
+      nonNegative(raw, fallback = 0) {
+        const val = this.num(raw, fallback);
+        return Number.isFinite(val) && val >= 0 ? val : fallback;
+      },
+
+      el(id) {
+        try {
+          return document.getElementById(id) || null;
+        } catch (_) {
+          return null;
+        }
+      },
+
+      val(id) {
+        const node = this.el(id);
+        return node ? node.value : '';
+      },
+
+      setVal(id, value) {
+        const node = this.el(id);
+        if (node) node.value = value;
+      },
+
+      setText(id, text) {
+        const node = this.el(id);
+        if (node) node.textContent = text;
+      },
+
+      safeUrl(raw) {
+        try {
+          const trimmed = String(raw || '').trim();
+          if (!trimmed) return '';
+          const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+          const parsed = new URL(candidate);
+          return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : '';
+        } catch (_) {
+          return '';
+        }
+      },
+
+      run(fn, fallback = undefined) {
+        try {
+          return fn();
+        } catch (_) {
+          return fallback;
+        }
+      }
+    };
+
+    let state = {
+      accounts: [
+        {
+          id: 'acc_default',
+          name: 'Akun Utama',
+          currency: 'USD',
+          deposit: 1000,
+          usdIdrRate: 16000,
+          trades: []
+        }
+      ],
+      activeAccountId: 'acc_default',
+      sheetsUrl: '',
+      sheetsFileUrl: DEFAULT_SHEET_URL,
+      form: {
+        pair: 'XAUUSD',
+        direction: 'Buy',
+        session: 'London',
+        methods: ['Liquidity'],
+        status: 'TP'
+      },
+      newAccountCurrency: 'USD'
+    };
+
+    function sanitizeAccount(acc, idx = 0) {
+      const validCurrencies = ['USD', 'USC', 'IDR', 'IDC'];
+      const curRaw = String(acc && acc.currency ? acc.currency : 'USD').toUpperCase();
+      const currency = validCurrencies.includes(curRaw === 'IDRC' ? 'IDC' : curRaw)
+        ? (curRaw === 'IDRC' ? 'IDC' : curRaw)
+        : 'USD';
+      return {
+        id: (acc && acc.id) ? String(acc.id) : `acc_${Date.now()}_${idx}`,
+        name: (acc && acc.name) ? String(acc.name).trim().slice(0, 48) : `Akun ${idx + 1}`,
+        currency,
+        deposit: Guard.nonNegative(acc && acc.deposit, 0),
+        usdIdrRate: Guard.positive(acc && acc.usdIdrRate, 16000),
+        trades: Array.isArray(acc && acc.trades) ? acc.trades.filter(t => t && typeof t === 'object') : []
+      };
+    }
+
+    function loadState() {
+      Guard.run(() => {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('noir_trading_journal_v5');
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.accounts) && parsed.accounts.length > 0) {
+          state.accounts = parsed.accounts.map((a, i) => sanitizeAccount(a, i));
+          const exists = state.accounts.some(a => a.id === parsed.activeAccountId);
+          state.activeAccountId = exists ? parsed.activeAccountId : state.accounts[0].id;
+          state.sheetsUrl = Guard.safeUrl(parsed.sheetsUrl || '');
+          state.sheetsFileUrl = Guard.safeUrl(parsed.sheetsFileUrl || '') || DEFAULT_SHEET_URL;
+        }
+      });
+    }
+
+    function saveState() {
+      Guard.run(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          accounts: state.accounts,
+          activeAccountId: state.activeAccountId,
+          sheetsUrl: state.sheetsUrl,
+          sheetsFileUrl: state.sheetsFileUrl
+        }));
+      });
+    }
+
+    function getActiveAccount() {
+      if (!Array.isArray(state.accounts) || state.accounts.length === 0) {
+        state.accounts = [sanitizeAccount({ id: 'acc_default', name: 'Akun Utama', currency: 'USD', deposit: 1000 }, 0)];
+      }
+      return state.accounts.find(a => a.id === state.activeAccountId) || state.accounts[0];
+    }
+
+    /**
+     * Exact MT5 Cent & Standard Scale:
+     * - USD  : 1x (0.01 lot XAUUSD move $10.06 = +10.06 USD)
+     * - USC  : 1x nominal USD in USC unit (0.01 lot XAUUSD.vxc move $10.06 = +10.06 USC)
+     * - IDR  : 1x exchange rate in IDR
+     * - IDC  : 1x exchange rate in IDC unit (consistent with Cent scale without extra multiplier)
+     */
+    function getCurrencyScale(account = getActiveAccount()) {
+      const cur = String(account.currency || 'USD').toUpperCase();
+      const rate = Guard.positive(account.usdIdrRate, 16000);
+      if (cur === 'USC') return 1;
+      if (cur === 'IDR' || cur === 'IDC' || cur === 'IDRC') return rate;
+      return 1;
+    }
+
+    function formatNumberClean(value, currency = 'USD', maxDecimals = 2) {
+      const num = Guard.num(value, 0);
+      const isIdr = currency === 'IDR' || currency === 'IDC' || currency === 'IDRC';
+      const locale = isIdr ? 'id-ID' : 'en-US';
+      const rounded = Math.round(num * 100) / 100;
+      const hasDecimals = Math.abs(rounded % 1) > 0.0001;
+      return rounded.toLocaleString(locale, {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: hasDecimals ? maxDecimals : 0
+      });
+    }
+
+    function formatMoney(value, currency = getActiveAccount().currency, includeSign = false) {
+      const num = Guard.num(value, 0);
+      const sign = includeSign ? (num > 0 ? '+' : num < 0 ? '-' : '') : (num < 0 ? '-' : '');
+      const formatted = formatNumberClean(Math.abs(num), currency, 2);
+      return `${sign}${formatted} ${currency}`;
+    }
+
+    function showToast(message, type = 'info') {
+      Guard.run(() => {
+        const container = Guard.el('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        const accent = type === 'success'
+          ? 'border-emerald-400/40 text-emerald-200'
+          : 'border-white/25 text-white';
+        el.className = `liquid-card px-4 py-3 text-xs font-semibold shadow-2xl transition-all duration-300 ${accent}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          setTimeout(() => el.remove(), 300);
+        }, 2400);
+      });
+    }
+
+    // Sync Google Sheets Open & Login Anchor Links
+    function syncSheetLinks() {
+      Guard.run(() => {
+        const fileUrl = Guard.safeUrl(state.sheetsFileUrl) || DEFAULT_SHEET_URL;
+        const loginUrl = `https://accounts.google.com/AccountChooser?continue=${encodeURIComponent(fileUrl)}`;
+
+        const headerOpen = Guard.el('header-open-sheet-btn');
+        const headerLogin = Guard.el('header-login-sheet-btn');
+        const modalOpen = Guard.el('modal-open-sheet-btn');
+        const modalLogin = Guard.el('modal-login-sheet-btn');
+
+        if (headerOpen) headerOpen.href = fileUrl;
+        if (modalOpen) modalOpen.href = fileUrl;
+        if (headerLogin) headerLogin.href = loginUrl;
+        if (modalLogin) modalLogin.href = loginUrl;
+      });
+    }
+
+    // Custom Liquid Glass Account Dropdown
+    function toggleAccountDropdown() {
+      Guard.run(() => {
+        const menu = Guard.el('account-dropdown-menu');
+        const pairMenu = Guard.el('pair-dropdown-menu');
+        const statusMenu = Guard.el('status-dropdown-menu');
+        if (menu) menu.classList.toggle('hidden');
+        if (pairMenu) pairMenu.classList.add('hidden');
+        if (statusMenu) statusMenu.classList.add('hidden');
+        renderAccountDropdown();
+      });
+    }
+
+    function renderAccountDropdown() {
+      Guard.run(() => {
+        const list = Guard.el('account-dropdown-list');
+        const active = getActiveAccount();
+        Guard.setText('active-account-label', `${active.name} (${active.currency})`);
+        if (!list) return;
+
+        list.innerHTML = state.accounts.map(acc => {
+          const isSelected = acc.id === active.id;
+          return `
+            <div onclick="switchAccount('${acc.id}')" class="glass-option-item ${isSelected ? 'selected' : ''}">
+              <div class="truncate pr-2">
+                <div class="font-bold text-white truncate">${escapeHtml(acc.name)}</div>
+                <div class="text-[10px] text-slate-400">Depo: ${formatMoney(acc.deposit, acc.currency)}</div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/15 text-white font-bold">${acc.currency}</span>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function switchAccount(accountId) {
+      Guard.run(() => {
+        if (!state.accounts.some(a => a.id === accountId)) return;
+        state.activeAccountId = accountId;
+        saveState();
+        const menu = Guard.el('account-dropdown-menu');
+        if (menu) menu.classList.add('hidden');
+        syncDepositCardFromAccount();
+        renderAll();
+        showToast(`Akun: ${getActiveAccount().name}`);
+      });
+    }
+
+    // Custom Liquid Glass Pair Dropdown
+    function togglePairDropdown() {
+      Guard.run(() => {
+        const menu = Guard.el('pair-dropdown-menu');
+        const accMenu = Guard.el('account-dropdown-menu');
+        const statusMenu = Guard.el('status-dropdown-menu');
+        if (!menu) return;
+        const willOpen = menu.classList.contains('hidden');
+        menu.classList.toggle('hidden');
+        if (accMenu) accMenu.classList.add('hidden');
+        if (statusMenu) statusMenu.classList.add('hidden');
+        if (willOpen) {
+          const searchInput = Guard.el('pair-search-input');
+          if (searchInput) searchInput.value = '';
+          renderPairDropdown('');
+          if (searchInput) setTimeout(() => searchInput.focus(), 40);
+        }
+      });
+    }
+
+    function filterPairs(query) {
+      renderPairDropdown(query);
+    }
+
+    function renderPairDropdown(query = '') {
+      Guard.run(() => {
+        const list = Guard.el('pair-dropdown-list');
+        if (!list) return;
+        const q = String(query || '').trim().toLowerCase();
+        const filtered = MT5_INSTRUMENTS.filter(item =>
+          item.symbol.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q)
+        );
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="px-3 py-4 text-center text-xs text-slate-400">Pair tidak ditemukan</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(item => {
+          const isSelected = item.symbol === state.form.pair;
+          return `
+            <div onclick="selectPair('${item.symbol}')" class="glass-option-item ${isSelected ? 'selected' : ''}">
+              <div>
+                <div class="font-bold text-white">${item.symbol}</div>
+                <div class="text-[10px] text-slate-400">${item.name}</div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${item.category}</span>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function selectPair(symbol) {
+      Guard.run(() => {
+        const info = MT5_INSTRUMENTS.find(i => i.symbol === symbol) || MT5_INSTRUMENTS[0];
+        state.form.pair = info.symbol;
+        Guard.setText('selected-pair-label', info.symbol);
+        Guard.setText('selected-pair-category', info.category);
+        const menu = Guard.el('pair-dropdown-menu');
+        if (menu) menu.classList.add('hidden');
+        updateLivePreview();
+      });
+    }
+
+    // Custom Liquid Glass Status Dropdown
+    function toggleStatusDropdown() {
+      Guard.run(() => {
+        const menu = Guard.el('status-dropdown-menu');
+        const accMenu = Guard.el('account-dropdown-menu');
+        const pairMenu = Guard.el('pair-dropdown-menu');
+        if (menu) menu.classList.toggle('hidden');
+        if (accMenu) accMenu.classList.add('hidden');
+        if (pairMenu) pairMenu.classList.add('hidden');
+      });
+    }
+
+    // Close custom dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+      Guard.run(() => {
+        const accWrap = Guard.el('account-dropdown-wrapper');
+        const pairWrap = Guard.el('pair-dropdown-wrapper');
+        const statusWrap = Guard.el('status-dropdown-wrapper');
+        if (accWrap && !accWrap.contains(e.target)) {
+          const m = Guard.el('account-dropdown-menu');
+          if (m) m.classList.add('hidden');
+        }
+        if (pairWrap && !pairWrap.contains(e.target)) {
+          const m = Guard.el('pair-dropdown-menu');
+          if (m) m.classList.add('hidden');
+        }
+        if (statusWrap && !statusWrap.contains(e.target)) {
+          const m = Guard.el('status-dropdown-menu');
+          if (m) m.classList.add('hidden');
+        }
+      });
+    });
+
+    // Deposit & Currency Management
+    function syncDepositCardFromAccount() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        Guard.setVal('overall-deposit-input', acc.deposit > 0 ? acc.deposit : '');
+        Guard.setVal('usd-idr-rate-input', acc.usdIdrRate || 16000);
+        updateDepositCurrencyPills(acc.currency);
+      });
+    }
+
+    function updateDepositCurrencyPills(currency) {
+      Guard.run(() => {
+        document.querySelectorAll('#deposit-currency-pills button').forEach(btn => {
+          btn.classList.toggle('glass-pill-active', btn.dataset.cur === currency);
+        });
+        const rateWrap = Guard.el('idr-rate-wrapper');
+        if (rateWrap) {
+          if (currency === 'IDR' || currency === 'IDC') rateWrap.classList.remove('hidden');
+          else rateWrap.classList.add('hidden');
+        }
+
+        const hintMap = {
+          USD: '100 pip (0.01) = 10 USD',
+          USC: '100 pip (0.01) = 10 USC',
+          IDR: '100 pip (0.01) = 10 × Kurs IDR',
+          IDC: '100 pip (0.01) = 10 × Kurs IDC'
+        };
+        Guard.setText('currency-scale-hint', hintMap[currency] || hintMap.USD);
+      });
+    }
+
+    function selectAccountCurrency(currency) {
+      Guard.run(() => {
+        const valid = ['USD', 'USC', 'IDR', 'IDC'];
+        if (!valid.includes(currency)) return;
+        const acc = getActiveAccount();
+        acc.currency = currency;
+        updateDepositCurrencyPills(currency);
+        saveState();
+        renderAll();
+      });
+    }
+
+    function saveOverallDeposit() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        const rawVal = Guard.val('overall-deposit-input');
+        const parsedVal = Guard.nonNegative(rawVal, NaN);
+        const rateVal = Guard.positive(Guard.val('usd-idr-rate-input'), acc.usdIdrRate || 16000);
+
+        if (!Number.isFinite(parsedVal)) {
+          const inputEl = Guard.el('overall-deposit-input');
+          if (inputEl) inputEl.focus();
+          return;
+        }
+
+        acc.deposit = parsedVal;
+        acc.usdIdrRate = rateVal;
+        Guard.setVal('overall-deposit-input', parsedVal);
+        saveState();
+        renderAll();
+        showToast(`Deposit ${formatMoney(acc.deposit, acc.currency)} tersimpan`, 'success');
+      });
+    }
+
+    // New Account Modal
+    function openNewAccountModal() {
+      Guard.run(() => {
+        Guard.setVal('new-acc-name', '');
+        Guard.setVal('new-acc-deposit', '');
+        selectNewAccCurrency('USD');
+        const modal = Guard.el('new-account-modal');
+        if (modal) modal.classList.remove('hidden');
+      });
+    }
+
+    function closeNewAccountModal() {
+      Guard.run(() => {
+        const modal = Guard.el('new-account-modal');
+        if (modal) modal.classList.add('hidden');
+      });
+    }
+
+    function selectNewAccCurrency(cur) {
+      Guard.run(() => {
+        state.newAccountCurrency = cur;
+        document.querySelectorAll('#new-acc-currency-pills button').forEach(btn => {
+          btn.classList.toggle('glass-pill-active', btn.dataset.ncur === cur);
+        });
+        const rateWrap = Guard.el('new-acc-rate-wrapper');
+        if (rateWrap) {
+          if (cur === 'IDR' || cur === 'IDC') rateWrap.classList.remove('hidden');
+          else rateWrap.classList.add('hidden');
+        }
+      });
+    }
+
+    function createNewAccount() {
+      Guard.run(() => {
+        const name = String(Guard.val('new-acc-name') || '').trim();
+        const deposit = Guard.nonNegative(Guard.val('new-acc-deposit'), NaN);
+        const rate = Guard.positive(Guard.val('new-acc-rate'), 16000);
+
+        if (!name) {
+          const nameInput = Guard.el('new-acc-name');
+          if (nameInput) nameInput.focus();
+          return;
+        }
+        if (!Number.isFinite(deposit)) {
+          const depInput = Guard.el('new-acc-deposit');
+          if (depInput) depInput.focus();
+          return;
+        }
+
+        const newAcc = sanitizeAccount({
+          id: 'acc_' + Date.now(),
+          name,
+          currency: state.newAccountCurrency,
+          deposit,
+          usdIdrRate: rate,
+          trades: []
+        });
+
+        state.accounts.push(newAcc);
+        state.activeAccountId = newAcc.id;
+        saveState();
+        closeNewAccountModal();
+        syncDepositCardFromAccount();
+        renderAll();
+        showToast(`Akun "${name}" (${newAcc.currency}) dibuat`, 'success');
+      });
+    }
+
+    // Form Selection Pills
+    function selectDirection(dir) {
+      Guard.run(() => {
+        state.form.direction = dir === 'Sell' ? 'Sell' : 'Buy';
+        document.querySelectorAll('#direction-pills button').forEach(btn => {
+          btn.classList.toggle('glass-pill-active', btn.dataset.dir === state.form.direction);
+        });
+        updateLivePreview();
+      });
+    }
+
+    function selectSession(ses) {
+      Guard.run(() => {
+        state.form.session = ses;
+        document.querySelectorAll('#session-pills button').forEach(btn => {
+          btn.classList.toggle('glass-pill-active', btn.dataset.ses === ses);
+        });
+      });
+    }
+
+    function renderMethodPills() {
+      Guard.run(() => {
+        const container = Guard.el('method-pills');
+        if (!container) return;
+        container.innerHTML = TRADING_METHODS.map(method => {
+          const active = state.form.methods.includes(method);
+          return `
+            <button type="button" onclick="toggleMethod('${method}')"
+              class="glass-pill px-3.5 py-2 text-xs ${active ? 'glass-pill-active' : ''}">
+              ${method}
+            </button>
+          `;
+        }).join('');
+        Guard.setText('selected-methods-count', `${state.form.methods.length} dipilih`);
+      });
+    }
+
+    function toggleMethod(method) {
+      Guard.run(() => {
+        const idx = state.form.methods.indexOf(method);
+        if (idx >= 0) {
+          if (state.form.methods.length > 1) {
+            state.form.methods.splice(idx, 1);
+          }
+        } else {
+          state.form.methods.push(method);
+        }
+        renderMethodPills();
+      });
+    }
+
+    function selectStatus(status) {
+      Guard.run(() => {
+        state.form.status = status;
+        Guard.setText('selected-status-label', status);
+        document.querySelectorAll('#status-pills button').forEach(btn => {
+          btn.classList.toggle('glass-pill-active', btn.dataset.st === status);
+        });
+        document.querySelectorAll('[data-st-opt]').forEach(opt => {
+          opt.classList.toggle('selected', opt.dataset.stOpt === status);
+        });
+        const menu = Guard.el('status-dropdown-menu');
+        if (menu) menu.classList.add('hidden');
+        updateLivePreview();
+      });
+    }
+
+    // Core Trade Calculation Engine (Silent Error Shielded)
+    function computeTradePreview() {
+      return Guard.run(() => {
+        const acc = getActiveAccount();
+        const inst = MT5_INSTRUMENTS.find(i => i.symbol === state.form.pair) || MT5_INSTRUMENTS[0];
+        const open = Guard.positive(Guard.val('price-open'), NaN);
+        const sl = Guard.positive(Guard.val('price-sl'), NaN);
+        const tp = Guard.positive(Guard.val('price-tp'), NaN);
+        const manualExit = Guard.positive(Guard.val('price-exit'), NaN);
+        const lot = Guard.positive(Guard.val('lot-size'), 0.01);
+        const dirSign = state.form.direction === 'Buy' ? 1 : -1;
+
+        if (!Number.isFinite(open) || open <= 0) {
+          return {
+            valid: false,
+            plannedRR: '1 : 0',
+            actualRR: 0,
+            riskAmount: 0,
+            rewardAmount: 0,
+            netPnl: 0,
+            newBalance: getRunningBalance(acc)
+          };
+        }
+
+        let exitPrice = manualExit;
+        if (!Number.isFinite(exitPrice)) {
+          if (state.form.status === 'TP' && Number.isFinite(tp)) exitPrice = tp;
+          else if (state.form.status === 'SL' && Number.isFinite(sl)) exitPrice = sl;
+          else if (state.form.status === 'BEP') exitPrice = open;
+          else exitPrice = open;
+        }
+
+        const riskDist = Number.isFinite(sl) ? Math.abs(open - sl) : 0;
+        const rewardDist = Number.isFinite(tp) ? Math.abs(tp - open) : 0;
+        const plannedRatio = riskDist > 0 ? (rewardDist / riskDist) : 0;
+        const plannedRR = `1 : ${formatNumberClean(plannedRatio, 'en-US', 2)}`;
+
+        const priceDiff = (exitPrice - open) * dirSign;
+        const actualRR = riskDist > 0 ? (priceDiff / riskDist) : 0;
+
+        const scale = getCurrencyScale(acc);
+        const rawUsdPnl = priceDiff * lot * inst.contractSize;
+        const netPnl = rawUsdPnl * scale;
+        const riskAmount = riskDist * lot * inst.contractSize * scale;
+        const rewardAmount = rewardDist * lot * inst.contractSize * scale;
+        const newBalance = getRunningBalance(acc) + netPnl;
+
+        return {
+          valid: true,
+          exitPrice: Number.isFinite(exitPrice) ? exitPrice : open,
+          plannedRR,
+          actualRR: Number.isFinite(actualRR) ? Math.round(actualRR * 100) / 100 : 0,
+          riskAmount: Number.isFinite(riskAmount) ? Math.round(riskAmount * 100) / 100 : 0,
+          rewardAmount: Number.isFinite(rewardAmount) ? Math.round(rewardAmount * 100) / 100 : 0,
+          netPnl: Number.isFinite(netPnl) ? Math.round(netPnl * 100) / 100 : 0,
+          newBalance: Number.isFinite(newBalance) ? Math.round(newBalance * 100) / 100 : getRunningBalance(acc)
+        };
+      }, { valid: false, plannedRR: '1 : 0', actualRR: 0, riskAmount: 0, rewardAmount: 0, netPnl: 0, newBalance: 0 });
+    }
+
+    function updateLivePreview() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        const calc = computeTradePreview();
+
+        Guard.setText('preview-planned-rr', calc.plannedRR);
+        const actualEl = Guard.el('preview-actual-rr');
+        if (actualEl) {
+          actualEl.textContent = `${calc.actualRR > 0 ? '+' : ''}${formatNumberClean(calc.actualRR, 'en-US', 2)}R`;
+          actualEl.className = `text-sm sm:text-base font-bold mt-0.5 ${calc.actualRR > 0 ? 'text-emerald-300' : calc.actualRR < 0 ? 'text-rose-300' : 'text-white'}`;
+        }
+
+        const pnlEl = Guard.el('preview-pnl');
+        if (pnlEl) {
+          pnlEl.textContent = formatMoney(calc.netPnl, acc.currency, true);
+          pnlEl.className = `text-sm sm:text-base font-bold mt-0.5 ${calc.netPnl > 0 ? 'text-emerald-300' : calc.netPnl < 0 ? 'text-rose-300' : 'text-white'}`;
+        }
+
+        Guard.setText('preview-new-balance', formatMoney(calc.newBalance, acc.currency, false));
+      });
+    }
+
+    function getRunningBalance(acc = getActiveAccount()) {
+      return Guard.run(() => {
+        const totalPnl = (acc.trades || []).reduce((sum, t) => sum + Guard.num(t.netPnl, 0), 0);
+        return Guard.nonNegative(acc.deposit, 0) + totalPnl;
+      }, 0);
+    }
+
+    function previewTvLink() {
+      Guard.run(() => {
+        const safe = Guard.safeUrl(Guard.val('tv-link'));
+        if (!safe) {
+          const input = Guard.el('tv-link');
+          if (input) input.focus();
+          return;
+        }
+        window.open(safe, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    async function submitTrade() {
+      Guard.run(async () => {
+        const acc = getActiveAccount();
+        const date = Guard.val('trade-date') || new Date().toISOString().slice(0, 10);
+        const open = Guard.positive(Guard.val('price-open'), NaN);
+        const sl = Guard.nonNegative(Guard.val('price-sl'), 0);
+        const tp = Guard.nonNegative(Guard.val('price-tp'), 0);
+        const lot = Guard.positive(Guard.val('lot-size'), 0.01);
+        const tvLink = Guard.safeUrl(Guard.val('tv-link'));
+
+        if (!Number.isFinite(open) || open <= 0) {
+          const openInput = Guard.el('price-open');
+          if (openInput) openInput.focus();
+          return;
+        }
+
+        Guard.setVal('lot-size', lot);
+
+        const calc = computeTradePreview();
+        if (!calc.valid) return;
+
+        const tradeObj = {
+          tradeId: 'TRD-' + Date.now().toString().slice(-6),
+          date,
+          accountName: acc.name,
+          currency: acc.currency,
+          session: state.form.session,
+          pair: state.form.pair,
+          direction: state.form.direction,
+          methods: state.form.methods.join(' + '),
+          methodList: [...state.form.methods],
+          open,
+          sl,
+          tp,
+          exit: calc.exitPrice,
+          lot,
+          status: state.form.status,
+          plannedRR: calc.plannedRR,
+          actualRR: calc.actualRR,
+          riskAmount: calc.riskAmount,
+          rewardAmount: calc.rewardAmount,
+          netPnl: calc.netPnl,
+          totalDeposit: acc.deposit,
+          runningBalance: calc.newBalance,
+          tvLink
+        };
+
+        acc.trades.push(tradeObj);
+        saveState();
+        renderAll();
+        resetTradeForm(false);
+        showToast(`${tradeObj.pair} (${formatMoney(tradeObj.netPnl, acc.currency, true)}) tersimpan`, 'success');
+
+        if (state.sheetsUrl) {
+          await sendToGoogleSheets(tradeObj);
+        }
+      });
+    }
+
+    async function sendToGoogleSheets(tradeObj) {
+      try {
+        if (!state.sheetsUrl) return;
+        await fetch(state.sheetsUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(tradeObj)
+        });
+        showToast(`Tersinkron ke tab "${tradeObj.accountName}"`, 'success');
+      } catch (_) {
+        // Silent background fallback
+      }
+    }
+
+    function resetTradeForm(notify = true) {
+      Guard.run(() => {
+        Guard.setVal('price-open', '');
+        Guard.setVal('price-sl', '');
+        Guard.setVal('price-tp', '');
+        Guard.setVal('price-exit', '');
+        Guard.setVal('tv-link', '');
+        updateLivePreview();
+        if (notify) showToast('Form direset');
+      });
+    }
+
+    function deleteTrade(tradeId) {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        acc.trades = acc.trades.filter(t => t.tradeId !== tradeId);
+        let bal = Guard.nonNegative(acc.deposit, 0);
+        acc.trades.forEach(t => {
+          bal += Guard.num(t.netPnl, 0);
+          t.runningBalance = Math.round(bal * 100) / 100;
+        });
+        saveState();
+        renderAll();
+        showToast('Transaksi dihapus');
+      });
+    }
+
+    function clearAccountTrades() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        if (!acc.trades || acc.trades.length === 0) return;
+        acc.trades = [];
+        saveState();
+        renderAll();
+        showToast(`Riwayat ${acc.name} dikosongkan`);
+      });
+    }
+
+    // Google Sheets Modal
+    function openSheetsModal() {
+      Guard.run(() => {
+        Guard.setVal('sheets-file-url-input', state.sheetsFileUrl || DEFAULT_SHEET_URL);
+        Guard.setVal('sheets-webhook-input', state.sheetsUrl || '');
+        const modal = Guard.el('sheets-modal');
+        if (modal) modal.classList.remove('hidden');
+      });
+    }
+
+    function closeSheetsModal() {
+      Guard.run(() => {
+        const modal = Guard.el('sheets-modal');
+        if (modal) modal.classList.add('hidden');
+      });
+    }
+
+    function saveSheetsSettings() {
+      Guard.run(() => {
+        const rawFile = Guard.val('sheets-file-url-input').trim();
+        const rawWebhook = Guard.val('sheets-webhook-input').trim();
+        state.sheetsFileUrl = Guard.safeUrl(rawFile) || DEFAULT_SHEET_URL;
+        state.sheetsUrl = rawWebhook ? Guard.safeUrl(rawWebhook) : '';
+        saveState();
+        syncSheetLinks();
+        updateSheetsBadge();
+        closeSheetsModal();
+        showToast('Pengaturan Google Sheets disimpan', 'success');
+      });
+    }
+
+    function updateSheetsBadge() {
+      Guard.run(() => {
+        const dot = Guard.el('sheets-status-dot');
+        if (!dot) return;
+        dot.className = state.sheetsUrl
+          ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+          : 'w-2 h-2 rounded-full bg-slate-500';
+      });
+    }
+
+    function copyAppsScript() {
+      Guard.run(() => {
+        const node = Guard.el('apps-script-code');
+        if (!node) return;
+        const ta = document.createElement('textarea');
+        ta.value = node.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Kode Google Apps Script disalin', 'success');
+      });
+    }
+
+    function exportCsv() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        if (!acc.trades || acc.trades.length === 0) return;
+        const headers = ['Trade_ID', 'Tanggal', 'Akun', 'Mata_Uang', 'Sesi', 'Pair', 'Arah', 'Metode', 'Open', 'SL', 'TP', 'Exit', 'Lot', 'Status', 'Planned_RR', 'Actual_RR', 'Net_PnL', 'Saldo', 'Link_TV'];
+        const rows = acc.trades.map(t => [
+          t.tradeId, t.date, `"${t.accountName}"`, t.currency, t.session, t.pair, t.direction,
+          `"${t.methods}"`, t.open, t.sl, t.tp, t.exit, t.lot, t.status, `"${t.plannedRR}"`,
+          t.actualRR, t.netPnl, t.runningBalance, `"${t.tvLink || ''}"`
+        ].join(','));
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `NOIR-Journal-${acc.name.replace(/\s+/g, '-')}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Analytics, KPIs, Chart & History Rendering
+    function renderAll() {
+      Guard.run(() => {
+        const acc = getActiveAccount();
+        renderAccountDropdown();
+        updateSheetsBadge();
+        syncSheetLinks();
+
+        let running = Guard.nonNegative(acc.deposit, 0);
+        acc.trades.forEach(t => {
+          running += Guard.num(t.netPnl, 0);
+          t.runningBalance = Math.round(running * 100) / 100;
+        });
+
+        const netPnl = acc.trades.reduce((s, t) => s + Guard.num(t.netPnl, 0), 0);
+        const currentBalance = Guard.nonNegative(acc.deposit, 0) + netPnl;
+        const wins = acc.trades.filter(t => Guard.num(t.netPnl, 0) > 0);
+        const losses = acc.trades.filter(t => Guard.num(t.netPnl, 0) < 0);
+        const decidedCount = wins.length + losses.length;
+        const winRate = decidedCount > 0 ? (wins.length / decidedCount) * 100 : 0;
+
+        const grossWin = wins.reduce((s, t) => s + Guard.num(t.netPnl, 0), 0);
+        const grossLoss = Math.abs(losses.reduce((s, t) => s + Guard.num(t.netPnl, 0), 0));
+        const profitFactor = grossLoss > 0 ? (grossWin / grossLoss) : (grossWin > 0 ? 99.99 : 0);
+
+        const expectancy = acc.trades.length > 0 ? (netPnl / acc.trades.length) : 0;
+        const avgR = acc.trades.length > 0
+          ? acc.trades.reduce((s, t) => s + Guard.num(t.actualRR, 0), 0) / acc.trades.length
+          : 0;
+
+        const returnPct = acc.deposit > 0 ? (netPnl / acc.deposit) * 100 : 0;
+
+        let peak = Guard.nonNegative(acc.deposit, 0);
+        let maxDdVal = 0;
+        let maxDdPct = 0;
+        let eq = Guard.nonNegative(acc.deposit, 0);
+        acc.trades.forEach(t => {
+          eq += Guard.num(t.netPnl, 0);
+          if (eq > peak) peak = eq;
+          const dd = peak - eq;
+          if (dd > maxDdVal) {
+            maxDdVal = dd;
+            maxDdPct = peak > 0 ? (dd / peak) * 100 : 0;
+          }
+        });
+
+        const sessionScores = {};
+        acc.trades.forEach(t => {
+          sessionScores[t.session] = (sessionScores[t.session] || 0) + Guard.num(t.netPnl, 0);
+        });
+        let bestSession = '-';
+        let bestVal = -Infinity;
+        Object.entries(sessionScores).forEach(([ses, val]) => {
+          if (val > bestVal) {
+            bestVal = val;
+            bestSession = ses;
+          }
+        });
+
+        Guard.setText('hero-account-name', acc.name.toUpperCase());
+        Guard.setText('hero-balance', formatMoney(currentBalance, acc.currency));
+        Guard.setText('hero-deposit-display', formatMoney(acc.deposit, acc.currency));
+
+        const heroPnlEl = Guard.el('hero-net-pnl');
+        if (heroPnlEl) {
+          heroPnlEl.textContent = formatMoney(netPnl, acc.currency, true);
+          heroPnlEl.className = netPnl > 0 ? 'text-emerald-300 font-bold' : netPnl < 0 ? 'text-rose-300 font-bold' : 'text-slate-200 font-bold';
+        }
+
+        const retEl = Guard.el('kpi-return');
+        if (retEl) {
+          retEl.textContent = `${returnPct > 0 ? '+' : ''}${formatNumberClean(returnPct, 'en-US', 1)}%`;
+          retEl.className = `text-lg sm:text-xl font-bold mt-1 ${returnPct > 0 ? 'text-emerald-300' : returnPct < 0 ? 'text-rose-300' : 'text-white'}`;
+        }
+
+        Guard.setText('kpi-winrate', `${formatNumberClean(winRate, 'en-US', 1)}%`);
+        Guard.setText('kpi-wl-count', `${wins.length}W / ${losses.length}L`);
+        Guard.setText('kpi-pf', formatNumberClean(profitFactor, 'en-US', 2));
+
+        const expEl = Guard.el('kpi-expectancy');
+        if (expEl) {
+          expEl.textContent = formatMoney(expectancy, acc.currency, true);
+          expEl.className = `text-lg sm:text-xl font-bold mt-1 ${expectancy > 0 ? 'text-emerald-300' : expectancy < 0 ? 'text-rose-300' : 'text-white'}`;
+        }
+        Guard.setText('kpi-avg-r', `Avg R: ${avgR > 0 ? '+' : ''}${formatNumberClean(avgR, 'en-US', 2)}R`);
+
+        Guard.setText('kpi-dd', `${formatNumberClean(maxDdPct, 'en-US', 1)}%`);
+        Guard.setText('kpi-dd-val', formatMoney(maxDdVal, acc.currency));
+        Guard.setText('kpi-total-trades', String(acc.trades.length));
+        Guard.setText('kpi-best-session', `Sesi: ${bestSession}`);
+        Guard.setText('chart-badge', `${acc.trades.length} Trade`);
+        Guard.setText('history-account-title', acc.name);
+
+        updateLivePreview();
+        renderMethodBreakdown(acc);
+        renderHistory(acc);
+        drawEquityChart(acc);
+      });
+    }
+
+    function renderMethodBreakdown(acc) {
+      Guard.run(() => {
+        const container = Guard.el('method-breakdown-list');
+        if (!container) return;
+        const stats = {};
+        TRADING_METHODS.forEach(m => {
+          stats[m] = { count: 0, wins: 0, pnl: 0 };
+        });
+
+        acc.trades.forEach(t => {
+          const list = Array.isArray(t.methodList) ? t.methodList : (t.methods || '').split('+').map(s => s.trim());
+          list.forEach(m => {
+            if (!stats[m]) stats[m] = { count: 0, wins: 0, pnl: 0 };
+            stats[m].count += 1;
+            if (Guard.num(t.netPnl, 0) > 0) stats[m].wins += 1;
+            stats[m].pnl += Guard.num(t.netPnl, 0);
+          });
+        });
+
+        const entries = Object.entries(stats).filter(([, s]) => s.count > 0);
+        if (entries.length === 0) {
+          container.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">Belum ada data metode pada akun ini.</div>`;
+          return;
+        }
+
+        container.innerHTML = entries.map(([method, s]) => {
+          const wr = s.count > 0 ? Math.round((s.wins / s.count) * 100) : 0;
+          const pnlColor = s.pnl > 0 ? 'text-emerald-300' : s.pnl < 0 ? 'text-rose-300' : 'text-slate-300';
+          return `
+            <div class="liquid-subcard p-3 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">${escapeHtml(method)}</div>
+                <div class="text-[11px] text-slate-400">${s.count} trade • Win Rate ${wr}%</div>
+              </div>
+              <div class="text-xs font-bold ${pnlColor}">${formatMoney(s.pnl, acc.currency, true)}</div>
+            </div>
+          `;
+        }).join('');
+      });
+    }
+
+    function renderHistory(acc) {
+      Guard.run(() => {
+        const mobileList = Guard.el('history-mobile-list');
+        const desktopTbody = Guard.el('history-desktop-tbody');
+        if (!mobileList || !desktopTbody) return;
+
+        if (!acc.trades || acc.trades.length === 0) {
+          mobileList.innerHTML = `<div class="text-xs text-slate-500 text-center py-8">Belum ada transaksi tercatat di ${escapeHtml(acc.name)}.</div>`;
+          desktopTbody.innerHTML = `<tr><td colspan="12" class="py-8 text-center text-xs text-slate-500">Belum ada transaksi tercatat di ${escapeHtml(acc.name)}.</td></tr>`;
+          return;
+        }
+
+        const reversed = [...acc.trades].reverse();
+
+        mobileList.innerHTML = reversed.map(t => {
+          const pnlClass = t.netPnl > 0 ? 'text-emerald-300' : t.netPnl < 0 ? 'text-rose-300' : 'text-slate-300';
+          return `
+            <div class="liquid-subcard p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-sm text-white">${escapeHtml(t.pair)}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200 font-semibold">${escapeHtml(t.direction).toUpperCase()}</span>
+                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-400">${escapeHtml(t.session)}</span>
+                </div>
+                <span class="text-xs font-bold ${pnlClass}">${formatMoney(t.netPnl, acc.currency, true)}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-1">
+                <span>${escapeHtml(t.date)} • Lot ${t.lot} • ${escapeHtml(t.status)} (${t.actualRR > 0 ? '+' : ''}${t.actualRR}R)</span>
+                <span>Saldo: <strong class="text-slate-200">${formatMoney(t.runningBalance, acc.currency)}</strong></span>
+              </div>
+              <div class="text-[11px] text-slate-300 bg-white/[0.04] px-2.5 py-1.5 rounded-xl border border-white/[0.07]">
+                Metode: ${escapeHtml(t.methods)}
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                ${t.tvLink
+                  ? `<a href="${escapeHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="glass-pill px-3 py-1 text-[11px]">Lihat Chart TV ↗</a>`
+                  : `<span class="text-[11px] text-slate-500">Tanpa link chart</span>`}
+                <button type="button" onclick="deleteTrade('${t.tradeId}')" class="text-[11px] text-rose-300/80 hover:text-rose-300 px-2 py-1">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        desktopTbody.innerHTML = reversed.map(t => {
+          const pnlClass = t.netPnl > 0 ? 'text-emerald-300 font-bold' : t.netPnl < 0 ? 'text-rose-300 font-bold' : 'text-slate-300';
+          return `
+            <tr class="hover:bg-white/[0.03] transition-colors">
+              <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${escapeHtml(t.date)}</td>
+              <td class="py-3 px-3 font-bold text-white whitespace-nowrap">${escapeHtml(t.pair)}</td>
+              <td class="py-3 px-3 text-slate-300">${escapeHtml(t.session)}</td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/10 text-white">${escapeHtml(t.direction).toUpperCase()}</span>
+              </td>
+              <td class="py-3 px-3 text-slate-300 max-w-[180px] truncate" title="${escapeHtml(t.methods)}">${escapeHtml(t.methods)}</td>
+              <td class="py-3 px-3 text-slate-300">${t.lot}</td>
+              <td class="py-3 px-3 text-slate-200 font-semibold">${escapeHtml(t.status)}</td>
+              <td class="py-3 px-3 text-slate-300 whitespace-nowrap">${t.actualRR > 0 ? '+' : ''}${t.actualRR}R</td>
+              <td class="py-3 px-3 text-right whitespace-nowrap ${pnlClass}">${formatMoney(t.netPnl, acc.currency, true)}</td>
+              <td class="py-3 px-3 text-right font-semibold text-white whitespace-nowrap">${formatMoney(t.runningBalance, acc.currency)}</td>
+              <td class="py-3 px-3 text-center">
+                ${t.tvLink
+                  ? `<a href="${escapeHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="glass-pill px-2.5 py-1 text-[11px]">TV ↗</a>`
+                  : `<span class="text-slate-600">-</span>`}
+              </td>
+              <td class="py-3 px-3 text-center">
+                <button type="button" onclick="deleteTrade('${t.tradeId}')" class="text-slate-400 hover:text-rose-300 transition-colors px-2 py-1">✕</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      });
+    }
+
+    // Monochrome Canvas Equity Curve
+    function drawEquityChart(acc) {
+      Guard.run(() => {
+        const canvas = Guard.el('equity-canvas');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(200, rect.width * dpr);
+        canvas.height = Math.max(150, rect.height * dpr);
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.scale(dpr, dpr);
+        const w = rect.width;
+        const h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const points = [Guard.nonNegative(acc.deposit, 0)];
+        (acc.trades || []).forEach(t => points.push(Guard.num(t.runningBalance, 0)));
+
+        const padLeft = 14;
+        const padRight = 14;
+        const padTop = 20;
+        const padBottom = 20;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 3; i++) {
+          const gy = padTop + (plotH / 3) * i;
+          ctx.beginPath();
+          ctx.moveTo(padLeft, gy);
+          ctx.lineTo(w - padRight, gy);
+          ctx.stroke();
+        }
+
+        if (points.length === 1) {
+          const midY = padTop + plotH / 2;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, midY);
+          ctx.lineTo(w - padRight, midY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(padLeft + plotW / 2, midY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          return;
+        }
+
+        const minVal = Math.min(...points);
+        const maxVal = Math.max(...points);
+        const range = maxVal - minVal || 1;
+
+        const coords = points.map((val, idx) => {
+          const x = padLeft + (idx / (points.length - 1)) * plotW;
+          const y = padTop + plotH - ((val - minVal) / range) * plotH;
+          return { x, y, val };
+        });
+
+        const grad = ctx.createLinearGradient(0, padTop, 0, h - padBottom);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+
+        ctx.beginPath();
+        ctx.moveTo(coords[0].x, h - padBottom);
+        coords.forEach(pt => ctx.lineTo(pt.x, pt.y));
+        ctx.lineTo(coords[coords.length - 1].x, h - padBottom);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        coords.forEach((pt, idx) => {
+          if (idx === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        });
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.4;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        coords.forEach((pt, idx) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, idx === coords.length - 1 ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.fillStyle = idx === coords.length - 1 ? '#ffffff' : '#08090C';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('resize', () => {
+      drawEquityChart(getActiveAccount());
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      Guard.run(() => {
+        loadState();
+        Guard.setVal('trade-date', new Date().toISOString().slice(0, 10));
+        selectPair(state.form.pair);
+        selectDirection(state.form.direction);
+        selectSession(state.form.session);
+        renderMethodPills();
+        selectStatus(state.form.status);
+        syncDepositCardFromAccount();
+        syncSheetLinks();
+        renderAll();
+      });
+    });
+  </script>
+</body>
+</html>
