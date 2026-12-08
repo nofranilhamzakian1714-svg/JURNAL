@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -20,7 +20,7 @@
           fontFamily: {
             display: ["Cormorant Garamond", "Georgia", "serif"],
             sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
-            mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"]
+            mono: ["Inter", "system-ui", "-apple-system", "sans-serif"]
           }
         }
       }
@@ -29,10 +29,20 @@
   <style>
     :root {
       --bg-void: #060608;
-      --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.068) 0%, rgba(16, 16, 20, 0.80) 48%, rgba(8, 8, 10, 0.94) 100%);
-      --glass-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(10, 10, 13, 0.78) 100%);
-      --border-glass: rgba(255, 255, 255, 0.12);
-      --border-bright: rgba(255, 255, 255, 0.25);
+      --glass-surface: linear-gradient(
+        148deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(212, 212, 216, 0.05) 36%,
+        rgba(14, 14, 18, 0.84) 72%,
+        rgba(255, 255, 255, 0.09) 100%
+      );
+      --glass-recess: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.07) 0%,
+        rgba(10, 10, 14, 0.82) 100%
+      );
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-rim: rgba(255, 255, 255, 0.45);
     }
 
     * {
@@ -40,589 +50,688 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html,
     body {
       margin: 0;
-      min-height: 100dvh;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(ellipse 80% 42% at 12% 0%, rgba(255, 255, 255, 0.08), transparent 62%),
-        radial-gradient(ellipse 70% 45% at 88% 8%, rgba(212, 212, 216, 0.055), transparent 60%),
-        radial-gradient(ellipse 90% 55% at 50% 100%, rgba(39, 39, 42, 0.28), transparent 75%);
+        radial-gradient(ellipse 75% 45% at 15% 10%, rgba(255, 255, 255, 0.12), transparent 62%),
+        radial-gradient(ellipse 65% 45% at 86% 18%, rgba(228, 228, 231, 0.08), transparent 60%),
+        radial-gradient(ellipse 85% 55% at 50% 95%, rgba(161, 161, 170, 0.11), transparent 72%);
       color: #F4F4F5;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      padding-bottom: 112px;
     }
 
-    .noir-card {
-      position: relative;
-      background: var(--glass-card);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid var(--border-glass);
-      border-radius: 26px;
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
-        0 24px 60px -22px rgba(0, 0, 0, 0.92);
+    .num-inter {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums;
     }
 
-    .noir-subbox {
-      background: var(--glass-inner);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.085);
-      border-radius: 18px;
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-        0 10px 24px -14px rgba(0, 0, 0, 0.8);
-    }
-
-    .noir-input {
+    .app-viewport {
+      height: 100dvh;
       width: 100%;
-      background: rgba(12, 12, 15, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 96px 16px;
+    }
+
+    @media (min-width: 640px) {
+      .app-viewport {
+        padding: 22px 24px 104px 24px;
+      }
+    }
+
+    .screen-stage {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      scrollbar-width: none;
+    }
+
+    .screen-stage::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lg-panel {
+      position: relative;
+      background: var(--glass-surface);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow:
+        inset 0 1.5px 0 0 var(--glass-rim),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+        0 24px 60px -18px rgba(0, 0, 0, 0.95),
+        0 0 26px -10px rgba(255, 255, 255, 0.12);
+    }
+
+    .lg-sub {
+      background: var(--glass-recess);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.65),
+        0 12px 28px -12px rgba(0, 0, 0, 0.88);
+    }
+
+    .lg-input {
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 10, 13, 0.86) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
       padding: 11px 14px;
       font-size: 13px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: #FAFAFA;
       outline: none;
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
-    }
-
-    .noir-input:focus {
-      border-color: rgba(255, 255, 255, 0.34);
-      background: rgba(17, 17, 22, 0.92);
       box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.6),
-        0 0 0 3px rgba(255, 255, 255, 0.07),
-        0 8px 22px -6px rgba(255, 255, 255, 0.14);
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 2px 8px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .noir-input:disabled {
-      opacity: 0.45;
+    .lg-input:focus {
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 0 3px rgba(255, 255, 255, 0.1),
+        0 10px 24px -6px rgba(255, 255, 255, 0.2);
+    }
+
+    .lg-input:disabled {
+      opacity: 0.42;
       cursor: not-allowed;
-      background: rgba(8, 8, 10, 0.7);
-      border-color: rgba(255, 255, 255, 0.06);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
     }
 
-    /* Liquid Glass Bergradasi Menonjol pada Bottom Bar */
-    .bottom-liquid-dock {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 2rem);
-      max-width: 28rem;
-      border-radius: 9999px;
-      padding: 6px;
-      background:
-        linear-gradient(
-          115deg,
-          rgba(255, 255, 255, 0.22) 0%,
-          rgba(212, 212, 216, 0.10) 28%,
-          rgba(24, 24, 28, 0.72) 62%,
-          rgba(255, 255, 255, 0.18) 100%
-        );
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
+    .lg-btn {
+      position: relative;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 255, 255, 0.18) 0%,
+        rgba(228, 228, 231, 0.06) 48%,
+        rgba(16, 16, 20, 0.78) 100%
+      );
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
       border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #F4F4F5;
       box-shadow:
         inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
         inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
-        0 18px 45px -10px rgba(0, 0, 0, 0.95),
-        0 0 28px -6px rgba(255, 255, 255, 0.18);
-      z-index: 40;
-    }
-
-    .dock-active-pill {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 58%, #D4D4D8 100%) !important;
-      color: #09090B !important;
-      font-weight: 600 !important;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 6px 18px rgba(255, 255, 255, 0.28),
-        0 4px 10px rgba(0, 0, 0, 0.5) !important;
-    }
-
-    /* Efek shadow saat tombol dipencet & dilepas */
-    .press-shadow {
-      position: relative;
+        0 10px 24px -8px rgba(0, 0, 0, 0.9),
+        0 0 18px -6px rgba(255, 255, 255, 0.16);
       transition:
-        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.2s ease,
+        transform 0.15s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.2s ease,
-        color 0.2s ease,
-        opacity 0.2s ease;
+        background 0.2s ease,
+        color 0.2s ease;
     }
 
-    .press-shadow:hover:not(:disabled) {
-      border-color: var(--border-bright);
+    .lg-btn:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.48);
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
-        0 10px 24px -6px rgba(255, 255, 255, 0.16),
-        0 6px 16px -4px rgba(0, 0, 0, 0.85);
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.58),
+        0 14px 30px -6px rgba(255, 255, 255, 0.22),
+        0 10px 22px rgba(0, 0, 0, 0.92);
     }
 
-    .press-shadow:active:not(:disabled),
-    .press-shadow.is-pressed-shadow:not(:disabled) {
-      transform: translateY(2px) scale(0.985);
+    .lg-btn:active:not(:disabled),
+    .lg-btn.is-pressed {
+      transform: translateY(2px) scale(0.975);
       box-shadow:
-        inset 0 3px 10px rgba(0, 0, 0, 0.88),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-        0 14px 32px -4px rgba(255, 255, 255, 0.30),
-        0 10px 22px rgba(0, 0, 0, 0.96);
+        inset 0 3px 10px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+        0 14px 34px -2px rgba(255, 255, 255, 0.34),
+        0 10px 24px rgba(0, 0, 0, 0.98);
     }
 
-    .press-shadow:disabled {
-      opacity: 0.42;
+    .lg-btn:disabled {
+      opacity: 0.4;
       cursor: not-allowed;
       box-shadow: none;
     }
 
-    .pill-choice {
-      border-radius: 9999px;
-      padding: 8px 16px;
-      font-size: 12px;
-      font-weight: 500;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.035);
-      color: #D4D4D8;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 16px -8px rgba(0, 0, 0, 0.85);
+    .lg-btn-solid {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 62%, #D4D4D8 100%);
+      color: #09090B;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 1),
+        0 10px 26px -6px rgba(255, 255, 255, 0.35),
+        0 10px 22px rgba(0, 0, 0, 0.85);
     }
 
-    .pill-choice.is-on {
-      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
+    .lg-chip {
+      border-radius: 9999px;
+      padding: 8px 15px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .lg-chip.is-active-chip {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 65%, #D4D4D8 100%);
       color: #09090B;
       border-color: #FFFFFF;
       font-weight: 600;
       box-shadow:
-        0 0 24px rgba(255, 255, 255, 0.26),
-        0 8px 22px -6px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        0 0 24px rgba(255, 255, 255, 0.32),
+        0 10px 22px -6px rgba(0, 0, 0, 0.92);
+    }
+
+    .bottom-dock-glass {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 2rem);
+      max-width: 29rem;
+      border-radius: 9999px;
+      padding: 6px;
+      background: linear-gradient(
+        118deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(228, 228, 231, 0.12) 26%,
+        rgba(18, 18, 22, 0.78) 58%,
+        rgba(255, 255, 255, 0.24) 100%
+      );
+      backdrop-filter: blur(30px) saturate(185%);
+      -webkit-backdrop-filter: blur(30px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.14),
+        0 20px 50px -10px rgba(0, 0, 0, 0.96),
+        0 0 32px -6px rgba(255, 255, 255, 0.24);
+      z-index: 40;
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 6px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #D4D4D8;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .dock-item.is-selected-tab {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 62%, #D4D4D8 100%);
+      color: #09090B;
+      border-color: rgba(255, 255, 255, 0.9);
+      font-weight: 600;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        0 8px 20px rgba(255, 255, 255, 0.3),
+        0 6px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .menu-page {
+      display: none;
+    }
+
+    .menu-page.is-current-page {
+      display: block;
+      animation: pageReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
 <body>
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-    <!-- Toast Notifikasi -->
-    <div id="toastBox" class="hidden fixed top-4 right-4 z-50 noir-card !rounded-2xl px-4 py-3 text-xs font-medium text-white border-white/25 max-w-sm"></div>
+  <div class="app-viewport">
+    <div class="max-w-6xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-4">
+      <div id="toastBox" class="hidden fixed top-4 right-4 z-50 lg-panel !rounded-2xl px-4 py-3 text-xs font-medium text-white max-w-sm"></div>
 
-    <!-- HEADER & RINGKASAN AKUN -->
-    <section id="sec-overview" class="noir-card p-5 sm:p-7">
-      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
+      <!-- HEADER RINGKAS -->
+      <header class="lg-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-            <span class="w-1.5 h-1.5 rounded-full bg-zinc-200"></span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full lg-sub text-[11px] font-medium tracking-wider text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
             NOIR LEDGER // MT5 &amp; TRADINGVIEW
           </div>
-          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[0.06em] text-white leading-none mt-3">
-            TRADING<br />JOURNAL
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] text-white leading-none mt-2">
+            TRADING JOURNAL
           </h1>
-          <p id="accountMetaText" class="text-xs text-zinc-400 mt-2">
+          <p id="accountMetaText" class="text-xs text-zinc-400 mt-1">
             Ruang Pribadi • Akun Aktif: <span id="activeAccountLabel" class="text-zinc-200 font-medium">Akun Utama (USD)</span>
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5">
-          <select id="accountSelect" onchange="switchAccount(this.value)" class="noir-input !w-auto !rounded-full !py-2 !px-4 text-xs font-medium"></select>
-          <button type="button" onclick="openAddAccountModal()" class="press-shadow px-4 py-2 rounded-full text-xs font-medium bg-white/[0.05] border border-white/15 text-zinc-100">
-            + Akun Baru
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="accountPillList" class="flex flex-wrap items-center gap-1.5"></div>
+          <button type="button" onclick="openAddAccountModal()" class="lg-btn px-4 py-2 rounded-full text-xs font-medium inline-flex items-center gap-1.5">
+            <span>+</span>
+            <span>Akun Baru</span>
           </button>
-          <button type="button" onclick="openSheetLink()" class="press-shadow px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-950">
-            Buka Sheet ↗
-          </button>
-          <button type="button" onclick="scrollToSection('sec-sheets')" class="press-shadow px-4 py-2 rounded-full text-xs font-medium bg-white/[0.05] border border-white/15 text-zinc-200">
-            Sheets
-          </button>
-        </div>
-      </div>
-
-      <!-- Saldo Berjalan & Deposit Keseluruhan Akun (Maksimal 1x Per Hari) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-6 pt-5 border-t border-white/10 items-end">
-        <div class="lg:col-span-6">
-          <div class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-            SALDO BERJALAN (<span id="balanceAccountTitle">AKUN UTAMA</span>)
-          </div>
-          <div id="heroBalanceDisplay" class="text-4xl sm:text-5xl font-bold font-mono text-white tracking-tight mt-1.5">
-            1,000 USD
-          </div>
-          <div class="text-xs text-zinc-400 mt-2 font-mono">
-            Deposit Awal: <span id="heroDepositDisplay" class="text-zinc-200">1,000 USD</span>
-            <span class="mx-1.5">•</span>
-            Net P&amp;L: <span id="heroPnlDisplay" class="text-zinc-200">0 USD</span>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 noir-subbox p-4 space-y-3">
-          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-zinc-400">
-            <span>DEPOSIT KESELURUHAN AKUN</span>
-            <span id="unitHintText" class="font-mono text-zinc-400">100 pip (0.01) = 10 USD</span>
-          </div>
-          <div class="grid grid-cols-4 gap-2">
-            <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="press-shadow pill-choice is-on !py-1.5 text-center">USD</button>
-            <button type="button" data-cur="USC" onclick="selectCurrency('USC')" class="press-shadow pill-choice !py-1.5 text-center">USC</button>
-            <button type="button" data-cur="IDR" onclick="selectCurrency('IDR')" class="press-shadow pill-choice !py-1.5 text-center">IDR</button>
-            <button type="button" data-cur="IDC" onclick="selectCurrency('IDC')" class="press-shadow pill-choice !py-1.5 text-center">IDC</button>
-          </div>
-          <div class="flex items-center gap-2.5">
-            <input id="depositInput" type="number" step="any" value="1000" class="noir-input font-mono flex-1" />
-            <button id="saveDepositBtn" type="button" onclick="saveDeposit()" class="press-shadow px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950 shrink-0">
-              Simpan Deposit
-            </button>
-          </div>
-          <div id="depositLimitHint" class="text-[11px] text-zinc-400">
-            Batas deposit: 1 kali per hari.
-          </div>
-        </div>
-      </div>
-
-      <!-- 6 Metrik Performa -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5">
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">RETURN (%)</div>
-          <div id="mReturn" class="text-lg font-bold font-mono text-white mt-1">0%</div>
-          <div class="text-[11px] text-zinc-500 mt-0.5">Dari deposit</div>
-        </div>
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">WIN RATE</div>
-          <div id="mWinrate" class="text-lg font-bold font-mono text-white mt-1">0%</div>
-          <div id="mWinLossSub" class="text-[11px] text-zinc-500 mt-0.5">0W / 0L</div>
-        </div>
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">PROFIT FACTOR</div>
-          <div id="mPf" class="text-lg font-bold font-mono text-white mt-1">0</div>
-          <div class="text-[11px] text-zinc-500 mt-0.5">Gross W / L</div>
-        </div>
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">EXPECTANCY</div>
-          <div id="mExpectancy" class="text-lg font-bold font-mono text-white mt-1">0 USD</div>
-          <div class="text-[11px] text-zinc-500 mt-0.5">Avg R : 0R</div>
-        </div>
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">MAX DRAWDOWN</div>
-          <div id="mDd" class="text-lg font-bold font-mono text-white mt-1">0%</div>
-          <div id="mDdSub" class="text-[11px] text-zinc-500 mt-0.5">0 USD</div>
-        </div>
-        <div class="noir-subbox p-3.5">
-          <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">TOTAL TRADE</div>
-          <div id="mTotal" class="text-lg font-bold font-mono text-white mt-1">0</div>
-          <div class="text-[11px] text-zinc-500 mt-0.5">Sesi: -</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORM EKSEKUSI TRADE + KURVA EKUITAS SALDO & PERFORMA PER METODE -->
-    <div id="sec-trade" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <form onsubmit="submitTradeEntry(event)" class="lg:col-span-7 noir-card p-5 sm:p-6 space-y-4">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-semibold text-white">Catat Eksekusi Trade</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L sesuai satuan akun, dan sinkron ke Google Sheets.</p>
-          </div>
-          <button type="button" onclick="resetTradeForm()" class="press-shadow px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/[0.05] border border-white/15 text-zinc-200">
-            Reset
+          <button type="button" onclick="openSheetLink()" class="lg-btn lg-btn-solid px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1">
+            <span>Buka Sheet</span>
+            <span>↗</span>
           </button>
         </div>
+      </header>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">TANGGAL TRADE</label>
-            <input id="tDate" type="date" required class="noir-input font-mono" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">PAIR / ASET (MT5 &amp; TRADINGVIEW)</label>
-            <div class="flex items-center gap-2">
-              <input id="tPair" type="text" value="XAUUSD" required class="noir-input font-mono uppercase flex-1" />
-              <select id="tAssetType" onchange="recalcTradePreview()" class="noir-input !w-auto !px-3 text-xs">
-                <option value="Metal" selected>Metal</option>
-                <option value="Forex">Forex</option>
-                <option value="Index">Index</option>
-                <option value="Crypto">Crypto</option>
-              </select>
+      <!-- AREA LAYAR AKTIF (TERKUNCI PER MENU) -->
+      <main id="mainStage" class="screen-stage space-y-4">
+        <!-- MENU 1: BERANDA -->
+        <section id="page-beranda" class="menu-page is-current-page space-y-4">
+          <div class="lg-panel p-5 sm:p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+              <div class="lg:col-span-6">
+                <div class="text-xs font-medium text-zinc-400">
+                  SALDO BERJALAN (<span id="balanceAccountTitle">AKUN UTAMA</span>)
+                </div>
+                <div id="heroBalanceDisplay" class="num-inter text-4xl sm:text-5xl font-bold text-white tracking-tight mt-1.5">
+                  1,000 USD
+                </div>
+                <div class="num-inter text-xs text-zinc-400 mt-2">
+                  Deposit Awal: <span id="heroDepositDisplay" class="text-zinc-200 font-medium">1,000 USD</span>
+                  <span class="mx-1.5">•</span>
+                  Net P&amp;L: <span id="heroPnlDisplay" class="text-zinc-200 font-medium">0 USD</span>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 lg-sub p-4 space-y-3">
+                <div class="flex items-center justify-between text-xs text-zinc-400">
+                  <span class="font-medium">DEPOSIT KESELURUHAN AKUN</span>
+                  <span id="unitHintText" class="num-inter text-zinc-300">100 pip (0.01) = 10 USD</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2">
+                  <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="lg-btn lg-chip is-active-chip !py-1.5">USD</button>
+                  <button type="button" data-cur="USC" onclick="selectCurrency('USC')" class="lg-btn lg-chip !py-1.5">USC</button>
+                  <button type="button" data-cur="IDR" onclick="selectCurrency('IDR')" class="lg-btn lg-chip !py-1.5">IDR</button>
+                  <button type="button" data-cur="IDC" onclick="selectCurrency('IDC')" class="lg-btn lg-chip !py-1.5">IDC</button>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <input id="depositInput" type="number" step="any" value="1000" class="lg-input num-inter flex-1" />
+                  <button id="saveDepositBtn" type="button" onclick="saveDeposit()" class="lg-btn lg-btn-solid px-5 py-2.5 rounded-full text-xs font-semibold shrink-0">
+                    Simpan Deposit
+                  </button>
+                </div>
+                <div id="depositLimitHint" class="text-xs text-zinc-400">
+                  Batas deposit: 1 kali per hari.
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-5 border-t border-white/15">
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">RETURN (%)</div>
+                <div id="mReturn" class="num-inter text-lg font-bold text-white mt-1">0%</div>
+                <div class="text-xs text-zinc-400 mt-0.5">Dari deposit</div>
+              </div>
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">WIN RATE</div>
+                <div id="mWinrate" class="num-inter text-lg font-bold text-white mt-1">0%</div>
+                <div id="mWinLossSub" class="num-inter text-xs text-zinc-400 mt-0.5">0W / 0L</div>
+              </div>
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">PROFIT FACTOR</div>
+                <div id="mPf" class="num-inter text-lg font-bold text-white mt-1">0</div>
+                <div class="text-xs text-zinc-400 mt-0.5">Gross W / L</div>
+              </div>
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">EXPECTANCY</div>
+                <div id="mExpectancy" class="num-inter text-lg font-bold text-white mt-1">0 USD</div>
+                <div class="num-inter text-xs text-zinc-400 mt-0.5">Avg R : 0R</div>
+              </div>
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">MAX DRAWDOWN</div>
+                <div id="mDd" class="num-inter text-lg font-bold text-white mt-1">0%</div>
+                <div id="mDdSub" class="num-inter text-xs text-zinc-400 mt-0.5">0 USD</div>
+              </div>
+              <div class="lg-sub p-3.5">
+                <div class="text-[11px] font-medium text-zinc-400">TOTAL TRADE</div>
+                <div id="mTotal" class="num-inter text-lg font-bold text-white mt-1">0</div>
+                <div class="text-xs text-zinc-400 mt-0.5">Sesi: -</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-2">ARAH POSISI</label>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-dir="BUY" onclick="selectDirection('BUY')" class="press-shadow pill-choice is-on text-center">BUY / LONG</button>
-              <button type="button" data-dir="SELL" onclick="selectDirection('SELL')" class="press-shadow pill-choice text-center">SELL / SHORT</button>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-7 lg-panel p-5 sm:p-6 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h2 class="text-base font-semibold text-white">Kurva Ekuitas Saldo</h2>
+                  <p class="text-xs text-zinc-400 mt-0.5">Pertumbuhan saldo per transaksi akun aktif</p>
+                </div>
+                <span id="equityTradeBadge" class="lg-btn lg-chip num-inter !py-1 !px-3 text-xs">
+                  0 Trade
+                </span>
+              </div>
+              <div class="lg-sub p-3">
+                <canvas id="equityCanvas" class="w-full h-44 block"></canvas>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 lg-panel p-5 sm:p-6 space-y-3">
+              <div>
+                <h2 class="text-base font-semibold text-white">Performa Per Metode</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Akurasi &amp; net P&amp;L tiap konfluensi</p>
+              </div>
+              <div id="methodStatsBox" class="lg-sub p-4 text-xs text-zinc-400 text-center">
+                Belum ada data metode pada akun ini.
+              </div>
             </div>
           </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-2">SESI MARKET</label>
-            <div class="grid grid-cols-4 gap-1.5">
-              <button type="button" data-ses="Asia" onclick="selectSession('Asia')" class="press-shadow pill-choice !px-2 text-center">Asia</button>
-              <button type="button" data-ses="London" onclick="selectSession('London')" class="press-shadow pill-choice is-on !px-2 text-center">London</button>
-              <button type="button" data-ses="NY" onclick="selectSession('NY')" class="press-shadow pill-choice !px-2 text-center">NY</button>
-              <button type="button" data-ses="Overlap" onclick="selectSession('Overlap')" class="press-shadow pill-choice !px-2 text-center">Overlap</button>
+        </section>
+
+        <!-- MENU 2: TRADE -->
+        <section id="page-trade" class="menu-page">
+          <form onsubmit="submitTradeEntry(event)" class="lg-panel p-5 sm:p-6 space-y-4 max-w-4xl mx-auto">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-semibold text-white">Catat Eksekusi Trade</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L sesuai satuan akun, dan sinkron ke Google Sheets.</p>
+              </div>
+              <button type="button" onclick="resetTradeForm()" class="lg-btn px-4 py-1.5 rounded-full text-xs font-medium">
+                Reset
+              </button>
             </div>
-          </div>
-        </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <label class="text-[11px] uppercase tracking-[0.14em] text-zinc-400">METODE / KONFLUENSI ENTRY (BISA PILIH BANYAK)</label>
-            <span id="selectedMethodCount" class="text-[11px] text-zinc-400">1 dipilih</span>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" data-m="Support" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">Support</button>
-            <button type="button" data-m="Resistance" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">Resistance</button>
-            <button type="button" data-m="Liquidity" onclick="toggleMethodPill(this)" class="press-shadow pill-choice is-on">Liquidity</button>
-            <button type="button" data-m="Fibonacci" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">Fibonacci</button>
-            <button type="button" data-m="Order Block" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">Order Block</button>
-            <button type="button" data-m="BOS" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">BOS</button>
-            <button type="button" data-m="Agresif" onclick="toggleMethodPill(this)" class="press-shadow pill-choice">Agresif</button>
-          </div>
-        </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">TANGGAL TRADE</label>
+                <input id="tDate" type="date" required class="lg-input num-inter" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-2">PAIR FOREX / TRADING</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-pair="XAUUSD" onclick="selectPair('XAUUSD')" class="lg-btn lg-chip is-active-chip !py-1.5 !px-3">XAUUSD</button>
+                  <button type="button" data-pair="XAGUSD" onclick="selectPair('XAGUSD')" class="lg-btn lg-chip !py-1.5 !px-3">XAGUSD</button>
+                  <button type="button" data-pair="BTCUSD" onclick="selectPair('BTCUSD')" class="lg-btn lg-chip !py-1.5 !px-3">BTCUSD</button>
+                  <button type="button" data-pair="EURUSD" onclick="selectPair('EURUSD')" class="lg-btn lg-chip !py-1.5 !px-3">EURUSD</button>
+                  <button type="button" data-pair="GBPUSD" onclick="selectPair('GBPUSD')" class="lg-btn lg-chip !py-1.5 !px-3">GBPUSD</button>
+                  <button type="button" data-pair="USDJPY" onclick="selectPair('USDJPY')" class="lg-btn lg-chip !py-1.5 !px-3">USDJPY</button>
+                  <button type="button" data-pair="US30" onclick="selectPair('US30')" class="lg-btn lg-chip !py-1.5 !px-3">US30</button>
+                  <button type="button" data-pair="NAS100" onclick="selectPair('NAS100')" class="lg-btn lg-chip !py-1.5 !px-3">NAS100</button>
+                </div>
+              </div>
+            </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <label class="text-[11px] uppercase tracking-[0.14em] text-zinc-400">STATUS HASIL TRADE</label>
-            <select id="tStatusSelect" onchange="selectOutcome(this.value)" class="noir-input !w-auto !py-1 !px-3 !rounded-full text-xs font-mono">
-              <option value="TP" selected>TP</option>
-              <option value="SL">SL</option>
-              <option value="BEP">BEP</option>
-              <option value="Cut Profit">Cut Profit</option>
-              <option value="Cut Loss">Cut Loss</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-            <button type="button" data-out="TP" onclick="selectOutcome('TP')" class="press-shadow pill-choice is-on text-center">TP</button>
-            <button type="button" data-out="SL" onclick="selectOutcome('SL')" class="press-shadow pill-choice text-center">SL</button>
-            <button type="button" data-out="BEP" onclick="selectOutcome('BEP')" class="press-shadow pill-choice text-center">BEP</button>
-            <button type="button" data-out="Cut Profit" onclick="selectOutcome('Cut Profit')" class="press-shadow pill-choice text-center">Cut Profit</button>
-            <button type="button" data-out="Cut Loss" onclick="selectOutcome('Cut Loss')" class="press-shadow pill-choice text-center">Cut Loss</button>
-          </div>
-        </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-2">ARAH POSISI</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" data-dir="BUY" onclick="selectDirection('BUY')" class="lg-btn lg-chip is-active-chip">BUY / LONG</button>
+                  <button type="button" data-dir="SELL" onclick="selectDirection('SELL')" class="lg-btn lg-chip">SELL / SHORT</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-2">SESI MARKET</label>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button type="button" data-ses="Asia" onclick="selectSession('Asia')" class="lg-btn lg-chip !px-2">Asia</button>
+                  <button type="button" data-ses="London" onclick="selectSession('London')" class="lg-btn lg-chip is-active-chip !px-2">London</button>
+                  <button type="button" data-ses="NY" onclick="selectSession('NY')" class="lg-btn lg-chip !px-2">NY</button>
+                  <button type="button" data-ses="Overlap" onclick="selectSession('Overlap')" class="lg-btn lg-chip !px-2">Overlap</button>
+                </div>
+              </div>
+            </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">OPEN PRICE</label>
-            <input id="tOpen" type="number" step="any" value="3783.62" oninput="recalcTradePreview()" class="noir-input font-mono" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">SL PRICE</label>
-            <input id="tSl" type="number" step="any" value="3788.63" oninput="recalcTradePreview()" class="noir-input font-mono" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">TP PRICE</label>
-            <input id="tTp" type="number" step="any" value="3773.56" oninput="recalcTradePreview()" class="noir-input font-mono" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">EXIT PRICE (OPSI)</label>
-            <input id="tExit" type="number" step="any" placeholder="Ikut TP / SL" oninput="recalcTradePreview()" class="noir-input font-mono" />
-          </div>
-          <div>
-            <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">LOT SIZE (MT5)</label>
-            <input id="tLot" type="number" step="0.01" value="0.01" oninput="recalcTradePreview()" class="noir-input font-mono" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">LINK GAMBAR ENTRY TRADINGVIEW</label>
-          <div class="flex items-center gap-2">
-            <input id="tTvLink" type="text" placeholder="https://www.tradingview.com/x/..." class="noir-input flex-1" />
-            <button type="button" onclick="previewTvLink()" class="press-shadow px-4 py-2.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-zinc-200 shrink-0">
-              Cek Link
-            </button>
-          </div>
-        </div>
-
-        <div class="noir-subbox p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div>
-            <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">PLANNED R:R</div>
-            <div id="prevPlannedRr" class="text-sm font-bold font-mono text-white mt-1">1 : 0</div>
-          </div>
-          <div>
-            <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">ACTUAL R:R</div>
-            <div id="prevActualRr" class="text-sm font-bold font-mono text-white mt-1">0R</div>
-          </div>
-          <div>
-            <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">EST. P&amp;L</div>
-            <div id="prevEstPnl" class="text-sm font-bold font-mono text-white mt-1">0 USD</div>
-          </div>
-          <div>
-            <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">SALDO BARU</div>
-            <div id="prevNewBalance" class="text-sm font-bold font-mono text-white mt-1">1,000 USD</div>
-          </div>
-        </div>
-
-        <button type="submit" class="press-shadow w-full py-3.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-b from-white to-zinc-200 text-zinc-950">
-          Simpan Trade &amp; Sinkron ke Sheets
-        </button>
-      </form>
-
-      <div class="lg:col-span-5 space-y-5">
-        <div class="noir-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-start justify-between gap-2">
             <div>
-              <h2 class="text-lg font-semibold text-white">Kurva Ekuitas Saldo</h2>
-              <p class="text-xs text-zinc-400 mt-0.5">Pertumbuhan saldo per transaksi akun aktif</p>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-medium text-zinc-400">METODE / KONFLUENSI ENTRY (BISA PILIH BANYAK)</label>
+                <span id="selectedMethodCount" class="num-inter text-xs text-zinc-300">1 dipilih</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-m="Support" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">Support</button>
+                <button type="button" data-m="Resistance" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">Resistance</button>
+                <button type="button" data-m="Liquidity" onclick="toggleMethodPill(this)" class="lg-btn lg-chip is-active-chip">Liquidity</button>
+                <button type="button" data-m="Fibonacci" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">Fibonacci</button>
+                <button type="button" data-m="Order Block" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">Order Block</button>
+                <button type="button" data-m="BOS" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">BOS</button>
+                <button type="button" data-m="Agresif" onclick="toggleMethodPill(this)" class="lg-btn lg-chip">Agresif</button>
+              </div>
             </div>
-            <span id="equityTradeBadge" class="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.06] border border-white/10 text-zinc-300">
-              0 Trade
-            </span>
-          </div>
-          <div class="noir-subbox p-3">
-            <canvas id="equityCanvas" class="w-full h-48 block"></canvas>
-          </div>
-        </div>
 
-        <div class="noir-card p-5 sm:p-6 space-y-3">
-          <div>
-            <h2 class="text-lg font-semibold text-white">Performa Per Metode</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Akurasi &amp; net P&amp;L tiap konfluensi</p>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-medium text-zinc-400">STATUS HASIL TRADE</label>
+                <span id="activeOutcomeBadge" class="num-inter text-xs text-zinc-300 font-medium">TP</span>
+              </div>
+              <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                <button type="button" data-out="TP" onclick="selectOutcome('TP')" class="lg-btn lg-chip is-active-chip">TP</button>
+                <button type="button" data-out="SL" onclick="selectOutcome('SL')" class="lg-btn lg-chip">SL</button>
+                <button type="button" data-out="BEP" onclick="selectOutcome('BEP')" class="lg-btn lg-chip">BEP</button>
+                <button type="button" data-out="Cut Profit" onclick="selectOutcome('Cut Profit')" class="lg-btn lg-chip">Cut Profit</button>
+                <button type="button" data-out="Cut Loss" onclick="selectOutcome('Cut Loss')" class="lg-btn lg-chip">Cut Loss</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">OPEN PRICE</label>
+                <input id="tOpen" type="number" step="any" value="3783.62" oninput="recalcTradePreview()" class="lg-input num-inter" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">SL PRICE</label>
+                <input id="tSl" type="number" step="any" value="3788.63" oninput="recalcTradePreview()" class="lg-input num-inter" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">TP PRICE</label>
+                <input id="tTp" type="number" step="any" value="3773.56" oninput="recalcTradePreview()" class="lg-input num-inter" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">EXIT PRICE (OPSI)</label>
+                <input id="tExit" type="number" step="any" placeholder="Ikut TP / SL" oninput="recalcTradePreview()" class="lg-input num-inter" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">LOT SIZE (MT5)</label>
+                <input id="tLot" type="number" step="0.01" value="0.01" oninput="recalcTradePreview()" class="lg-input num-inter" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-400 mb-1.5">LINK GAMBAR ENTRY TRADINGVIEW</label>
+              <div class="flex items-center gap-2">
+                <input id="tTvLink" type="text" placeholder="https://www.tradingview.com/x/..." class="lg-input flex-1" />
+                <button type="button" onclick="previewTvLink()" class="lg-btn px-4 py-2.5 rounded-full text-xs font-medium shrink-0">
+                  Cek Link
+                </button>
+              </div>
+            </div>
+
+            <div class="lg-sub p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <div class="text-xs font-medium text-zinc-400">PLANNED R:R</div>
+                <div id="prevPlannedRr" class="num-inter text-sm font-bold text-white mt-1">1 : 0</div>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-zinc-400">ACTUAL R:R</div>
+                <div id="prevActualRr" class="num-inter text-sm font-bold text-white mt-1">0R</div>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-zinc-400">EST. P&amp;L</div>
+                <div id="prevEstPnl" class="num-inter text-sm font-bold text-white mt-1">0 USD</div>
+              </div>
+              <div>
+                <div class="text-xs font-medium text-zinc-400">SALDO BARU</div>
+                <div id="prevNewBalance" class="num-inter text-sm font-bold text-white mt-1">1,000 USD</div>
+              </div>
+            </div>
+
+            <button type="submit" class="lg-btn lg-btn-solid w-full py-3.5 rounded-full text-xs sm:text-sm font-bold">
+              Simpan Trade &amp; Sinkron ke Sheets
+            </button>
+          </form>
+        </section>
+
+        <!-- MENU 3: RIWAYAT -->
+        <section id="page-riwayat" class="menu-page">
+          <div class="lg-panel p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="historyHeading" class="text-lg font-semibold text-white">Riwayat Transaksi (Akun Utama)</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Klik tautan chart TradingView untuk meninjau ulang setup entry.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="exportTradesCsv()" class="lg-btn px-4 py-2 rounded-full text-xs font-medium">
+                  Ekspor CSV
+                </button>
+                <button type="button" onclick="clearAccountTrades()" class="lg-btn px-4 py-2 rounded-full text-xs font-medium">
+                  Hapus Riwayat
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto lg-sub p-2">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="border-b border-white/15 text-xs font-medium text-zinc-400">
+                    <th class="py-3 px-3">TANGGAL</th>
+                    <th class="py-3 px-3">PAIR</th>
+                    <th class="py-3 px-3">SESI</th>
+                    <th class="py-3 px-3">ARAH</th>
+                    <th class="py-3 px-3">METODE</th>
+                    <th class="py-3 px-3">LOT</th>
+                    <th class="py-3 px-3">STATUS</th>
+                    <th class="py-3 px-3">R:R</th>
+                    <th class="py-3 px-3">NET P&amp;L</th>
+                    <th class="py-3 px-3">SALDO</th>
+                    <th class="py-3 px-3">CHART</th>
+                    <th class="py-3 px-3 text-center">AKSI</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody" class="text-xs divide-y divide-white/10"></tbody>
+              </table>
+            </div>
           </div>
-          <div id="methodStatsBox" class="noir-subbox p-4 text-xs text-zinc-400 text-center">
-            Belum ada data metode pada akun ini.
+        </section>
+
+        <!-- MENU 4: SHEETS -->
+        <section id="page-sheets" class="menu-page">
+          <div class="lg-panel p-5 sm:p-6 space-y-4 max-w-3xl mx-auto">
+            <div>
+              <div class="text-xs font-medium text-zinc-400">KONEKSI TERPISAH PER PENGGUNA</div>
+              <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Google Sheets &amp; Apps Script</h2>
+              <p class="text-xs text-zinc-400 mt-1">
+                Setiap pengguna menempelkan URL Web App Apps Script dan Link Google Sheets miliknya sendiri di browser masing-masing agar data tersimpan di sheet pribadi secara terpisah.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">LABEL PENGGUNA</label>
+                <input id="cfgLabel" type="text" placeholder="Contoh: Ruang Pribadi" class="lg-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">URL WEB APP APPS SCRIPT (/EXEC)</label>
+                <input id="cfgExec" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="lg-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">LINK FILE GOOGLE SHEETS</label>
+                <input id="cfgSheet" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="lg-input" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" onclick="saveSheetsSettings()" class="lg-btn lg-btn-solid px-5 py-2.5 rounded-full text-xs font-semibold">
+                Simpan Koneksi Sheet
+              </button>
+              <button type="button" onclick="openSheetLink()" class="lg-btn px-5 py-2.5 rounded-full text-xs font-medium">
+                Buka Sheet ↗
+              </button>
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
     </div>
-
-    <!-- RIWAYAT TRANSAKSI -->
-    <section id="sec-history" class="noir-card p-5 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="historyHeading" class="text-lg font-semibold text-white">Riwayat Transaksi (Akun Utama)</h2>
-          <p class="text-xs text-zinc-400 mt-0.5">Klik tautan chart TradingView untuk meninjau ulang setup entry.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="exportTradesCsv()" class="press-shadow px-4 py-2 rounded-full text-xs font-medium bg-white/[0.05] border border-white/15 text-zinc-200">
-            Ekspor CSV
-          </button>
-          <button type="button" onclick="clearAccountTrades()" class="press-shadow px-4 py-2 rounded-full text-xs font-medium bg-white/[0.05] border border-white/15 text-zinc-300">
-            Hapus Riwayat
-          </button>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto noir-subbox p-2">
-        <table class="w-full text-left border-collapse min-w-[780px]">
-          <thead>
-            <tr class="border-b border-white/10 text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-              <th class="py-3 px-3">TANGGAL</th>
-              <th class="py-3 px-3">PAIR</th>
-              <th class="py-3 px-3">SESI</th>
-              <th class="py-3 px-3">ARAH</th>
-              <th class="py-3 px-3">METODE</th>
-              <th class="py-3 px-3">LOT</th>
-              <th class="py-3 px-3">STATUS</th>
-              <th class="py-3 px-3">R:R</th>
-              <th class="py-3 px-3">NET P&amp;L</th>
-              <th class="py-3 px-3">SALDO</th>
-              <th class="py-3 px-3">CHART</th>
-              <th class="py-3 px-3 text-center">AKSI</th>
-            </tr>
-          </thead>
-          <tbody id="historyTableBody" class="text-xs divide-y divide-white/[0.06]"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- PENGATURAN SHEETS PRIBADI PER PENGGUNA -->
-    <section id="sec-sheets" class="noir-card p-5 sm:p-6 space-y-4">
-      <div>
-        <div class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">KONEKSI TERPISAH PER PENGGUNA</div>
-        <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Google Sheets &amp; Apps Script</h2>
-        <p class="text-xs text-zinc-400 mt-1">
-          Setiap pengguna menempelkan URL Web App Apps Script dan Link Google Sheets miliknya sendiri di browser masing-masing agar data tersimpan di sheet pribadi secara terpisah.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">LABEL PENGGUNA</label>
-          <input id="cfgLabel" type="text" placeholder="Contoh: Ruang Pribadi" class="noir-input" />
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">URL WEB APP APPS SCRIPT (/EXEC)</label>
-          <input id="cfgExec" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="noir-input" />
-        </div>
-        <div>
-          <label class="block text-[11px] uppercase tracking-[0.14em] text-zinc-400 mb-1.5">LINK FILE GOOGLE SHEETS</label>
-          <input id="cfgSheet" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="noir-input" />
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-2.5">
-        <button type="button" onclick="saveSheetsSettings()" class="press-shadow px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950">
-          Simpan Koneksi Sheet
-        </button>
-        <button type="button" onclick="openSheetLink()" class="press-shadow px-5 py-2.5 rounded-full text-xs font-medium bg-white/[0.06] border border-white/15 text-zinc-100">
-          Buka Sheet ↗
-        </button>
-      </div>
-    </section>
   </div>
 
   <!-- MODAL TAMBAH AKUN BARU -->
   <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="noir-card w-full max-w-md p-6 space-y-4">
+    <div class="lg-panel w-full max-w-md p-6 space-y-4">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold text-white">Tambah Akun Trading</h3>
-        <button type="button" onclick="closeAddAccountModal()" class="press-shadow px-3 py-1 rounded-full text-xs bg-white/[0.06] border border-white/15 text-zinc-300">
+        <button type="button" onclick="closeAddAccountModal()" class="lg-btn px-3.5 py-1 rounded-full text-xs">
           Tutup
         </button>
       </div>
       <div>
-        <label class="block text-xs text-zinc-400 mb-1.5">Nama Akun (1 Akun = 1 Tab di Sheet)</label>
-        <input id="modalAccName" type="text" placeholder="Contoh: EXNESS 1 atau HFM" class="noir-input" />
+        <label class="block text-xs font-medium text-zinc-400 mb-1.5">Nama Akun (1 Akun = 1 Tab di Sheet)</label>
+        <input id="modalAccName" type="text" placeholder="Contoh: EXNESS 1 atau HFM" class="lg-input" />
       </div>
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Mata Uang</label>
-          <select id="modalAccCurrency" class="noir-input">
-            <option value="USD">USD</option>
-            <option value="USC">USC</option>
-            <option value="IDR">IDR</option>
-            <option value="IDC">IDC</option>
-          </select>
+          <label class="block text-xs font-medium text-zinc-400 mb-2">Mata Uang</label>
+          <div id="modalCurrencyPills" class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-mcur="USD" onclick="selectModalCurrency('USD')" class="lg-btn lg-chip is-active-chip !py-1.5">USD</button>
+            <button type="button" data-mcur="USC" onclick="selectModalCurrency('USC')" class="lg-btn lg-chip !py-1.5">USC</button>
+            <button type="button" data-mcur="IDR" onclick="selectModalCurrency('IDR')" class="lg-btn lg-chip !py-1.5">IDR</button>
+            <button type="button" data-mcur="IDC" onclick="selectModalCurrency('IDC')" class="lg-btn lg-chip !py-1.5">IDC</button>
+          </div>
         </div>
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Deposit Awal</label>
-          <input id="modalAccDeposit" type="number" step="any" value="1000" class="noir-input font-mono" />
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Deposit Awal</label>
+          <input id="modalAccDeposit" type="number" step="any" value="1000" class="lg-input num-inter" />
         </div>
       </div>
-      <button type="button" onclick="createNewAccount()" class="press-shadow w-full py-3 rounded-full text-xs font-bold bg-white text-zinc-950">
+      <button type="button" onclick="createNewAccount()" class="lg-btn lg-btn-solid w-full py-3 rounded-full text-xs font-bold">
         Simpan &amp; Aktifkan Akun
       </button>
     </div>
   </div>
 
-  <!-- BOTTOM BAR LIQUID GLASS BERGRADASI -->
-  <nav aria-label="Navigasi Bawah" class="bottom-liquid-dock grid grid-cols-4 gap-1">
-    <button type="button" data-nav="sec-overview" onclick="navJump('sec-overview', this)" class="press-shadow dock-nav-btn dock-active-pill py-2 rounded-full text-xs text-center">
-      Beranda
+  <!-- BOTTOM DOCK LIQUID GLASS MONOKROM -->
+  <nav aria-label="Navigasi Menu" class="bottom-dock-glass grid grid-cols-4 gap-1">
+    <button type="button" data-tab="beranda" onclick="activateMenu('beranda')" class="dock-item is-selected-tab">
+      <span class="w-6 h-6 rounded-full lg-btn inline-flex items-center justify-center text-xs">⌂</span>
+      <span class="text-xs">Beranda</span>
     </button>
-    <button type="button" data-nav="sec-trade" onclick="navJump('sec-trade', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
-      Trade
+    <button type="button" data-tab="trade" onclick="activateMenu('trade')" class="dock-item">
+      <span class="w-6 h-6 rounded-full lg-btn inline-flex items-center justify-center text-xs">✎</span>
+      <span class="text-xs">Trade</span>
     </button>
-    <button type="button" data-nav="sec-history" onclick="navJump('sec-history', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
-      Riwayat
+    <button type="button" data-tab="riwayat" onclick="activateMenu('riwayat')" class="dock-item">
+      <span class="w-6 h-6 rounded-full lg-btn inline-flex items-center justify-center text-xs">☰</span>
+      <span class="text-xs">Riwayat</span>
     </button>
-    <button type="button" data-nav="sec-sheets" onclick="navJump('sec-sheets', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
-      Sheets
+    <button type="button" data-tab="sheets" onclick="activateMenu('sheets')" class="dock-item">
+      <span class="w-6 h-6 rounded-full lg-btn inline-flex items-center justify-center text-xs">⊞</span>
+      <span class="text-xs">Sheets</span>
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_GLASS_V4";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V6";
+    const MENUS = ["beranda", "trade", "riwayat", "sheets"];
 
     const DEFAULT_DATA = {
+      activeMenu: "beranda",
       activeId: "acc-main",
       sheets: {
         label: "Ruang Pribadi",
@@ -642,9 +751,11 @@
     };
 
     let formState = {
+      pair: "XAUUSD",
       direction: "BUY",
       session: "London",
-      outcome: "TP"
+      outcome: "TP",
+      modalCurrency: "USD"
     };
 
     let appData = loadData();
@@ -667,6 +778,7 @@
         if (!raw) return structuredClone(DEFAULT_DATA);
         const parsed = JSON.parse(raw);
         return {
+          activeMenu: MENUS.includes(parsed.activeMenu) ? parsed.activeMenu : "beranda",
           activeId: parsed.activeId || "acc-main",
           sheets: {
             label: parsed.sheets?.label ?? "Ruang Pribadi",
@@ -695,27 +807,32 @@
     }
 
     document.addEventListener("pointerdown", (e) => {
-      const btn = e.target?.closest?.(".press-shadow");
+      const btn = e.target?.closest?.(".lg-btn, .dock-item");
       if (!btn || btn.disabled) return;
-      btn.classList.add("is-pressed-shadow");
-      setTimeout(() => btn.classList.remove("is-pressed-shadow"), 220);
+      btn.classList.add("is-pressed");
+      setTimeout(() => btn.classList.remove("is-pressed"), 210);
     });
 
-    function navJump(sectionId, btnEl) {
-      document.querySelectorAll(".dock-nav-btn").forEach((el) => {
-        el.classList.remove("dock-active-pill");
-        el.classList.add("font-medium", "text-zinc-200");
-      });
-      if (btnEl) {
-        btnEl.classList.remove("font-medium", "text-zinc-200");
-        btnEl.classList.add("dock-active-pill");
-      }
-      scrollToSection(sectionId);
-    }
+    function activateMenu(menuName) {
+      if (!MENUS.includes(menuName)) return;
+      appData.activeMenu = menuName;
+      saveData();
 
-    function scrollToSection(id) {
-      const target = document.getElementById(id);
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      MENUS.forEach((name) => {
+        const page = document.getElementById("page-" + name);
+        page.classList.toggle("is-current-page", name === menuName);
+      });
+
+      document.querySelectorAll(".dock-item").forEach((item) => {
+        item.classList.toggle("is-selected-tab", item.dataset.tab === menuName);
+      });
+
+      const stage = document.getElementById("mainStage");
+      if (stage) stage.scrollTop = 0;
+
+      if (menuName === "beranda") {
+        setTimeout(() => renderEquityCurve(getCurrentAccount()), 30);
+      }
     }
 
     function getCurrentAccount() {
@@ -766,10 +883,10 @@
 
       if (locked) {
         hintEl.textContent = `Deposit hari ini (${getTodayKey()}) sudah disimpan — kolom terkunci hingga besok.`;
-        hintEl.className = "text-[11px] text-zinc-400 font-mono";
+        hintEl.className = "num-inter text-xs text-zinc-300";
       } else {
         hintEl.textContent = "Batas deposit: 1 kali per hari. Setelah disimpan, kolom terkunci sampai hari berikutnya.";
-        hintEl.className = "text-[11px] text-zinc-400";
+        hintEl.className = "text-xs text-zinc-400";
       }
     }
 
@@ -802,7 +919,15 @@
       recalcTradePreview();
     }
 
+    function selectModalCurrency(cur) {
+      formState.modalCurrency = cur;
+      document.querySelectorAll("[data-mcur]").forEach((b) => {
+        b.classList.toggle("is-active-chip", b.dataset.mcur === cur);
+      });
+    }
+
     function openAddAccountModal() {
+      selectModalCurrency("USD");
       document.getElementById("accountModal").classList.remove("hidden");
       document.getElementById("modalAccName").focus();
     }
@@ -813,7 +938,7 @@
 
     function createNewAccount() {
       const name = document.getElementById("modalAccName").value.trim();
-      const currency = document.getElementById("modalAccCurrency").value;
+      const currency = formState.modalCurrency || "USD";
       const deposit = Number(document.getElementById("modalAccDeposit").value) || 0;
       if (!name) {
         showNotice("Isi nama akun terlebih dahulu.");
@@ -837,10 +962,18 @@
       showNotice(`Akun "${name}" aktif.`);
     }
 
+    function selectPair(pairName) {
+      formState.pair = pairName;
+      document.querySelectorAll("[data-pair]").forEach((b) => {
+        b.classList.toggle("is-active-chip", b.dataset.pair === pairName);
+      });
+      recalcTradePreview();
+    }
+
     function selectDirection(dir) {
       formState.direction = dir;
       document.querySelectorAll("[data-dir]").forEach((b) => {
-        b.classList.toggle("is-on", b.dataset.dir === dir);
+        b.classList.toggle("is-active-chip", b.dataset.dir === dir);
       });
       recalcTradePreview();
     }
@@ -848,29 +981,37 @@
     function selectSession(ses) {
       formState.session = ses;
       document.querySelectorAll("[data-ses]").forEach((b) => {
-        b.classList.toggle("is-on", b.dataset.ses === ses);
+        b.classList.toggle("is-active-chip", b.dataset.ses === ses);
       });
     }
 
     function toggleMethodPill(btn) {
-      btn.classList.toggle("is-on");
-      const count = document.querySelectorAll("[data-m].is-on").length;
+      btn.classList.toggle("is-active-chip");
+      const count = document.querySelectorAll("[data-m].is-active-chip").length;
       document.getElementById("selectedMethodCount").textContent = `${count} dipilih`;
     }
 
     function getSelectedMethodsText() {
-      return Array.from(document.querySelectorAll("[data-m].is-on"))
+      return Array.from(document.querySelectorAll("[data-m].is-active-chip"))
         .map((b) => b.dataset.m)
         .join(", ");
     }
 
     function selectOutcome(outVal) {
       formState.outcome = outVal;
-      document.getElementById("tStatusSelect").value = outVal;
+      document.getElementById("activeOutcomeBadge").textContent = outVal;
       document.querySelectorAll("[data-out]").forEach((b) => {
-        b.classList.toggle("is-on", b.dataset.out === outVal);
+        b.classList.toggle("is-active-chip", b.dataset.out === outVal);
       });
       recalcTradePreview();
+    }
+
+    function getPairPipScale(pairName) {
+      const p = String(pairName || "").toUpperCase();
+      if (p.includes("XAU") || p.includes("XAG")) return 10;
+      if (p.includes("BTC") || p.includes("US30") || p.includes("NAS100")) return 1;
+      if (p.includes("JPY")) return 100;
+      return 10000;
     }
 
     function calcTradeNumbers() {
@@ -880,9 +1021,8 @@
       const tp = Number(document.getElementById("tTp").value) || 0;
       const exitVal = document.getElementById("tExit").value;
       const lot = Number(document.getElementById("tLot").value) || 0;
-      const assetType = document.getElementById("tAssetType").value;
 
-      const pipScale = assetType === "Metal" ? 10 : assetType === "Index" ? 1 : 10000;
+      const pipScale = getPairPipScale(formState.pair);
       const pipMultiplier = acc.currency === "USC" ? 100 : acc.currency === "IDR" ? 1600 : acc.currency === "IDC" ? 16 : 1;
 
       const riskDist = Math.abs(open - sl);
@@ -920,7 +1060,7 @@
       document.getElementById("prevActualRr").textContent = calc.actualRrText;
       const estEl = document.getElementById("prevEstPnl");
       estEl.textContent = `${calc.estPnl > 0 ? "+" : ""}${fmtNumber(calc.estPnl)} ${calc.currency}`;
-      estEl.className = `text-sm font-bold font-mono mt-1 ${calc.estPnl > 0 ? "text-emerald-400" : calc.estPnl < 0 ? "text-rose-400" : "text-white"}`;
+      estEl.className = `num-inter text-sm font-bold mt-1 ${calc.estPnl > 0 ? "text-emerald-400" : calc.estPnl < 0 ? "text-rose-400" : "text-white"}`;
       document.getElementById("prevNewBalance").textContent = `${fmtNumber(calc.newBal)} ${calc.currency}`;
     }
 
@@ -937,7 +1077,7 @@
       const trade = {
         id: "tr-" + Date.now(),
         date: document.getElementById("tDate").value,
-        pair: document.getElementById("tPair").value.trim().toUpperCase(),
+        pair: formState.pair,
         session: formState.session,
         direction: formState.direction,
         methods: getSelectedMethodsText(),
@@ -956,7 +1096,7 @@
 
       const endpoint = (appData.sheets.execUrl || "").trim();
       if (!endpoint) {
-        showNotice("Trade tersimpan. Isi URL Apps Script di bagian Sheets untuk sinkron otomatis.");
+        showNotice("Trade tersimpan. Isi URL Apps Script di menu Sheets untuk sinkron otomatis.");
         return;
       }
 
@@ -989,6 +1129,7 @@
     function resetTradeForm() {
       document.getElementById("tExit").value = "";
       document.getElementById("tTvLink").value = "";
+      selectPair("XAUUSD");
       selectDirection("BUY");
       selectSession("London");
       selectOutcome("TP");
@@ -1054,7 +1195,7 @@
     function openSheetLink() {
       const url = (appData.sheets.sheetUrl || document.getElementById("cfgSheet")?.value || "").trim();
       if (!url) {
-        scrollToSection("sec-sheets");
+        activateMenu("sheets");
         showNotice("Masukkan Link File Google Sheets terlebih dahulu.");
         return;
       }
@@ -1063,11 +1204,12 @@
 
     function renderEquityCurve(acc) {
       const canvas = document.getElementById("equityCanvas");
+      if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
       const w = Math.max(240, rect.width);
-      const h = Math.max(160, rect.height);
+      const h = Math.max(150, rect.height);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1083,7 +1225,7 @@
       const maxV = Math.max(...points);
       const span = maxV - minV || 1;
       const padX = 24;
-      const padY = 26;
+      const padY = 24;
       const plotW = w - padX * 2;
       const plotH = h - padY * 2;
 
@@ -1095,7 +1237,7 @@
 
       if (coords.length === 1) {
         ctx.setLineDash([4, 5]);
-        ctx.strokeStyle = "rgba(255,255,255,0.25)";
+        ctx.strokeStyle = "rgba(255,255,255,0.28)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(padX, h / 2);
@@ -1111,7 +1253,7 @@
       }
 
       const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
-      grad.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+      grad.addColorStop(0, "rgba(255, 255, 255, 0.25)");
       grad.addColorStop(1, "rgba(255, 255, 255, 0.0)");
 
       ctx.beginPath();
@@ -1142,9 +1284,12 @@
       const deposit = Number(acc.deposit) || 0;
       const trades = acc.trades || [];
 
-      const sel = document.getElementById("accountSelect");
-      sel.innerHTML = appData.accounts
-        .map((a) => `<option value="${a.id}" ${a.id === acc.id ? "selected" : ""}>${escHtml(a.name)} (${escHtml(a.currency)})</option>`)
+      const pillContainer = document.getElementById("accountPillList");
+      pillContainer.innerHTML = appData.accounts
+        .map((a) => {
+          const active = a.id === acc.id;
+          return `<button type="button" onclick="switchAccount('${a.id}')" class="lg-btn lg-chip num-inter !py-1.5 !px-3.5 ${active ? "is-active-chip" : ""}">${escHtml(a.name)} (${escHtml(a.currency)})</button>`;
+        })
         .join("");
 
       const prefix = appData.sheets.label ? `${escHtml(appData.sheets.label)} • ` : "";
@@ -1154,7 +1299,7 @@
       document.getElementById("historyHeading").textContent = `Riwayat Transaksi (${acc.name})`;
 
       document.querySelectorAll("[data-cur]").forEach((b) => {
-        b.classList.toggle("is-on", b.dataset.cur === cur);
+        b.classList.toggle("is-active-chip", b.dataset.cur === cur);
       });
       updateUnitHint(cur);
       document.getElementById("depositInput").value = deposit;
@@ -1188,7 +1333,7 @@
       document.getElementById("heroDepositDisplay").textContent = `${fmtNumber(deposit)} ${cur}`;
       const heroPnl = document.getElementById("heroPnlDisplay");
       heroPnl.textContent = `${netPnl > 0 ? "+" : ""}${fmtNumber(netPnl)} ${cur}`;
-      heroPnl.className = netPnl > 0 ? "text-emerald-400" : netPnl < 0 ? "text-rose-400" : "text-zinc-200";
+      heroPnl.className = netPnl > 0 ? "text-emerald-400 font-medium" : netPnl < 0 ? "text-rose-400 font-medium" : "text-zinc-200 font-medium";
 
       document.getElementById("mReturn").textContent = `${retPct > 0 ? "+" : ""}${retPct.toFixed(1)}%`;
       document.getElementById("mWinrate").textContent = `${winratePct.toFixed(0)}%`;
@@ -1214,21 +1359,21 @@
       const methodBox = document.getElementById("methodStatsBox");
       const mKeys = Object.keys(methodMap);
       if (!mKeys.length) {
-        methodBox.className = "noir-subbox p-4 text-xs text-zinc-400 text-center";
+        methodBox.className = "lg-sub p-4 text-xs text-zinc-400 text-center";
         methodBox.textContent = "Belum ada data metode pada akun ini.";
       } else {
-        methodBox.className = "noir-subbox p-3 space-y-2";
+        methodBox.className = "lg-sub p-3 space-y-2";
         methodBox.innerHTML = mKeys
           .map((k) => {
             const st = methodMap[k];
             const accRate = st.count > 0 ? ((st.wins / st.count) * 100).toFixed(0) : "0";
             return `
-              <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/[0.06] last:border-none">
+              <div class="flex items-center justify-between text-xs py-1.5 border-b border-white/10 last:border-none">
                 <div>
                   <span class="font-semibold text-white">${escHtml(k)}</span>
-                  <span class="text-zinc-400 ml-1.5">(${st.count}x • WR ${accRate}%)</span>
+                  <span class="num-inter text-zinc-400 ml-1.5">(${st.count}x • WR ${accRate}%)</span>
                 </div>
-                <span class="font-mono font-semibold ${st.pnl >= 0 ? "text-emerald-400" : "text-rose-400"}">
+                <span class="num-inter font-semibold ${st.pnl >= 0 ? "text-emerald-400" : "text-rose-400"}">
                   ${st.pnl > 0 ? "+" : ""}${fmtNumber(st.pnl)} ${escHtml(cur)}
                 </span>
               </div>
@@ -1239,7 +1384,7 @@
 
       const tbody = document.getElementById("historyTableBody");
       if (!trades.length) {
-        tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-zinc-500">Belum ada transaksi tercatat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-zinc-400">Belum ada transaksi tercatat.</td></tr>`;
       } else {
         let runningBal = deposit;
         const rowsWithBal = trades.map((t) => {
@@ -1256,20 +1401,20 @@
               ? `<a href="${escHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white">Chart ↗</a>`
               : `<span class="text-zinc-500">-</span>`;
             return `
-              <tr class="hover:bg-white/[0.03]">
-                <td class="py-3 px-3 font-mono text-zinc-300 whitespace-nowrap">${escHtml(t.date)}</td>
-                <td class="py-3 px-3 font-mono font-semibold text-white whitespace-nowrap">${escHtml(t.pair)}</td>
+              <tr class="hover:bg-white/[0.04]">
+                <td class="py-3 px-3 num-inter text-zinc-300 whitespace-nowrap">${escHtml(t.date)}</td>
+                <td class="py-3 px-3 num-inter font-semibold text-white whitespace-nowrap">${escHtml(t.pair)}</td>
                 <td class="py-3 px-3 text-zinc-300 whitespace-nowrap">${escHtml(t.session)}</td>
-                <td class="py-3 px-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/[0.06] border border-white/10 text-zinc-200">${escHtml(t.direction)}</span></td>
+                <td class="py-3 px-3 whitespace-nowrap"><span class="lg-btn lg-chip !py-0.5 !px-2.5 text-xs">${escHtml(t.direction)}</span></td>
                 <td class="py-3 px-3 text-zinc-300">${escHtml(t.methods || "-")}</td>
-                <td class="py-3 px-3 font-mono text-zinc-300">${escHtml(String(t.lot))}</td>
-                <td class="py-3 px-3 font-mono text-zinc-200 whitespace-nowrap">${escHtml(t.status)}</td>
-                <td class="py-3 px-3 font-mono text-zinc-300 whitespace-nowrap">${escHtml(t.rr || "0R")}</td>
-                <td class="py-3 px-3 font-mono font-semibold whitespace-nowrap ${pnlColor}">${pnl > 0 ? "+" : ""}${fmtNumber(pnl)} ${escHtml(cur)}</td>
-                <td class="py-3 px-3 font-mono text-white whitespace-nowrap">${fmtNumber(t.calcBal)} ${escHtml(cur)}</td>
+                <td class="py-3 px-3 num-inter text-zinc-300">${escHtml(String(t.lot))}</td>
+                <td class="py-3 px-3 num-inter text-zinc-200 whitespace-nowrap">${escHtml(t.status)}</td>
+                <td class="py-3 px-3 num-inter text-zinc-300 whitespace-nowrap">${escHtml(t.rr || "0R")}</td>
+                <td class="py-3 px-3 num-inter font-semibold whitespace-nowrap ${pnlColor}">${pnl > 0 ? "+" : ""}${fmtNumber(pnl)} ${escHtml(cur)}</td>
+                <td class="py-3 px-3 num-inter font-medium text-white whitespace-nowrap">${fmtNumber(t.calcBal)} ${escHtml(cur)}</td>
                 <td class="py-3 px-3 whitespace-nowrap">${chartCell}</td>
                 <td class="py-3 px-3 text-center">
-                  <button type="button" onclick="deleteTrade('${t.id}')" class="press-shadow px-2.5 py-1 rounded-full text-[11px] bg-white/[0.05] border border-white/10 text-zinc-400 hover:text-white">
+                  <button type="button" onclick="deleteTrade('${t.id}')" class="lg-btn px-2.5 py-1 rounded-full text-xs text-zinc-200">
                     ✕
                   </button>
                 </td>
@@ -1293,6 +1438,7 @@
     }
 
     document.getElementById("tDate").valueAsDate = new Date();
+    activateMenu(appData.activeMenu || "beranda");
     renderDashboard();
     recalcTradePreview();
     window.addEventListener("resize", () => renderEquityCurve(getCurrentAccount()));
