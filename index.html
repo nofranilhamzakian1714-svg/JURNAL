@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090B" />
+  <meta name="theme-color" content="#070709" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>JURNAL TRADING</title>
@@ -24,10 +24,10 @@
   </script>
   <style>
     :root {
-      --bg-obsidian: #09090B;
-      --bg-charcoal: #111114;
-      --glass-surface: rgba(24, 24, 27, 0.72);
-      --glass-border: rgba(255, 255, 255, 0.12);
+      --bg-base: #070709;
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.022) 100%);
+      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-highlight: rgba(255, 255, 255, 0.22);
     }
 
     * {
@@ -38,29 +38,37 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background-color: var(--bg-obsidian);
+      background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.06), transparent 42%),
-        radial-gradient(circle at 82% 18%, rgba(161, 161, 170, 0.05), transparent 45%);
+        radial-gradient(ellipse 75% 45% at 15% 0%, rgba(255, 255, 255, 0.085), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(161, 161, 170, 0.065), transparent 60%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(39, 39, 42, 0.35), transparent 70%);
       color: #F4F4F5;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
-      padding-bottom: 92px;
+      padding-bottom: 104px;
     }
 
-    .liquid-glass {
-      background: var(--glass-surface);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+    .glass-panel {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(155%);
+      -webkit-backdrop-filter: blur(24px) saturate(155%);
       border: 1px solid var(--glass-border);
+      border-radius: 26px;
       box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-        0 12px 32px -12px rgba(0, 0, 0, 0.75);
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+        0 20px 50px -18px rgba(0, 0, 0, 0.85);
     }
 
-    .liquid-subcard {
-      background: rgba(15, 15, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+    .glass-pill-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(12, 12, 15, 0.55) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11);
     }
 
     /* Animasi tombol: Tenggelam -> Timbul -> Goyang */
@@ -72,34 +80,38 @@
         transform: translateY(3px) scale(0.95) rotate(0deg);
       }
       52% {
-        transform: translateY(-3px) scale(1.03) rotate(-2.5deg);
+        transform: translateY(-3px) scale(1.035) rotate(-2.6deg);
       }
-      74% {
-        transform: translateY(-1px) scale(1.01) rotate(2.5deg);
+      75% {
+        transform: translateY(-1px) scale(1.01) rotate(2.6deg);
       }
       100% {
         transform: translateY(0) scale(1) rotate(0deg);
       }
     }
 
-    .btn-motion {
+    .btn-glass {
       position: relative;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .btn-motion:active {
+    .btn-glass:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-glass:active {
       transform: translateY(3px) scale(0.95);
     }
 
-    .btn-motion.is-wiggling {
-      animation: sinkPopWiggle 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    .btn-glass.is-wiggling {
+      animation: sinkPopWiggle 0.44s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Transisi perpindahan layar antar tab */
-    @keyframes screenEnter {
+    @keyframes screenFadeSlide {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.99);
+        transform: translateY(14px) scale(0.988);
       }
       to {
         opacity: 1;
@@ -107,124 +119,156 @@
       }
     }
 
-    .screen-panel {
+    .screen-view {
       display: none;
     }
 
-    .screen-panel.is-active {
+    .screen-view.is-active {
       display: block;
-      animation: screenEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: screenFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .input-noir {
+    .field-glass {
       width: 100%;
-      background: rgba(9, 9, 11, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 12px;
+      background: rgba(10, 10, 13, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 16px;
+      padding: 11px 14px;
       font-size: 14px;
-      color: #FAFAFA;
+      color: #F4F4F5;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .input-noir:focus {
-      border-color: rgba(255, 255, 255, 0.42);
+    .field-glass:focus {
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(16, 16, 20, 0.82);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+
+    .method-pill {
+      border-radius: 9999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: #D4D4D8;
+    }
+
+    .method-pill.is-selected {
+      background: #FFFFFF;
+      color: #09090B;
+      border-color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.18);
     }
   </style>
 </head>
 <body>
-  <div class="max-w-3xl mx-auto px-4 pt-5">
-    <!-- Header Atas -->
-    <header class="liquid-glass rounded-2xl px-4 py-3.5 mb-5 flex items-center justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-          <h1 class="text-base sm:text-lg font-bold tracking-wider text-white">JURNAL TRADING</h1>
+  <div class="max-w-3xl mx-auto px-4 pt-6 space-y-5">
+    <!-- Top Glass Bar -->
+    <header class="glass-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.8)]"></span>
+          <h1 class="text-base sm:text-lg font-bold tracking-[0.14em] text-white truncate">JURNAL TRADING</h1>
         </div>
-        <p id="activeWorkspaceLabel" class="text-xs text-zinc-400 mt-0.5">
-          Ruang Kerja Pribadi • Akun: <span id="headerAccountName" class="text-zinc-200 font-medium">Akun Utama</span>
+        <p id="workspaceSubtitle" class="text-xs text-zinc-400 mt-1 truncate">
+          Ruang Pribadi • Akun: <span id="activeAccountText" class="text-zinc-200 font-medium">Akun Utama</span>
         </p>
       </div>
 
       <div class="flex items-center gap-2">
-        <button type="button" onclick="openSheetLink()" class="btn-motion px-3 py-2 rounded-xl text-xs font-medium bg-zinc-900/90 hover:bg-zinc-800 border border-white/15 text-zinc-100">
-          Sheet ↗
+        <button type="button" onclick="openSheetUrl()" class="btn-glass px-3.5 py-2 rounded-full text-xs font-medium bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-zinc-100">
+          Buka Sheet ↗
         </button>
-        <button type="button" onclick="switchScreen('sheets')" class="btn-motion px-3 py-2 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200">
-          Atur Sheet
+        <button type="button" onclick="switchView('sheets')" class="btn-glass px-4 py-2 rounded-full text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 shadow-lg shadow-white/10">
+          Sheets
         </button>
       </div>
     </header>
 
-    <!-- Banner Status -->
-    <div id="statusToast" class="hidden mb-4 px-4 py-2.5 rounded-xl text-xs font-medium liquid-glass border-white/20 text-zinc-100"></div>
+    <!-- Floating Notice -->
+    <div id="noticeBanner" class="hidden glass-pill-card px-4 py-3 text-xs text-zinc-100 border-white/20"></div>
 
-    <!-- LAYAR 1: BERANDA / RINGKASAN -->
-    <section id="screen-home" class="screen-panel is-active space-y-4">
-      <div class="liquid-glass rounded-2xl p-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <label class="text-xs uppercase tracking-wider text-zinc-400">Akun Aktif</label>
-          <select id="accountSelect" onchange="changeAccount(this.value)" class="bg-zinc-950 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white outline-none"></select>
+    <!-- VIEW 1: BERANDA -->
+    <section id="view-home" class="screen-view is-active space-y-5">
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Ringkasan Portofolio</p>
+            <h2 class="text-base font-semibold text-white mt-0.5">Performa Akun Aktif</h2>
+          </div>
+          <select id="accountDropdown" onchange="selectAccount(this.value)" class="field-glass !w-auto !py-2 !px-3.5 !rounded-full text-xs font-medium"></select>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="liquid-subcard rounded-xl p-3">
-            <div class="text-[11px] text-zinc-400">Saldo Berjalan</div>
-            <div id="kpiBalance" class="text-base font-bold font-mono text-white mt-1">0</div>
+          <div class="glass-pill-card p-4">
+            <span class="text-[11px] text-zinc-400">Saldo Berjalan</span>
+            <div id="statBalance" class="text-base sm:text-lg font-bold font-mono text-white mt-1.5">0</div>
           </div>
-          <div class="liquid-subcard rounded-xl p-3">
-            <div class="text-[11px] text-zinc-400">Total Net P&amp;L</div>
-            <div id="kpiPnl" class="text-base font-bold font-mono text-emerald-400 mt-1">0</div>
+          <div class="glass-pill-card p-4">
+            <span class="text-[11px] text-zinc-400">Total Net P&amp;L</span>
+            <div id="statPnl" class="text-base sm:text-lg font-bold font-mono text-emerald-400 mt-1.5">0</div>
           </div>
-          <div class="liquid-subcard rounded-xl p-3">
-            <div class="text-[11px] text-zinc-400">Win Rate</div>
-            <div id="kpiWinrate" class="text-base font-bold font-mono text-white mt-1">0%</div>
+          <div class="glass-pill-card p-4">
+            <span class="text-[11px] text-zinc-400">Win Rate</span>
+            <div id="statWinrate" class="text-base sm:text-lg font-bold font-mono text-white mt-1.5">0%</div>
           </div>
-          <div class="liquid-subcard rounded-xl p-3">
-            <div class="text-[11px] text-zinc-400">Total Trade</div>
-            <div id="kpiCount" class="text-base font-bold font-mono text-white mt-1">0</div>
+          <div class="glass-pill-card p-4">
+            <span class="text-[11px] text-zinc-400">Jumlah Trade</span>
+            <div id="statTrades" class="text-base sm:text-lg font-bold font-mono text-white mt-1.5">0</div>
           </div>
         </div>
       </div>
 
-      <div class="liquid-glass rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-white">Tambah Akun Trading</h2>
-          <span class="text-[11px] text-zinc-400">1 Akun = 1 Tab di Sheet</span>
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-white">Akun Trading Baru</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Tiap nama akun otomatis membuat 1 tab tersendiri di Google Sheets.</p>
+          </div>
+          <span class="text-[11px] px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-zinc-300">1 Tab / Akun</span>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-          <input id="newAccountName" type="text" placeholder="Nama Akun (mis. EXNESS 1)" class="input-noir sm:col-span-2" />
-          <select id="newAccountCurrency" class="input-noir">
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="accNameInput" type="text" placeholder="Nama Akun (mis. EXNESS 1)" class="field-glass sm:col-span-2" />
+          <select id="accCurrencyInput" class="field-glass">
             <option value="USD">USD</option>
             <option value="USC">USC</option>
             <option value="IDR">IDR</option>
             <option value="IDC">IDC</option>
           </select>
-          <input id="newAccountBalance" type="number" step="any" placeholder="Saldo Awal" class="input-noir" />
+          <input id="accBalanceInput" type="number" step="any" placeholder="Saldo Awal" class="field-glass" />
         </div>
-        <button type="button" onclick="addAccount()" class="btn-motion w-full py-2.5 rounded-xl text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200">
-          + Buat Akun Baru
+
+        <button type="button" onclick="createAccount()" class="btn-glass w-full py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200">
+          + Tambahkan Akun
         </button>
       </div>
     </section>
 
-    <!-- LAYAR 2: INPUT TRADE -->
-    <section id="screen-input" class="screen-panel space-y-4">
-      <form id="tradeForm" onsubmit="submitTrade(event)" class="liquid-glass rounded-2xl p-4 space-y-3.5">
+    <!-- VIEW 2: INPUT TRADE -->
+    <section id="view-input" class="screen-view space-y-5">
+      <form id="journalForm" onsubmit="handleTradeSubmit(event)" class="glass-panel p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-semibold text-white">Catat Transaksi Baru</h2>
-          <span id="formCurrencyBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-zinc-300">USD</span>
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Entri Jurnal</p>
+            <h2 class="text-base font-semibold text-white mt-0.5">Catat Transaksi</h2>
+          </div>
+          <span id="currencyPill" class="px-3 py-1 rounded-full text-xs font-mono bg-white/[0.07] border border-white/15 text-zinc-200">USD</span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Tanggal</label>
-            <input id="tradeDate" type="date" required class="input-noir" />
+            <label class="block text-xs text-zinc-400 mb-1.5">Tanggal</label>
+            <input id="fDate" type="date" required class="field-glass" />
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Sesi</label>
-            <select id="tradeSession" class="input-noir">
+            <label class="block text-xs text-zinc-400 mb-1.5">Sesi</label>
+            <select id="fSession" class="field-glass">
               <option value="Asian">Asian</option>
               <option value="London">London</option>
               <option value="New York">New York</option>
@@ -232,91 +276,95 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Pair</label>
-            <input id="tradePair" type="text" value="XAUUSD" required class="input-noir uppercase" />
+            <label class="block text-xs text-zinc-400 mb-1.5">Pair</label>
+            <input id="fPair" type="text" value="XAUUSD" required class="field-glass uppercase" />
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Arah</label>
-            <select id="tradeDirection" class="input-noir">
+            <label class="block text-xs text-zinc-400 mb-1.5">Arah</label>
+            <select id="fDirection" class="field-glass">
               <option value="BUY">BUY</option>
               <option value="SELL">SELL</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Lot</label>
-            <input id="tradeLot" type="number" step="0.01" value="0.01" required class="input-noir" />
+            <label class="block text-xs text-zinc-400 mb-1.5">Lot</label>
+            <input id="fLot" type="number" step="0.01" value="0.01" required class="field-glass" />
           </div>
           <div>
-            <label class="block text-xs text-zinc-400 mb-1">Net P&amp;L</label>
-            <input id="tradePnl" type="number" step="any" placeholder="Contoh: 12.5 atau -5" required class="input-noir" />
+            <label class="block text-xs text-zinc-400 mb-1.5">Net P&amp;L</label>
+            <input id="fPnl" type="number" step="any" placeholder="Misal: 18.5 atau -6" required class="field-glass" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs text-zinc-400 mb-1.5">Metode / Setup</label>
-          <div id="methodChips" class="flex flex-wrap gap-1.5">
-            <button type="button" data-method="Support" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Support</button>
-            <button type="button" data-method="Resistance" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Resistance</button>
-            <button type="button" data-method="Liquidity" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Liquidity</button>
-            <button type="button" data-method="Fibonacci" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Fibonacci</button>
-            <button type="button" data-method="Order Block" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Order Block</button>
-            <button type="button" data-method="BOS" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">BOS</button>
-            <button type="button" data-method="Agresif" onclick="toggleMethod(this)" class="btn-motion method-chip px-3 py-1.5 rounded-xl text-xs border border-white/15 bg-zinc-900 text-zinc-300">Agresif</button>
+          <label class="block text-xs text-zinc-400 mb-2">Konfluensi / Metode</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-setup="Support" onclick="toggleSetup(this)" class="btn-glass method-pill">Support</button>
+            <button type="button" data-setup="Resistance" onclick="toggleSetup(this)" class="btn-glass method-pill">Resistance</button>
+            <button type="button" data-setup="Liquidity" onclick="toggleSetup(this)" class="btn-glass method-pill">Liquidity</button>
+            <button type="button" data-setup="Fibonacci" onclick="toggleSetup(this)" class="btn-glass method-pill">Fibonacci</button>
+            <button type="button" data-setup="Order Block" onclick="toggleSetup(this)" class="btn-glass method-pill">Order Block</button>
+            <button type="button" data-setup="BOS" onclick="toggleSetup(this)" class="btn-glass method-pill">BOS</button>
+            <button type="button" data-setup="Agresif" onclick="toggleSetup(this)" class="btn-glass method-pill">Agresif</button>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs text-zinc-400 mb-1">Link TradingView / Catatan (Opsional)</label>
-          <input id="tradeTv" type="text" placeholder="https://www.tradingview.com/x/..." class="input-noir" />
+          <label class="block text-xs text-zinc-400 mb-1.5">Link TradingView / Catatan</label>
+          <input id="fTv" type="text" placeholder="https://www.tradingview.com/x/..." class="field-glass" />
         </div>
 
-        <button type="submit" id="saveTradeBtn" class="btn-motion w-full py-3 rounded-xl text-xs font-bold bg-white text-zinc-950 hover:bg-zinc-200">
-          Simpan Trade &amp; Kirim ke Google Sheets
+        <button type="submit" class="btn-glass w-full py-3.5 rounded-full text-xs sm:text-sm font-bold bg-white text-zinc-950 hover:bg-zinc-200 shadow-lg shadow-white/10">
+          Simpan Transaksi
         </button>
       </form>
     </section>
 
-    <!-- LAYAR 3: RIWAYAT TRADE -->
-    <section id="screen-history" class="screen-panel space-y-3">
-      <div class="liquid-glass rounded-2xl p-4">
-        <div class="flex items-center justify-between mb-3">
-          <h2 class="text-sm font-semibold text-white">Riwayat Transaksi Akun</h2>
-          <span id="historyAccountTitle" class="text-xs text-zinc-400">Akun Utama</span>
+    <!-- VIEW 3: RIWAYAT -->
+    <section id="view-history" class="screen-view space-y-5">
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Catatan Eksekusi</p>
+            <h2 class="text-base font-semibold text-white mt-0.5">Riwayat Trade</h2>
+          </div>
+          <span id="historyBadge" class="text-xs text-zinc-400">Akun Utama</span>
         </div>
-        <div id="historyList" class="space-y-2.5"></div>
+        <div id="historyContainer" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- LAYAR 4: PENGATURAN SHEETS PRIBADI (OPSI A) -->
-    <section id="screen-sheets" class="screen-panel space-y-4">
-      <div class="liquid-glass rounded-2xl p-4 space-y-3.5">
+    <!-- VIEW 4: SHEETS -->
+    <section id="view-sheets" class="screen-view space-y-5">
+      <div class="glass-panel p-5 sm:p-6 space-y-4">
         <div>
-          <h2 class="text-sm font-semibold text-white">Koneksi Google Sheets Pribadi</h2>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">Integrasi Cloud Pribadi</p>
+          <h2 class="text-base font-semibold text-white mt-0.5">Pengaturan Google Sheets</h2>
           <p class="text-xs text-zinc-400 mt-1">
-            Setiap pengguna cukup mengisi URL Web App Apps Script dan Link Google Sheets miliknya sendiri agar data tersimpan terpisah di sheet masing-masing.
+            Simpan URL Web App Apps Script dan Link Google Sheets masing-masing pengguna agar data tetap terpisah per sheet.
           </p>
         </div>
 
         <div>
-          <label class="block text-xs text-zinc-400 mb-1">Label Pengguna / Ruang Kerja (Opsional)</label>
-          <input id="sheetUserLabel" type="text" placeholder="Contoh: Ruang Pribadi / Budi" class="input-noir" />
+          <label class="block text-xs text-zinc-400 mb-1.5">Nama Pengguna / Ruang Kerja</label>
+          <input id="cfgLabel" type="text" placeholder="Contoh: Ruang Pribadi" class="field-glass" />
         </div>
 
         <div>
-          <label class="block text-xs text-zinc-400 mb-1">URL Web App Google Apps Script (/exec)</label>
-          <input id="sheetWebAppUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="input-noir" />
+          <label class="block text-xs text-zinc-400 mb-1.5">URL Web App Google Apps Script (/exec)</label>
+          <input id="cfgExecUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="field-glass" />
         </div>
 
         <div>
-          <label class="block text-xs text-zinc-400 mb-1">Link File Google Sheets</label>
-          <input id="sheetDocUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="input-noir" />
+          <label class="block text-xs text-zinc-400 mb-1.5">Link File Google Sheets</label>
+          <input id="cfgSheetUrl" type="url" placeholder="https://docs.google.com/spreadsheets/d/.../edit" class="field-glass" />
         </div>
 
-        <div class="flex flex-wrap gap-2 pt-1">
-          <button type="button" onclick="saveSheetConfig()" class="btn-motion flex-1 py-2.5 px-4 rounded-xl text-xs font-bold bg-white text-zinc-950 hover:bg-zinc-200">
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button type="button" onclick="saveSheetSettings()" class="btn-glass flex-1 py-3 px-5 rounded-full text-xs sm:text-sm font-bold bg-white text-zinc-950 hover:bg-zinc-200">
             Simpan Koneksi
           </button>
-          <button type="button" onclick="openSheetLink()" class="btn-motion py-2.5 px-4 rounded-xl text-xs font-medium bg-zinc-900 border border-white/15 text-white">
+          <button type="button" onclick="openSheetUrl()" class="btn-glass py-3 px-5 rounded-full text-xs sm:text-sm font-medium bg-white/[0.06] border border-white/15 text-white">
             Buka Sheet ↗
           </button>
         </div>
@@ -324,27 +372,27 @@
     </section>
   </div>
 
-  <!-- Bottom Navigation Bar -->
-  <nav aria-label="Navigasi Utama" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md liquid-glass rounded-2xl px-2 py-1.5 grid grid-cols-4 gap-1 z-40">
-    <button type="button" data-nav="home" onclick="switchScreen('home')" class="btn-motion nav-item flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-semibold bg-white text-zinc-950">
-      <span>Beranda</span>
+  <!-- Floating Bottom Dock -->
+  <nav aria-label="Menu Bawah" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md glass-panel !rounded-full p-1.5 grid grid-cols-4 gap-1 z-40">
+    <button type="button" data-view="home" onclick="switchView('home')" class="btn-glass dock-btn py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950">
+      Beranda
     </button>
-    <button type="button" data-nav="input" onclick="switchScreen('input')" class="btn-motion nav-item flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white">
-      <span>Input</span>
+    <button type="button" data-view="input" onclick="switchView('input')" class="btn-glass dock-btn py-2.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white">
+      Input
     </button>
-    <button type="button" data-nav="history" onclick="switchScreen('history')" class="btn-motion nav-item flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white">
-      <span>Riwayat</span>
+    <button type="button" data-view="history" onclick="switchView('history')" class="btn-glass dock-btn py-2.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white">
+      Riwayat
     </button>
-    <button type="button" data-nav="sheets" onclick="switchScreen('sheets')" class="btn-motion nav-item flex flex-col items-center justify-center py-2 rounded-xl text-[11px] font-medium text-zinc-400 hover:text-white">
-      <span>Sheets</span>
+    <button type="button" data-view="sheets" onclick="switchView('sheets')" class="btn-glass dock-btn py-2.5 rounded-full text-xs font-medium text-zinc-400 hover:text-white">
+      Sheets
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_STATE_V1";
+    const STORE_KEY = "JURNAL_TRADING_GLASS_V1";
 
-    const defaultState = {
-      activeAccountId: "acc-1",
+    const INITIAL_STATE = {
+      activeAccountId: "acc-default",
       sheetConfig: {
         userLabel: "Ruang Pribadi",
         webAppUrl: "",
@@ -352,7 +400,7 @@
       },
       accounts: [
         {
-          id: "acc-1",
+          id: "acc-default",
           name: "Akun Utama",
           currency: "USD",
           initialBalance: 0,
@@ -361,60 +409,58 @@
       ]
     };
 
-    let state = loadState();
+    let appState = readState();
 
-    function loadState() {
+    function readState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(INITIAL_STATE);
         const parsed = JSON.parse(raw);
         return {
-          activeAccountId: parsed.activeAccountId || "acc-1",
+          activeAccountId: parsed.activeAccountId || "acc-default",
           sheetConfig: {
             userLabel: parsed.sheetConfig?.userLabel ?? "Ruang Pribadi",
             webAppUrl: parsed.sheetConfig?.webAppUrl ?? "",
             sheetUrl: parsed.sheetConfig?.sheetUrl ?? ""
           },
-          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(defaultState.accounts)
+          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(INITIAL_STATE.accounts)
         };
       } catch {
-        return structuredClone(defaultState);
+        return structuredClone(INITIAL_STATE);
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function persistState() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(appState));
     }
 
-    function showToast(message) {
-      const el = document.getElementById("statusToast");
-      el.textContent = message;
-      el.classList.remove("hidden");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        el.classList.add("hidden");
-      }, 3200);
+    function notify(msg) {
+      const box = document.getElementById("noticeBanner");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => box.classList.add("hidden"), 3200);
     }
 
-    function triggerButtonWiggle(target) {
-      const btn = target?.closest?.(".btn-motion");
+    function runSinkPopWiggle(el) {
+      const btn = el?.closest?.(".btn-glass");
       if (!btn) return;
       btn.classList.remove("is-wiggling");
       void btn.offsetWidth;
       btn.classList.add("is-wiggling");
-      setTimeout(() => btn.classList.remove("is-wiggling"), 450);
+      setTimeout(() => btn.classList.remove("is-wiggling"), 460);
     }
 
-    document.addEventListener("pointerdown", (e) => {
-      triggerButtonWiggle(e.target);
+    document.addEventListener("pointerdown", (event) => {
+      runSinkPopWiggle(event.target);
     });
 
-    function switchScreen(name) {
-      document.querySelectorAll(".screen-panel").forEach((panel) => {
-        panel.classList.toggle("is-active", panel.id === "screen-" + name);
+    function switchView(viewName) {
+      document.querySelectorAll(".screen-view").forEach((sec) => {
+        sec.classList.toggle("is-active", sec.id === "view-" + viewName);
       });
-      document.querySelectorAll(".nav-item").forEach((btn) => {
-        const active = btn.dataset.nav === name;
+      document.querySelectorAll(".dock-btn").forEach((btn) => {
+        const active = btn.dataset.view === viewName;
         btn.classList.toggle("bg-white", active);
         btn.classList.toggle("text-zinc-950", active);
         btn.classList.toggle("font-semibold", active);
@@ -423,70 +469,78 @@
       });
     }
 
-    function getActiveAccount() {
-      return state.accounts.find((a) => a.id === state.activeAccountId) || state.accounts[0];
+    function currentAccount() {
+      return appState.accounts.find((a) => a.id === appState.activeAccountId) || appState.accounts[0];
     }
 
-    function computeRunningBalance(account) {
-      const totalPnl = account.trades.reduce((acc, t) => acc + (Number(t.netPnl) || 0), 0);
-      return (Number(account.initialBalance) || 0) + totalPnl;
+    function calcBalance(acc) {
+      const sum = (acc.trades || []).reduce((total, item) => total + (Number(item.netPnl) || 0), 0);
+      return (Number(acc.initialBalance) || 0) + sum;
     }
 
-    function formatNum(num) {
-      const n = Number(num) || 0;
+    function fmtNum(val) {
+      const n = Number(val) || 0;
       return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
     }
 
-    function renderAll() {
-      const acc = getActiveAccount();
-      const select = document.getElementById("accountSelect");
-      select.innerHTML = state.accounts
-        .map((a) => `<option value="${a.id}" ${a.id === acc.id ? "selected" : ""}>${escapeHtml(a.name)} (${a.currency})</option>`)
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderUI() {
+      const acc = currentAccount();
+      const dropdown = document.getElementById("accountDropdown");
+      dropdown.innerHTML = appState.accounts
+        .map((a) => `<option value="${a.id}" ${a.id === acc.id ? "selected" : ""}>${esc(a.name)} (${a.currency})</option>`)
         .join("");
 
-      const labelText = state.sheetConfig.userLabel ? `${escapeHtml(state.sheetConfig.userLabel)} • ` : "";
-      document.getElementById("activeWorkspaceLabel").innerHTML =
-        `${labelText}Akun: <span id="headerAccountName" class="text-zinc-200 font-medium">${escapeHtml(acc.name)}</span>`;
-      document.getElementById("formCurrencyBadge").textContent = acc.currency;
-      document.getElementById("historyAccountTitle").textContent = `${acc.name} (${acc.currency})`;
+      const prefix = appState.sheetConfig.userLabel ? `${esc(appState.sheetConfig.userLabel)} • ` : "";
+      document.getElementById("workspaceSubtitle").innerHTML =
+        `${prefix}Akun: <span id="activeAccountText" class="text-zinc-200 font-medium">${esc(acc.name)}</span>`;
+      document.getElementById("currencyPill").textContent = acc.currency;
+      document.getElementById("historyBadge").textContent = `${acc.name} (${acc.currency})`;
 
-      const trades = acc.trades || [];
-      const totalPnl = trades.reduce((s, t) => s + (Number(t.netPnl) || 0), 0);
+      const list = acc.trades || [];
+      const totalPnl = list.reduce((s, t) => s + (Number(t.netPnl) || 0), 0);
       const balance = (Number(acc.initialBalance) || 0) + totalPnl;
-      const wins = trades.filter((t) => Number(t.netPnl) > 0).length;
-      const losses = trades.filter((t) => Number(t.netPnl) < 0).length;
+      const wins = list.filter((t) => Number(t.netPnl) > 0).length;
+      const losses = list.filter((t) => Number(t.netPnl) < 0).length;
       const winrate = wins + losses > 0 ? ((wins / (wins + losses)) * 100).toFixed(1) + "%" : "0%";
 
-      document.getElementById("kpiBalance").textContent = `${formatNum(balance)} ${acc.currency}`;
-      const pnlEl = document.getElementById("kpiPnl");
-      pnlEl.textContent = `${totalPnl > 0 ? "+" : ""}${formatNum(totalPnl)} ${acc.currency}`;
-      pnlEl.className = `text-base font-bold font-mono mt-1 ${totalPnl >= 0 ? "text-emerald-400" : "text-rose-400"}`;
-      document.getElementById("kpiWinrate").textContent = winrate;
-      document.getElementById("kpiCount").textContent = String(trades.length);
+      document.getElementById("statBalance").textContent = `${fmtNum(balance)} ${acc.currency}`;
+      const pnlNode = document.getElementById("statPnl");
+      pnlNode.textContent = `${totalPnl > 0 ? "+" : ""}${fmtNum(totalPnl)} ${acc.currency}`;
+      pnlNode.className = `text-base sm:text-lg font-bold font-mono mt-1.5 ${totalPnl >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      document.getElementById("statWinrate").textContent = winrate;
+      document.getElementById("statTrades").textContent = String(list.length);
 
-      const historyEl = document.getElementById("historyList");
-      if (!trades.length) {
-        historyEl.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">Belum ada transaksi tercatat di akun ini.</p>`;
+      const historyBox = document.getElementById("historyContainer");
+      if (!list.length) {
+        historyBox.innerHTML = `<p class="text-xs text-zinc-500 py-5 text-center">Belum ada transaksi pada akun ini.</p>`;
       } else {
-        historyEl.innerHTML = [...trades]
+        historyBox.innerHTML = [...list]
           .reverse()
-          .map((t) => {
-            const pnl = Number(t.netPnl) || 0;
-            const isWin = pnl > 0;
-            const isLoss = pnl < 0;
-            const badgeClass = isWin
-              ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
-              : isLoss
-              ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
-              : "bg-zinc-800 text-zinc-300 border-white/10";
+          .map((item) => {
+            const val = Number(item.netPnl) || 0;
+            const tone = val > 0
+              ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30"
+              : val < 0
+              ? "bg-rose-500/15 text-rose-300 border-rose-400/30"
+              : "bg-white/[0.06] text-zinc-300 border-white/15";
             return `
-              <div class="liquid-subcard rounded-xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-xs font-semibold text-white">${escapeHtml(t.pair)} • ${escapeHtml(t.direction)} • ${escapeHtml(String(t.lot))} Lot</div>
-                  <div class="text-[11px] text-zinc-400 mt-0.5">${escapeHtml(t.date)} • ${escapeHtml(t.session)}${t.methods ? " • " + escapeHtml(t.methods) : ""}</div>
+              <div class="glass-pill-card p-3.5 flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-semibold text-white truncate">${esc(item.pair)} • ${esc(item.direction)} • ${esc(String(item.lot))} Lot</div>
+                  <div class="text-[11px] text-zinc-400 mt-0.5 truncate">${esc(item.date)} • ${esc(item.session)}${item.methods ? " • " + esc(item.methods) : ""}</div>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border ${badgeClass}">
-                  ${pnl > 0 ? "+" : ""}${formatNum(pnl)} ${acc.currency}
+                <span class="px-3 py-1 rounded-full text-xs font-mono font-semibold border shrink-0 ${tone}">
+                  ${val > 0 ? "+" : ""}${fmtNum(val)} ${acc.currency}
                 </span>
               </div>
             `;
@@ -494,155 +548,138 @@
           .join("");
       }
 
-      document.getElementById("sheetUserLabel").value = state.sheetConfig.userLabel || "";
-      document.getElementById("sheetWebAppUrl").value = state.sheetConfig.webAppUrl || "";
-      document.getElementById("sheetDocUrl").value = state.sheetConfig.sheetUrl || "";
+      document.getElementById("cfgLabel").value = appState.sheetConfig.userLabel || "";
+      document.getElementById("cfgExecUrl").value = appState.sheetConfig.webAppUrl || "";
+      document.getElementById("cfgSheetUrl").value = appState.sheetConfig.sheetUrl || "";
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[m]));
+    function selectAccount(id) {
+      appState.activeAccountId = id;
+      persistState();
+      renderUI();
     }
 
-    function changeAccount(id) {
-      state.activeAccountId = id;
-      saveState();
-      renderAll();
-    }
+    function createAccount() {
+      const nameField = document.getElementById("accNameInput");
+      const curField = document.getElementById("accCurrencyInput");
+      const balField = document.getElementById("accBalanceInput");
 
-    function addAccount() {
-      const nameInput = document.getElementById("newAccountName");
-      const currencyInput = document.getElementById("newAccountCurrency");
-      const balanceInput = document.getElementById("newAccountBalance");
-
-      const name = nameInput.value.trim();
+      const name = nameField.value.trim();
       if (!name) {
-        showToast("Isi nama akun terlebih dahulu.");
+        notify("Masukkan nama akun terlebih dahulu.");
         return;
       }
 
-      const newAcc = {
+      const acc = {
         id: "acc-" + Date.now(),
         name,
-        currency: currencyInput.value,
-        initialBalance: Number(balanceInput.value) || 0,
+        currency: curField.value,
+        initialBalance: Number(balField.value) || 0,
         trades: []
       };
 
-      state.accounts.push(newAcc);
-      state.activeAccountId = newAcc.id;
-      saveState();
-      renderAll();
+      appState.accounts.push(acc);
+      appState.activeAccountId = acc.id;
+      persistState();
+      renderUI();
 
-      nameInput.value = "";
-      balanceInput.value = "";
-      showToast(`Akun "${name}" aktif.`);
+      nameField.value = "";
+      balField.value = "";
+      notify(`Akun "${name}" siap digunakan.`);
     }
 
-    function toggleMethod(btn) {
-      const selected = btn.dataset.selected === "1";
-      btn.dataset.selected = selected ? "0" : "1";
-      btn.classList.toggle("bg-white", !selected);
-      btn.classList.toggle("text-zinc-950", !selected);
-      btn.classList.toggle("font-semibold", !selected);
-      btn.classList.toggle("bg-zinc-900", selected);
-      btn.classList.toggle("text-zinc-300", selected);
+    function toggleSetup(btn) {
+      const active = btn.classList.toggle("is-selected");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     }
 
-    function getSelectedMethods() {
-      return Array.from(document.querySelectorAll(".method-chip"))
-        .filter((b) => b.dataset.selected === "1")
-        .map((b) => b.dataset.method)
+    function collectedSetups() {
+      return Array.from(document.querySelectorAll(".method-pill.is-selected"))
+        .map((el) => el.dataset.setup)
         .join(", ");
     }
 
-    async function submitTrade(e) {
-      e.preventDefault();
-      const acc = getActiveAccount();
-      const netPnl = Number(document.getElementById("tradePnl").value) || 0;
-      const status = netPnl > 0 ? "Win" : netPnl < 0 ? "Lose" : "BEP";
+    async function handleTradeSubmit(ev) {
+      ev.preventDefault();
+      const acc = currentAccount();
+      const pnl = Number(document.getElementById("fPnl").value) || 0;
+      const status = pnl > 0 ? "Win" : pnl < 0 ? "Lose" : "BEP";
 
-      const trade = {
-        date: document.getElementById("tradeDate").value,
-        session: document.getElementById("tradeSession").value,
-        pair: document.getElementById("tradePair").value.trim().toUpperCase(),
-        direction: document.getElementById("tradeDirection").value,
-        lot: Number(document.getElementById("tradeLot").value) || 0,
-        methods: getSelectedMethods(),
-        netPnl,
+      const entry = {
+        date: document.getElementById("fDate").value,
+        session: document.getElementById("fSession").value,
+        pair: document.getElementById("fPair").value.trim().toUpperCase(),
+        direction: document.getElementById("fDirection").value,
+        lot: Number(document.getElementById("fLot").value) || 0,
+        methods: collectedSetups(),
+        netPnl: pnl,
         status,
-        tvLink: document.getElementById("tradeTv").value.trim()
+        tvLink: document.getElementById("fTv").value.trim()
       };
 
-      acc.trades.push(trade);
-      const runningBalance = computeRunningBalance(acc);
-      saveState();
-      renderAll();
+      acc.trades.push(entry);
+      const runningBalance = calcBalance(acc);
+      persistState();
+      renderUI();
 
-      document.getElementById("tradePnl").value = "";
-      document.getElementById("tradeTv").value = "";
-      document.querySelectorAll(".method-chip").forEach((b) => {
-        b.dataset.selected = "0";
-        b.classList.remove("bg-white", "text-zinc-950", "font-semibold");
-        b.classList.add("bg-zinc-900", "text-zinc-300");
+      document.getElementById("fPnl").value = "";
+      document.getElementById("fTv").value = "";
+      document.querySelectorAll(".method-pill").forEach((el) => {
+        el.classList.remove("is-selected");
+        el.setAttribute("aria-pressed", "false");
       });
 
-      const url = (state.sheetConfig.webAppUrl || "").trim();
-      if (!url) {
-        showToast("Trade tersimpan lokal. Atur URL Apps Script di menu Sheets untuk kirim ke Sheet.");
+      const endpoint = (appState.sheetConfig.webAppUrl || "").trim();
+      if (!endpoint) {
+        notify("Transaksi tersimpan lokal. Isi URL Apps Script di tab Sheets untuk sinkronisasi.");
         return;
       }
 
       try {
-        await fetch(url, {
+        await fetch(endpoint, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             accountName: acc.name,
             currency: acc.currency,
-            date: trade.date,
-            session: trade.session,
-            pair: trade.pair,
-            direction: trade.direction,
-            lot: trade.lot,
-            methods: trade.methods,
-            netPnl: trade.netPnl,
+            date: entry.date,
+            session: entry.session,
+            pair: entry.pair,
+            direction: entry.direction,
+            lot: entry.lot,
+            methods: entry.methods,
+            netPnl: entry.netPnl,
             runningBalance,
-            status: trade.status,
-            tvLink: trade.tvLink
+            status: entry.status,
+            tvLink: entry.tvLink
           })
         });
-        showToast(`Trade terkirim ke tab "${acc.name}".`);
+        notify(`Tercatat dan dikirim ke tab "${acc.name}".`);
       } catch {
-        showToast("Gagal mengirim ke Sheet; trade tetap aman di penyimpanan lokal.");
+        notify("Gagal mengirim ke Sheet; data tetap tersimpan lokal.");
       }
     }
 
-    function saveSheetConfig() {
-      state.sheetConfig = {
-        userLabel: document.getElementById("sheetUserLabel").value.trim(),
-        webAppUrl: document.getElementById("sheetWebAppUrl").value.trim(),
-        sheetUrl: document.getElementById("sheetDocUrl").value.trim()
+    function saveSheetSettings() {
+      appState.sheetConfig = {
+        userLabel: document.getElementById("cfgLabel").value.trim(),
+        webAppUrl: document.getElementById("cfgExecUrl").value.trim(),
+        sheetUrl: document.getElementById("cfgSheetUrl").value.trim()
       };
-      saveState();
-      renderAll();
-      showToast("Pengaturan Google Sheets tersimpan.");
+      persistState();
+      renderUI();
+      notify("Koneksi Google Sheets tersimpan.");
     }
 
-    function openSheetLink() {
-      const url = (state.sheetConfig.sheetUrl || document.getElementById("sheetDocUrl")?.value || "").trim();
-      if (!url) {
-        switchScreen("sheets");
-        showToast("Masukkan Link File Google Sheets terlebih dahulu.");
+    function openSheetUrl() {
+      const target = (appState.sheetConfig.sheetUrl || document.getElementById("cfgSheetUrl")?.value || "").trim();
+      if (!target) {
+        switchView("sheets");
+        notify("Masukkan Link File Google Sheets terlebih dahulu.");
         return;
       }
-      window.open(url, "_blank", "noopener,noreferrer");
+      window.open(target, "_blank", "noopener,noreferrer");
     }
 
     if ("serviceWorker" in navigator) {
@@ -651,8 +688,8 @@
       });
     }
 
-    document.getElementById("tradeDate").valueAsDate = new Date();
-    renderAll();
+    document.getElementById("fDate").valueAsDate = new Date();
+    renderUI();
   </script>
 </body>
 </html>
