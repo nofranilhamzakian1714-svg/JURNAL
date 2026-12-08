@@ -281,8 +281,10 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .drop-photo-zone:hover {
-      border-color: rgba(255, 255, 255, 0.55);
+    .drop-photo-zone:hover,
+    .drop-photo-zone.is-dragover {
+      border-color: rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(12, 12, 16, 0.9) 100%);
     }
 
     .bottom-dock-glass {
@@ -363,7 +365,6 @@
     <div class="max-w-6xl w-full mx-auto flex-1 min-h-0 flex flex-col gap-4">
       <div id="toastBox" class="hidden fixed top-4 right-4 z-50 lg-panel !rounded-2xl px-4 py-3 text-xs font-medium text-white max-w-sm"></div>
 
-      <!-- HEADER RINGKAS -->
       <header class="lg-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div>
           <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] text-white leading-none">
@@ -387,7 +388,6 @@
         </div>
       </header>
 
-      <!-- AREA LAYAR AKTIF -->
       <main id="mainStage" class="screen-stage space-y-4">
         <!-- MENU 1: BERANDA -->
         <section id="page-beranda" class="menu-page is-current-page space-y-4">
@@ -430,7 +430,6 @@
               </div>
             </div>
 
-            <!-- 6 Metrik Utama -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-5 border-t border-white/15">
               <div class="lg-sub p-3.5">
                 <div class="text-[11px] font-medium text-zinc-400">RETURN (%)</div>
@@ -465,7 +464,7 @@
             </div>
           </div>
 
-          <!-- REKAP MINGGUAN & REKAP BULANAN (MINIMALIS CLEAN) -->
+          <!-- REKAP MINGGUAN & BULANAN -->
           <div class="lg-panel p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -478,7 +477,6 @@
               </div>
             </div>
 
-            <!-- Highlight Minggu Ini vs Bulan Ini -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="lg-sub p-4 flex items-center justify-between gap-3">
                 <div>
@@ -503,13 +501,11 @@
               </div>
             </div>
 
-            <!-- Daftar Baris Rekap Mingguan / Bulanan -->
             <div id="recapPeriodList" class="lg-sub p-3.5 space-y-2 text-xs text-zinc-400 text-center">
               Belum ada rekap transaksi.
             </div>
           </div>
 
-          <!-- KURVA EKUITAS & PERFORMA PER METODE -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div class="lg:col-span-7 lg-panel p-5 sm:p-6 space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -640,7 +636,6 @@
               </div>
             </div>
 
-            <!-- UPLOAD / TEMPEL FOTO ENTRY & HASIL TRADING MT5 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div class="drop-photo-zone p-3.5 space-y-2.5" data-slot="entry">
                 <div class="flex items-center justify-between">
@@ -648,7 +643,7 @@
                   <button type="button" onclick="clearSlotPhoto('entry')" id="clearEntryPhotoBtn" class="hidden text-[11px] text-zinc-400 hover:text-white">Hapus</button>
                 </div>
                 <label class="lg-btn w-full py-2 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer">
-                  <span>Pilih Foto / Paste (Ctrl+V)</span>
+                  <span>Pilih / Tarik / Paste (Ctrl+V)</span>
                   <input id="entryPhotoFile" type="file" accept="image/*" onchange="handlePhotoFile(event, 'entry')" class="hidden" />
                 </label>
                 <div id="entryPhotoPreviewBox" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black/50">
@@ -662,7 +657,7 @@
                   <button type="button" onclick="clearSlotPhoto('result')" id="clearResultPhotoBtn" class="hidden text-[11px] text-zinc-400 hover:text-white">Hapus</button>
                 </div>
                 <label class="lg-btn w-full py-2 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer">
-                  <span>Pilih Foto Hasil MT5</span>
+                  <span>Pilih / Tarik Foto Hasil MT5</span>
                   <input id="resultPhotoFile" type="file" accept="image/*" onchange="handlePhotoFile(event, 'result')" class="hidden" />
                 </label>
                 <div id="resultPhotoPreviewBox" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black/50">
@@ -757,7 +752,7 @@
               <div class="text-xs font-medium text-zinc-400">KONEKSI TERPISAH PER PENGGUNA</div>
               <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Google Sheets &amp; Apps Script</h2>
               <p class="text-xs text-zinc-400 mt-1">
-                Tempelkan URL Web App Apps Script dan Link Google Sheets kamu. Foto entry &amp; hasil MT5 juga otomatis terunggah ke folder Google Drive kamu jika Apps Script mendukung upload foto.
+                Tempelkan URL Web App Apps Script dan Link Google Sheets kamu. Foto entry &amp; hasil MT5 otomatis tersimpan ke folder Google Drive <strong>Jurnal_Trading_Bukti</strong> saat disinkronkan.
               </p>
             </div>
 
@@ -790,7 +785,6 @@
     </div>
   </div>
 
-  <!-- MODAL TAMBAH AKUN BARU -->
   <div id="accountModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
     <div class="lg-panel w-full max-w-md p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -824,7 +818,6 @@
     </div>
   </div>
 
-  <!-- MODAL LIGHTBOX PRATINJAU FOTO -->
   <div id="photoLightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
     <div class="lg-panel max-w-3xl w-full p-4 space-y-3" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
@@ -835,7 +828,6 @@
     </div>
   </div>
 
-  <!-- BOTTOM DOCK LIQUID GLASS MONOKROM -->
   <nav aria-label="Navigasi Menu" class="bottom-dock-glass grid grid-cols-4 gap-1">
     <button type="button" data-tab="beranda" onclick="activateMenu('beranda')" class="dock-item is-selected-tab">
       <span class="w-6 h-6 rounded-full lg-btn inline-flex items-center justify-center text-xs">⌂</span>
@@ -856,7 +848,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V9";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_FINAL_V12";
     const MENUS = ["beranda", "trade", "riwayat", "sheets"];
 
     const MT5_TV_PAIRS = [
@@ -866,6 +858,11 @@
       "EURAUD", "GBPAUD", "GBPCAD", "EURCAD", "AUDCAD", "NZDJPY",
       "BTCUSD", "ETHUSD", "US30", "NAS100", "SPX500", "USOIL"
     ];
+
+    function cloneSafe(obj) {
+      if (typeof structuredClone === "function") return structuredClone(obj);
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     const DEFAULT_DATA = {
       activeMenu: "beranda",
@@ -915,7 +912,7 @@
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
+        if (!raw) return cloneSafe(DEFAULT_DATA);
         const parsed = JSON.parse(raw);
         return {
           activeMenu: MENUS.includes(parsed.activeMenu) ? parsed.activeMenu : "beranda",
@@ -927,11 +924,15 @@
             sheetUrl: parsed.sheets?.sheetUrl ?? ""
           },
           accounts: Array.isArray(parsed.accounts) && parsed.accounts.length
-            ? parsed.accounts.map((a) => ({ ...a, lastDepositDate: a.lastDepositDate || "" }))
-            : structuredClone(DEFAULT_DATA.accounts)
+            ? parsed.accounts.map((a) => ({
+                ...a,
+                lastDepositDate: a.lastDepositDate || "",
+                trades: Array.isArray(a.trades) ? a.trades : []
+              }))
+            : cloneSafe(DEFAULT_DATA.accounts)
         };
       } catch {
-        return structuredClone(DEFAULT_DATA);
+        return cloneSafe(DEFAULT_DATA);
       }
     }
 
@@ -939,7 +940,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
       } catch {
-        showNotice("Memori lokal hampir penuh. Hapus foto lama atau sambungkan Google Sheets/Drive.");
+        showNotice("Penyimpanan lokal penuh. Hapus foto lama atau hubungkan Google Drive/Sheets.");
       }
     }
 
@@ -1163,14 +1164,6 @@
       recalcTradePreview();
     }
 
-    /**
-     * Hitungan Pip & Nilai USC/USD Akurat:
-     * - 100 pip pada 0.01 lot = 10 USC (= 0.10 USD).
-     * - XAUUSD / XAGUSD: 1 pip = 0.10 harga (100 pip = 10.00 harga = 10 USC pada 0.01 lot).
-     * - Forex 4 desimal (EURUSD, GBPUSD, dll): 1 pip = 0.0001 harga (100 pip = 0.0100 harga = 10 USC pada 0.01 lot).
-     * - Pair JPY (USDJPY, GBPJPY, dll): 1 pip = 0.01 harga (100 pip = 1.00 harga = 10 USC pada 0.01 lot).
-     * - Indeks / Kripto / Oil: 1 pip = 1.00 harga (100 pip = 100.00 harga = 10 USC pada 0.01 lot).
-     */
     function getPipSize(pairName) {
       const p = String(pairName || "").toUpperCase();
       if (p.includes("XAU") || p.includes("XAG")) return 0.1;
@@ -1207,7 +1200,6 @@
 
       const signedMove = formState.direction === "BUY" ? (effectiveExit - open) : (open - effectiveExit);
       const pips = signedMove / getPipSize(formState.pair);
-      // 100 pip pada 0.01 lot = 0.10 USD -> 1 pip pada 1.00 lot = 0.10 USD
       const usdPnl = pips * lot * 0.10;
       let estPnl = Number((usdPnl * getCurrencyScaleFromUsd(acc.currency)).toFixed(2));
       if (formState.outcome === "BEP") estPnl = 0;
@@ -1245,8 +1237,7 @@
       return Number(((Number(acc.deposit) || 0) + pnlSum).toFixed(2));
     }
 
-    /* Kompresi & Unggah Foto Entry / Hasil MT5 */
-    function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+    function compressImageToDataUrl(file, maxWidth = 880, quality = 0.7) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1308,6 +1299,21 @@
       }
     }
 
+    document.querySelectorAll(".drop-photo-zone").forEach((zone) => {
+      const slot = zone.dataset.slot;
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("is-dragover");
+      });
+      zone.addEventListener("dragleave", () => zone.classList.remove("is-dragover"));
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("is-dragover");
+        const f = e.dataTransfer?.files?.[0];
+        if (f) applyPhotoToSlot(f, slot);
+      });
+    });
+
     document.addEventListener("paste", (e) => {
       if (appData.activeMenu !== "trade") return;
       const items = e.clipboardData?.items || [];
@@ -1363,11 +1369,10 @@
       renderDashboard();
       recalcTradePreview();
 
-      clearSlotPhoto("entry");
-      clearSlotPhoto("result");
-
       const endpoint = (appData.sheets.execUrl || "").trim();
       if (!endpoint) {
+        clearSlotPhoto("entry");
+        clearSlotPhoto("result");
         showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}). Saldo: ${fmtNumber(runningBalance)} ${acc.currency}.`);
         return;
       }
@@ -1397,8 +1402,12 @@
             resultPhotoBase64: trade.resultPhoto
           })
         });
+        clearSlotPhoto("entry");
+        clearSlotPhoto("result");
         showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}) & dikirim ke "${acc.name}".`);
       } catch {
+        clearSlotPhoto("entry");
+        clearSlotPhoto("result");
         showNotice("Gagal sinkron ke Sheet; trade & foto tetap tersimpan lokal.");
       }
     }
@@ -1481,7 +1490,6 @@
       window.open(url, "_blank", "noopener,noreferrer");
     }
 
-    /* Rekap Mingguan & Bulanan */
     function getIsoWeekKey(dateStr) {
       const d = new Date(dateStr + "T00:00:00");
       if (Number.isNaN(d.getTime())) return "Unknown";
@@ -1690,13 +1698,13 @@
     function buildEvidenceCell(t) {
       const parts = [];
       if (t.entryPhoto) {
-        parts.push(`<button type="button" onclick="openLightbox('${t.entryPhoto}', 'Foto Entry (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">Entry 🖼</button>`);
+        parts.push(`<button type="button" onclick="openLightbox('${t.entryPhoto}', 'Foto Entry (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">Entry</button>`);
       }
       if (t.resultPhoto) {
-        parts.push(`<button type="button" onclick="openLightbox('${t.resultPhoto}', 'Hasil MT5 (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">MT5 🖼</button>`);
+        parts.push(`<button type="button" onclick="openLightbox('${t.resultPhoto}', 'Hasil MT5 (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">MT5</button>`);
       }
       if (t.tvLink) {
-        parts.push(`<a href="${escHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white text-[11px]">TV ↗</a>`);
+        parts.push(`<a href="${escHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white text-[11px]">TV</a>`);
       }
       return parts.length ? `<div class="flex items-center gap-1.5">${parts.join("")}</div>` : `<span class="text-zinc-500">-</span>`;
     }
@@ -1862,6 +1870,11 @@
 
     document.getElementById("tDate").valueAsDate = new Date();
     renderPairButtons();
+    switchRecapTab(appData.recapTab || "weekly");
     activateMenu(appData.activeMenu || "beranda");
     renderDashboard();
     recalcTradePreview();
+    window.addEventListener("resize", () => renderEquityCurve(getCurrentAccount()));
+  </script>
+</body>
+</html>
