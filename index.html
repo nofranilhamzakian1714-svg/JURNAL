@@ -410,7 +410,7 @@
               <div class="lg:col-span-6 lg-sub p-4 space-y-3">
                 <div class="flex items-center justify-between text-xs text-zinc-400">
                   <span class="font-medium">DEPOSIT KESELURUHAN AKUN</span>
-                  <span id="unitHintText" class="num-inter text-zinc-300">100 pip (0.01) = 10 USC</span>
+                  <span id="unitHintText" class="num-inter text-zinc-300">Gold $1.00 (0.01) = 100 USC</span>
                 </div>
                 <div class="grid grid-cols-4 gap-2">
                   <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="lg-btn lg-chip !py-1.5">USD</button>
@@ -540,7 +540,7 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <h2 class="text-lg font-semibold text-white">Catat Eksekusi Trade</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L riil sesuai satuan akun (100 pip / 0.01 = 10 USC), dan sinkron ke Sheets.</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L riil (USD / USC / IDR / IDC), dan sinkron ke Sheets.</p>
               </div>
               <button type="button" onclick="resetTradeForm()" class="lg-btn px-4 py-1.5 rounded-full text-xs font-medium">
                 Reset
@@ -745,15 +745,33 @@
           </div>
         </section>
 
-        <!-- MENU 4: SHEETS -->
+        <!-- MENU 4: SHEETS & KURS -->
         <section id="page-sheets" class="menu-page">
-          <div class="lg-panel p-5 sm:p-6 space-y-4 max-w-3xl mx-auto">
+          <div class="lg-panel p-5 sm:p-6 space-y-5 max-w-3xl mx-auto">
             <div>
-              <div class="text-xs font-medium text-zinc-400">KONEKSI TERPISAH PER PENGGUNA</div>
-              <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Google Sheets &amp; Apps Script</h2>
+              <div class="text-xs font-medium text-zinc-400">KURS OTOMATIS / MANUAL &amp; GOOGLE SHEETS</div>
+              <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Kurs &amp; Koneksi Sheets</h2>
               <p class="text-xs text-zinc-400 mt-1">
-                Tempelkan URL Web App Apps Script dan Link Google Sheets kamu. Foto entry &amp; hasil MT5 otomatis tersimpan ke folder Google Drive <strong>Jurnal_Trading_Bukti</strong> saat disinkronkan.
+                Kurs USD/IDR diambil otomatis saat aplikasi dibuka, dan bisa kamu ubah manual kapan saja.
               </p>
+            </div>
+
+            <div class="lg-sub p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-white">KURS USD / IDR (UNTUK AKUN IDR &amp; IDC)</div>
+                  <div id="fxRateStatusText" class="num-inter text-xs text-zinc-400 mt-0.5">Status: Menunggu sinkronisasi...</div>
+                </div>
+                <button type="button" onclick="fetchLiveUsdIdr(true)" class="lg-btn px-3.5 py-1.5 rounded-full text-xs font-medium">
+                  Update Otomatis
+                </button>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input id="cfgUsdIdr" type="number" step="any" placeholder="Contoh: 16000" class="lg-input num-inter flex-1" />
+                <button type="button" onclick="saveManualUsdIdr()" class="lg-btn lg-btn-solid px-4 py-2.5 rounded-full text-xs font-semibold shrink-0">
+                  Simpan Kurs Manual
+                </button>
+              </div>
             </div>
 
             <div class="space-y-3.5">
@@ -848,7 +866,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_FINAL_V12";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_FX_V13";
     const MENUS = ["beranda", "trade", "riwayat", "sheets"];
 
     const MT5_TV_PAIRS = [
@@ -868,6 +886,11 @@
       activeMenu: "beranda",
       activeId: "acc-main",
       recapTab: "weekly",
+      fx: {
+        usdToIdr: 16000,
+        source: "Bawaan",
+        updatedAt: ""
+      },
       sheets: {
         label: "Ruang Pribadi",
         execUrl: "",
@@ -914,10 +937,16 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return cloneSafe(DEFAULT_DATA);
         const parsed = JSON.parse(raw);
+        const rate = Number(parsed.fx?.usdToIdr);
         return {
           activeMenu: MENUS.includes(parsed.activeMenu) ? parsed.activeMenu : "beranda",
           activeId: parsed.activeId || "acc-main",
           recapTab: parsed.recapTab === "monthly" ? "monthly" : "weekly",
+          fx: {
+            usdToIdr: rate > 0 ? rate : 16000,
+            source: parsed.fx?.source || "Bawaan",
+            updatedAt: parsed.fx?.updatedAt || ""
+          },
           sheets: {
             label: parsed.sheets?.label ?? "Ruang Pribadi",
             execUrl: parsed.sheets?.execUrl ?? "",
@@ -1000,12 +1029,62 @@
       }[c]));
     }
 
+    function getUsdIdrRate() {
+      const r = Number(appData.fx?.usdToIdr);
+      return r > 0 ? r : 16000;
+    }
+
+    async function fetchLiveUsdIdr(notifyUser = false) {
+      try {
+        const res = await fetch("https://api.frankfurter.app/latest?from=USD&to=IDR", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const json = await res.json();
+        const rate = Number(json?.rates?.IDR);
+        if (!rate || rate <= 0) throw new Error("Rate");
+
+        appData.fx = {
+          usdToIdr: Number(rate.toFixed(2)),
+          source: "Otomatis (Frankfurter)",
+          updatedAt: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        };
+        saveData();
+        renderDashboard();
+        recalcTradePreview();
+        if (notifyUser) {
+          showNotice(`Kurs USD/IDR terupdate otomatis: Rp ${fmtNumber(appData.fx.usdToIdr)}`);
+        }
+      } catch {
+        if (notifyUser) {
+          showNotice("Gagal ambil kurs otomatis. Pakai kurs tersimpan atau isi manual.");
+        }
+      }
+    }
+
+    function saveManualUsdIdr() {
+      const val = Number(document.getElementById("cfgUsdIdr").value);
+      if (!val || val <= 0) {
+        showNotice("Masukkan kurs USD/IDR yang valid.");
+        return;
+      }
+      appData.fx = {
+        usdToIdr: Number(val.toFixed(2)),
+        source: "Manual",
+        updatedAt: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+      };
+      saveData();
+      renderDashboard();
+      recalcTradePreview();
+      showNotice(`Kurs manual USD/IDR disimpan: Rp ${fmtNumber(appData.fx.usdToIdr)}`);
+    }
+
     function updateUnitHint(currency) {
+      const rate = getUsdIdrRate();
+      const idcPerUsd = Number((rate * 0.01).toFixed(2));
       const hints = {
-        USD: "100 pip (0.01) = 0.10 USD",
-        USC: "100 pip (0.01) = 10 USC",
-        IDR: "100 pip (0.01) = 1,600 IDR",
-        IDC: "100 pip (0.01) = 16 IDC"
+        USD: "Gold $1.00 (0.01) = $1.00 USD",
+        USC: "Gold $1.00 (0.01) = 100 USC",
+        IDR: `Gold $1.00 (0.01) = ${fmtNumber(rate)} IDR`,
+        IDC: `Gold $1.00 (0.01) = ${fmtNumber(idcPerUsd)} IDC`
       };
       document.getElementById("unitHintText").textContent = hints[currency] || hints.USC;
     }
@@ -1164,19 +1243,34 @@
       recalcTradePreview();
     }
 
-    function getPipSize(pairName) {
+    /**
+     * Rumus Nilai USD Riil per 1.00 Gerak Harga pada 1.00 Lot:
+     * - XAUUSD / XAGUSD: $1.00 gerak harga pada 0.01 lot = $1.00 USD (= 100 USC).
+     *   Untuk 1.00 lot per $1.00 gerak = $100 USD -> dikali lot & signedMove = USD P&L riil.
+     * - Forex 4 desimal (EURUSD, GBPUSD, dll): 1.0000 gerak = $100,000 per 1.00 lot.
+     * - Pair JPY (USDJPY, GBPJPY, dll): 1.00 gerak = ~$1,000 per 1.00 lot.
+     * - Kripto / Indeks / Oil: 1.00 gerak = $1 per 1.00 lot.
+     *
+     * Konversi ke Mata Uang Akun:
+     * - USD : usdPnl * 1
+     * - USC : usdPnl * 100
+     * - IDR : usdPnl * kursUsdIdr
+     * - IDC : usdPnl * (kursUsdIdr * 0.01)
+     */
+    function getUsdPerPriceUnitOneLot(pairName) {
       const p = String(pairName || "").toUpperCase();
-      if (p.includes("XAU") || p.includes("XAG")) return 0.1;
-      if (p.includes("BTC") || p.includes("ETH") || p.includes("US30") || p.includes("NAS100") || p.includes("SPX500") || p.includes("OIL")) return 1.0;
-      if (p.includes("JPY")) return 0.01;
-      return 0.0001;
+      if (p.includes("XAU") || p.includes("XAG")) return 100;
+      if (p.includes("BTC") || p.includes("ETH") || p.includes("US30") || p.includes("NAS100") || p.includes("SPX500") || p.includes("OIL")) return 1;
+      if (p.includes("JPY")) return 1000;
+      return 100000;
     }
 
-    function getCurrencyScaleFromUsd(currency) {
-      if (currency === "USC") return 100;
-      if (currency === "IDR") return 16000;
-      if (currency === "IDC") return 160;
-      return 1;
+    function convertUsdToAccountCurrency(usdAmount, currency) {
+      const rate = getUsdIdrRate();
+      if (currency === "USC") return usdAmount * 100;
+      if (currency === "IDR") return usdAmount * rate;
+      if (currency === "IDC") return usdAmount * (rate * 0.01);
+      return usdAmount;
     }
 
     function calcTradeNumbers() {
@@ -1199,9 +1293,8 @@
       }
 
       const signedMove = formState.direction === "BUY" ? (effectiveExit - open) : (open - effectiveExit);
-      const pips = signedMove / getPipSize(formState.pair);
-      const usdPnl = pips * lot * 0.10;
-      let estPnl = Number((usdPnl * getCurrencyScaleFromUsd(acc.currency)).toFixed(2));
+      const usdPnl = signedMove * lot * getUsdPerPriceUnitOneLot(formState.pair);
+      let estPnl = Number(convertUsdToAccountCurrency(usdPnl, acc.currency).toFixed(2));
       if (formState.outcome === "BEP") estPnl = 0;
 
       const actualRr = riskDist > 0 ? signedMove / riskDist : 0;
@@ -1370,9 +1463,10 @@
       recalcTradePreview();
 
       const endpoint = (appData.sheets.execUrl || "").trim();
+      clearSlotPhoto("entry");
+      clearSlotPhoto("result");
+
       if (!endpoint) {
-        clearSlotPhoto("entry");
-        clearSlotPhoto("result");
         showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}). Saldo: ${fmtNumber(runningBalance)} ${acc.currency}.`);
         return;
       }
@@ -1385,6 +1479,7 @@
           body: JSON.stringify({
             accountName: acc.name,
             currency: acc.currency,
+            usdToIdrRate: getUsdIdrRate(),
             date: trade.date,
             session: trade.session,
             pair: trade.pair,
@@ -1402,12 +1497,8 @@
             resultPhotoBase64: trade.resultPhoto
           })
         });
-        clearSlotPhoto("entry");
-        clearSlotPhoto("result");
         showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}) & dikirim ke "${acc.name}".`);
       } catch {
-        clearSlotPhoto("entry");
-        clearSlotPhoto("result");
         showNotice("Gagal sinkron ke Sheet; trade & foto tetap tersimpan lokal.");
       }
     }
@@ -1854,6 +1945,11 @@
           .join("");
       }
 
+      document.getElementById("cfgUsdIdr").value = getUsdIdrRate();
+      const updLabel = appData.fx?.updatedAt ? ` • Jam ${appData.fx.updatedAt}` : "";
+      document.getElementById("fxRateStatusText").textContent =
+        `Kurs aktif: Rp ${fmtNumber(getUsdIdrRate())} / USD (${appData.fx?.source || "Bawaan"}${updLabel})`;
+
       document.getElementById("cfgLabel").value = appData.sheets.label || "";
       document.getElementById("cfgExec").value = appData.sheets.execUrl || "";
       document.getElementById("cfgSheet").value = appData.sheets.sheetUrl || "";
@@ -1874,6 +1970,7 @@
     activateMenu(appData.activeMenu || "beranda");
     renderDashboard();
     recalcTradePreview();
+    fetchLiveUsdIdr(false);
     window.addEventListener("resize", () => renderEquityCurve(getCurrentAccount()));
   </script>
 </body>
