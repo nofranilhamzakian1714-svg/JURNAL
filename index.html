@@ -99,6 +99,43 @@
       display: none;
     }
 
+    /* Scroll Pair Horizontal Liquid Glass */
+    .pair-scroll-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 9px 10px;
+      border-radius: 22px;
+      background: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(228, 228, 231, 0.04) 42%,
+        rgba(12, 12, 16, 0.86) 100%
+      );
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 0 rgba(0, 0, 0, 0.65),
+        0 12px 28px -12px rgba(0, 0, 0, 0.92);
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+    }
+
+    .pair-scroll-box::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .pair-scroll-box::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 9999px;
+    }
+
     .lg-panel {
       position: relative;
       background: var(--glass-surface);
@@ -223,6 +260,8 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .lg-chip.is-active-chip {
@@ -317,15 +356,11 @@
       <!-- HEADER RINGKAS -->
       <header class="lg-panel px-5 py-4 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full lg-sub text-[11px] font-medium tracking-wider text-zinc-300">
-            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-            NOIR LEDGER // MT5 &amp; TRADINGVIEW
-          </div>
-          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] text-white leading-none mt-2">
+          <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-[0.05em] text-white leading-none">
             TRADING JOURNAL
           </h1>
-          <p id="accountMetaText" class="text-xs text-zinc-400 mt-1">
-            Ruang Pribadi • Akun Aktif: <span id="activeAccountLabel" class="text-zinc-200 font-medium">Akun Utama (USD)</span>
+          <p id="accountMetaText" class="text-xs text-zinc-400 mt-1.5">
+            Ruang Pribadi • Akun Aktif: <span id="activeAccountLabel" class="text-zinc-200 font-medium">Akun Utama (USC)</span>
           </p>
         </div>
 
@@ -353,23 +388,23 @@
                   SALDO BERJALAN (<span id="balanceAccountTitle">AKUN UTAMA</span>)
                 </div>
                 <div id="heroBalanceDisplay" class="num-inter text-4xl sm:text-5xl font-bold text-white tracking-tight mt-1.5">
-                  1,000 USD
+                  1,000 USC
                 </div>
                 <div class="num-inter text-xs text-zinc-400 mt-2">
-                  Deposit Awal: <span id="heroDepositDisplay" class="text-zinc-200 font-medium">1,000 USD</span>
+                  Deposit Awal: <span id="heroDepositDisplay" class="text-zinc-200 font-medium">1,000 USC</span>
                   <span class="mx-1.5">•</span>
-                  Net P&amp;L: <span id="heroPnlDisplay" class="text-zinc-200 font-medium">0 USD</span>
+                  Net P&amp;L: <span id="heroPnlDisplay" class="text-zinc-200 font-medium">0 USC</span>
                 </div>
               </div>
 
               <div class="lg:col-span-6 lg-sub p-4 space-y-3">
                 <div class="flex items-center justify-between text-xs text-zinc-400">
                   <span class="font-medium">DEPOSIT KESELURUHAN AKUN</span>
-                  <span id="unitHintText" class="num-inter text-zinc-300">100 pip (0.01) = 10 USD</span>
+                  <span id="unitHintText" class="num-inter text-zinc-300">Gold 1.00 (0.01) = 1.00 USC</span>
                 </div>
                 <div class="grid grid-cols-4 gap-2">
-                  <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="lg-btn lg-chip is-active-chip !py-1.5">USD</button>
-                  <button type="button" data-cur="USC" onclick="selectCurrency('USC')" class="lg-btn lg-chip !py-1.5">USC</button>
+                  <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="lg-btn lg-chip !py-1.5">USD</button>
+                  <button type="button" data-cur="USC" onclick="selectCurrency('USC')" class="lg-btn lg-chip is-active-chip !py-1.5">USC</button>
                   <button type="button" data-cur="IDR" onclick="selectCurrency('IDR')" class="lg-btn lg-chip !py-1.5">IDR</button>
                   <button type="button" data-cur="IDC" onclick="selectCurrency('IDC')" class="lg-btn lg-chip !py-1.5">IDC</button>
                 </div>
@@ -403,13 +438,13 @@
               </div>
               <div class="lg-sub p-3.5">
                 <div class="text-[11px] font-medium text-zinc-400">EXPECTANCY</div>
-                <div id="mExpectancy" class="num-inter text-lg font-bold text-white mt-1">0 USD</div>
+                <div id="mExpectancy" class="num-inter text-lg font-bold text-white mt-1">0 USC</div>
                 <div class="num-inter text-xs text-zinc-400 mt-0.5">Avg R : 0R</div>
               </div>
               <div class="lg-sub p-3.5">
                 <div class="text-[11px] font-medium text-zinc-400">MAX DRAWDOWN</div>
                 <div id="mDd" class="num-inter text-lg font-bold text-white mt-1">0%</div>
-                <div id="mDdSub" class="num-inter text-xs text-zinc-400 mt-0.5">0 USD</div>
+                <div id="mDdSub" class="num-inter text-xs text-zinc-400 mt-0.5">0 USC</div>
               </div>
               <div class="lg-sub p-3.5">
                 <div class="text-[11px] font-medium text-zinc-400">TOTAL TRADE</div>
@@ -453,30 +488,24 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <h2 class="text-lg font-semibold text-white">Catat Eksekusi Trade</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L sesuai satuan akun, dan sinkron ke Google Sheets.</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L riil sesuai satuan akun, dan sinkron ke Google Sheets.</p>
               </div>
               <button type="button" onclick="resetTradeForm()" class="lg-btn px-4 py-1.5 rounded-full text-xs font-medium">
                 Reset
               </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
+              <div class="sm:col-span-4">
                 <label class="block text-xs font-medium text-zinc-400 mb-1.5">TANGGAL TRADE</label>
                 <input id="tDate" type="date" required class="lg-input num-inter" />
               </div>
-              <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-2">PAIR FOREX / TRADING</label>
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" data-pair="XAUUSD" onclick="selectPair('XAUUSD')" class="lg-btn lg-chip is-active-chip !py-1.5 !px-3">XAUUSD</button>
-                  <button type="button" data-pair="XAGUSD" onclick="selectPair('XAGUSD')" class="lg-btn lg-chip !py-1.5 !px-3">XAGUSD</button>
-                  <button type="button" data-pair="BTCUSD" onclick="selectPair('BTCUSD')" class="lg-btn lg-chip !py-1.5 !px-3">BTCUSD</button>
-                  <button type="button" data-pair="EURUSD" onclick="selectPair('EURUSD')" class="lg-btn lg-chip !py-1.5 !px-3">EURUSD</button>
-                  <button type="button" data-pair="GBPUSD" onclick="selectPair('GBPUSD')" class="lg-btn lg-chip !py-1.5 !px-3">GBPUSD</button>
-                  <button type="button" data-pair="USDJPY" onclick="selectPair('USDJPY')" class="lg-btn lg-chip !py-1.5 !px-3">USDJPY</button>
-                  <button type="button" data-pair="US30" onclick="selectPair('US30')" class="lg-btn lg-chip !py-1.5 !px-3">US30</button>
-                  <button type="button" data-pair="NAS100" onclick="selectPair('NAS100')" class="lg-btn lg-chip !py-1.5 !px-3">NAS100</button>
+              <div class="sm:col-span-8">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-medium text-zinc-400">PAIR MT5 &amp; TRADINGVIEW (GESER)</label>
+                  <span id="activePairBadge" class="num-inter text-xs font-semibold text-zinc-200">XAUUSD</span>
                 </div>
+                <div id="pairScrollTrack" class="pair-scroll-box"></div>
               </div>
             </div>
 
@@ -531,16 +560,16 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
               <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1.5">OPEN PRICE</label>
-                <input id="tOpen" type="number" step="any" value="3783.62" oninput="recalcTradePreview()" class="lg-input num-inter" />
+                <label class="block text-xs font-medium text-zinc-400 mb-1.5">OPEN PRICE (ENTRY)</label>
+                <input id="tOpen" type="number" step="any" value="3655.63" oninput="recalcTradePreview()" class="lg-input num-inter" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1.5">SL PRICE</label>
-                <input id="tSl" type="number" step="any" value="3788.63" oninput="recalcTradePreview()" class="lg-input num-inter" />
+                <input id="tSl" type="number" step="any" value="3604.83" oninput="recalcTradePreview()" class="lg-input num-inter" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1.5">TP PRICE</label>
-                <input id="tTp" type="number" step="any" value="3773.56" oninput="recalcTradePreview()" class="lg-input num-inter" />
+                <input id="tTp" type="number" step="any" value="3755.83" oninput="recalcTradePreview()" class="lg-input num-inter" />
               </div>
             </div>
 
@@ -576,11 +605,11 @@
               </div>
               <div>
                 <div class="text-xs font-medium text-zinc-400">EST. P&amp;L</div>
-                <div id="prevEstPnl" class="num-inter text-sm font-bold text-white mt-1">0 USD</div>
+                <div id="prevEstPnl" class="num-inter text-sm font-bold text-white mt-1">0 USC</div>
               </div>
               <div>
                 <div class="text-xs font-medium text-zinc-400">SALDO BARU</div>
-                <div id="prevNewBalance" class="num-inter text-sm font-bold text-white mt-1">1,000 USD</div>
+                <div id="prevNewBalance" class="num-inter text-sm font-bold text-white mt-1">1,000 USC</div>
               </div>
             </div>
 
@@ -596,7 +625,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 id="historyHeading" class="text-lg font-semibold text-white">Riwayat Transaksi (Akun Utama)</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Klik tautan chart TradingView untuk meninjau ulang setup entry.</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Menampilkan harga Open (Entry), SL/TP hasil, Net P&amp;L, dan saldo sesuai mata uang akun.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="exportTradesCsv()" class="lg-btn px-4 py-2 rounded-full text-xs font-medium">
@@ -609,13 +638,15 @@
             </div>
 
             <div class="overflow-x-auto lg-sub p-2">
-              <table class="w-full text-left border-collapse min-w-[780px]">
+              <table class="w-full text-left border-collapse min-w-[980px]">
                 <thead>
                   <tr class="border-b border-white/15 text-xs font-medium text-zinc-400">
                     <th class="py-3 px-3">TANGGAL</th>
                     <th class="py-3 px-3">PAIR</th>
                     <th class="py-3 px-3">SESI</th>
                     <th class="py-3 px-3">ARAH</th>
+                    <th class="py-3 px-3">OPEN (ENTRY)</th>
+                    <th class="py-3 px-3">SL / TP HASIL</th>
                     <th class="py-3 px-3">METODE</th>
                     <th class="py-3 px-3">LOT</th>
                     <th class="py-3 px-3">STATUS</th>
@@ -689,8 +720,8 @@
         <div>
           <label class="block text-xs font-medium text-zinc-400 mb-2">Mata Uang</label>
           <div id="modalCurrencyPills" class="grid grid-cols-2 gap-1.5">
-            <button type="button" data-mcur="USD" onclick="selectModalCurrency('USD')" class="lg-btn lg-chip is-active-chip !py-1.5">USD</button>
-            <button type="button" data-mcur="USC" onclick="selectModalCurrency('USC')" class="lg-btn lg-chip !py-1.5">USC</button>
+            <button type="button" data-mcur="USD" onclick="selectModalCurrency('USD')" class="lg-btn lg-chip !py-1.5">USD</button>
+            <button type="button" data-mcur="USC" onclick="selectModalCurrency('USC')" class="lg-btn lg-chip is-active-chip !py-1.5">USC</button>
             <button type="button" data-mcur="IDR" onclick="selectModalCurrency('IDR')" class="lg-btn lg-chip !py-1.5">IDR</button>
             <button type="button" data-mcur="IDC" onclick="selectModalCurrency('IDC')" class="lg-btn lg-chip !py-1.5">IDC</button>
           </div>
@@ -727,8 +758,16 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V6";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V8";
     const MENUS = ["beranda", "trade", "riwayat", "sheets"];
+
+    const MT5_TV_PAIRS = [
+      "XAUUSD", "XAGUSD",
+      "EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD",
+      "EURGBP", "EURJPY", "GBPJPY", "AUDJPY", "CADJPY", "CHFJPY",
+      "EURAUD", "GBPAUD", "GBPCAD", "EURCAD", "AUDCAD", "NZDJPY",
+      "BTCUSD", "ETHUSD", "US30", "NAS100", "SPX500", "USOIL"
+    ];
 
     const DEFAULT_DATA = {
       activeMenu: "beranda",
@@ -742,7 +781,7 @@
         {
           id: "acc-main",
           name: "Akun Utama",
-          currency: "USD",
+          currency: "USC",
           deposit: 1000,
           lastDepositDate: "",
           trades: []
@@ -755,7 +794,7 @@
       direction: "BUY",
       session: "London",
       outcome: "TP",
-      modalCurrency: "USD"
+      modalCurrency: "USC"
     };
 
     let appData = loadData();
@@ -856,12 +895,12 @@
 
     function updateUnitHint(currency) {
       const hints = {
-        USD: "100 pip (0.01) = 10 USD",
-        USC: "100 pip (0.01) = 1,000 USC",
-        IDR: "100 pip (0.01) = 160,000 IDR",
-        IDC: "100 pip (0.01) = 1,600 IDC"
+        USD: "Gold 1.00 (0.01) = 0.01 USD",
+        USC: "Gold 1.00 (0.01) = 1.00 USC",
+        IDR: "Gold 1.00 (0.01) = 160 IDR",
+        IDC: "Gold 1.00 (0.01) = 1.60 IDC"
       };
-      document.getElementById("unitHintText").textContent = hints[currency] || hints.USD;
+      document.getElementById("unitHintText").textContent = hints[currency] || hints.USC;
     }
 
     function selectCurrency(cur) {
@@ -927,7 +966,7 @@
     }
 
     function openAddAccountModal() {
-      selectModalCurrency("USD");
+      selectModalCurrency("USC");
       document.getElementById("accountModal").classList.remove("hidden");
       document.getElementById("modalAccName").focus();
     }
@@ -938,7 +977,7 @@
 
     function createNewAccount() {
       const name = document.getElementById("modalAccName").value.trim();
-      const currency = formState.modalCurrency || "USD";
+      const currency = formState.modalCurrency || "USC";
       const deposit = Number(document.getElementById("modalAccDeposit").value) || 0;
       if (!name) {
         showNotice("Isi nama akun terlebih dahulu.");
@@ -962,8 +1001,20 @@
       showNotice(`Akun "${name}" aktif.`);
     }
 
+    function renderPairButtons() {
+      const track = document.getElementById("pairScrollTrack");
+      if (!track) return;
+      track.innerHTML = MT5_TV_PAIRS
+        .map((pair) => {
+          const active = pair === formState.pair;
+          return `<button type="button" data-pair="${pair}" onclick="selectPair('${pair}')" class="lg-btn lg-chip !py-1.5 !px-3.5 ${active ? "is-active-chip" : ""}">${pair}</button>`;
+        })
+        .join("");
+    }
+
     function selectPair(pairName) {
       formState.pair = pairName;
+      document.getElementById("activePairBadge").textContent = pairName;
       document.querySelectorAll("[data-pair]").forEach((b) => {
         b.classList.toggle("is-active-chip", b.dataset.pair === pairName);
       });
@@ -1006,12 +1057,27 @@
       recalcTradePreview();
     }
 
-    function getPairPipScale(pairName) {
+    /**
+     * Perhitungan Profit & Loss Riil sesuai standar broker MT5:
+     * - XAUUSD / XAGUSD: 1.00 pergerakan harga pada 1.00 lot = 100 USD (0.01 lot = 1 USD = 100 USC).
+     *   Sehingga pada XAUUSD.vxc (USC), selisih harga 100.20 dengan 0.01 lot = 100.20 * 0.01 * 100 = +100.20 USC.
+     * - Forex 4 desimal (EURUSD, GBPUSD, dll): 1.0000 pergerakan harga pada 1.00 lot = 100,000 USD (0.01 lot = 1,000 USD = 100,000 USC).
+     * - Pair JPY (USDJPY, GBPJPY, dll): 1.00 pergerakan harga pada 1.00 lot = ~1,000 USD (0.01 lot = 10 USD = 1,000 USC).
+     * - Kripto / Indeks / Oil (BTCUSD, ETHUSD, US30, NAS100, SPX500, USOIL): 1.00 pergerakan harga pada 1.00 lot = 1 USD (0.01 lot = 0.01 USD = 1 USC).
+     */
+    function getUsdPerPriceUnitAtOneLot(pairName) {
       const p = String(pairName || "").toUpperCase();
-      if (p.includes("XAU") || p.includes("XAG")) return 10;
-      if (p.includes("BTC") || p.includes("US30") || p.includes("NAS100")) return 1;
-      if (p.includes("JPY")) return 100;
-      return 10000;
+      if (p.includes("XAU") || p.includes("XAG")) return 100;
+      if (p.includes("BTC") || p.includes("ETH") || p.includes("US30") || p.includes("NAS100") || p.includes("SPX500") || p.includes("OIL")) return 1;
+      if (p.includes("JPY")) return 1000;
+      return 100000;
+    }
+
+    function getCurrencyScaleFromUsd(currency) {
+      if (currency === "USC") return 100;
+      if (currency === "IDR") return 16000;
+      if (currency === "IDC") return 160;
+      return 1;
     }
 
     function calcTradeNumbers() {
@@ -1022,29 +1088,32 @@
       const exitVal = document.getElementById("tExit").value;
       const lot = Number(document.getElementById("tLot").value) || 0;
 
-      const pipScale = getPairPipScale(formState.pair);
-      const pipMultiplier = acc.currency === "USC" ? 100 : acc.currency === "IDR" ? 1600 : acc.currency === "IDC" ? 16 : 1;
-
       const riskDist = Math.abs(open - sl);
       const rewardDist = Math.abs(tp - open);
       const rrRatio = riskDist > 0 ? rewardDist / riskDist : 0;
 
       let effectiveExit = exitVal !== "" ? Number(exitVal) : null;
-      if (effectiveExit === null) {
+      if (effectiveExit === null || Number.isNaN(effectiveExit)) {
         if (formState.outcome === "TP") effectiveExit = tp;
         else if (formState.outcome === "SL") effectiveExit = sl;
         else effectiveExit = open;
       }
 
       const signedMove = formState.direction === "BUY" ? (effectiveExit - open) : (open - effectiveExit);
-      let estPnl = signedMove * pipScale * lot * 10 * pipMultiplier;
+      const usdPerUnitOneLot = getUsdPerPriceUnitAtOneLot(formState.pair);
+      const usdPnl = signedMove * lot * usdPerUnitOneLot;
+      let estPnl = Number((usdPnl * getCurrencyScaleFromUsd(acc.currency)).toFixed(2));
       if (formState.outcome === "BEP") estPnl = 0;
 
       const actualRr = riskDist > 0 ? signedMove / riskDist : 0;
       const currentBal = getAccountBalance(acc);
-      const newBal = currentBal + estPnl;
+      const newBal = Number((currentBal + estPnl).toFixed(2));
 
       return {
+        openPrice: open,
+        slPrice: sl,
+        tpPrice: tp,
+        exitPrice: effectiveExit,
         plannedRrText: `1 : ${rrRatio.toFixed(2).replace(/\.00$/, "")}`,
         actualRrText: `${actualRr >= 0 ? "+" : ""}${actualRr.toFixed(1)}R`,
         rrShort: `${actualRr >= 0 ? "+" : ""}${actualRr.toFixed(1)}R`,
@@ -1066,7 +1135,7 @@
 
     function getAccountBalance(acc) {
       const pnlSum = (acc.trades || []).reduce((s, t) => s + (Number(t.netPnl) || 0), 0);
-      return (Number(acc.deposit) || 0) + pnlSum;
+      return Number(((Number(acc.deposit) || 0) + pnlSum).toFixed(2));
     }
 
     async function submitTradeEntry(e) {
@@ -1080,6 +1149,11 @@
         pair: formState.pair,
         session: formState.session,
         direction: formState.direction,
+        openPrice: calc.openPrice,
+        slPrice: calc.slPrice,
+        tpPrice: calc.tpPrice,
+        exitPrice: calc.exitPrice,
+        currency: acc.currency,
         methods: getSelectedMethodsText(),
         lot: Number(document.getElementById("tLot").value) || 0,
         status: formState.outcome,
@@ -1096,7 +1170,7 @@
 
       const endpoint = (appData.sheets.execUrl || "").trim();
       if (!endpoint) {
-        showNotice("Trade tersimpan. Isi URL Apps Script di menu Sheets untuk sinkron otomatis.");
+        showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}). Saldo: ${fmtNumber(runningBalance)} ${acc.currency}.`);
         return;
       }
 
@@ -1112,6 +1186,9 @@
             session: trade.session,
             pair: trade.pair,
             direction: trade.direction,
+            openPrice: trade.openPrice,
+            slPrice: trade.slPrice,
+            tpPrice: trade.tpPrice,
             lot: trade.lot,
             methods: trade.methods,
             netPnl: trade.netPnl,
@@ -1120,7 +1197,7 @@
             tvLink: trade.tvLink
           })
         });
-        showNotice(`Trade tersimpan & dikirim ke tab "${acc.name}".`);
+        showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}) & dikirim ke "${acc.name}".`);
       } catch {
         showNotice("Gagal sinkron ke Sheet; trade tetap tersimpan lokal.");
       }
@@ -1151,7 +1228,7 @@
       saveData();
       renderDashboard();
       recalcTradePreview();
-      showNotice("Transaksi dihapus.");
+      showNotice("Transaksi dihapus & saldo diperbarui.");
     }
 
     function clearAccountTrades() {
@@ -1165,11 +1242,11 @@
 
     function exportTradesCsv() {
       const acc = getCurrentAccount();
-      const rows = [["Tanggal", "Pair", "Sesi", "Arah", "Metode", "Lot", "Status", "RR", "Net P&L", "Saldo"]];
+      const rows = [["Tanggal", "Pair", "Sesi", "Arah", "Open", "SL", "TP", "Metode", "Lot", "Status", "RR", "Net P&L", "Saldo", "Mata Uang"]];
       let bal = Number(acc.deposit) || 0;
       (acc.trades || []).forEach((t) => {
-        bal += Number(t.netPnl) || 0;
-        rows.push([t.date, t.pair, t.session, t.direction, `"${(t.methods || "").replace(/"/g, '""')}"`, t.lot, t.status, t.rr, t.netPnl, bal]);
+        bal = Number((bal + (Number(t.netPnl) || 0)).toFixed(2));
+        rows.push([t.date, t.pair, t.session, t.direction, t.openPrice ?? "", t.slPrice ?? "", t.tpPrice ?? "", `"${(t.methods || "").replace(/"/g, '""')}"`, t.lot, t.status, t.rr, t.netPnl, bal, acc.currency]);
       });
       const csv = rows.map((r) => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -1218,7 +1295,7 @@
       const base = Number(acc.deposit) || 0;
       const points = [base];
       (acc.trades || []).forEach((t) => {
-        points.push(points[points.length - 1] + (Number(t.netPnl) || 0));
+        points.push(Number((points[points.length - 1] + (Number(t.netPnl) || 0)).toFixed(2)));
       });
 
       const minV = Math.min(...points);
@@ -1278,9 +1355,22 @@
       });
     }
 
+    function formatResultLevelBadge(t) {
+      const statusUpper = String(t.status || "").toUpperCase();
+      if (statusUpper === "SL" || statusUpper === "CUT LOSS") {
+        const val = t.slPrice !== undefined && t.slPrice !== "" ? t.slPrice : (t.exitPrice ?? "-");
+        return `<span class="text-rose-300 font-medium">SL: ${escHtml(String(val))}</span>`;
+      }
+      if (statusUpper === "TP" || statusUpper === "CUT PROFIT") {
+        const val = t.tpPrice !== undefined && t.tpPrice !== "" ? t.tpPrice : (t.exitPrice ?? "-");
+        return `<span class="text-emerald-300 font-medium">TP: ${escHtml(String(val))}</span>`;
+      }
+      return `<span class="text-zinc-300">BEP: ${escHtml(String(t.openPrice ?? "-"))}</span>`;
+    }
+
     function renderDashboard() {
       const acc = getCurrentAccount();
-      const cur = acc.currency || "USD";
+      const cur = acc.currency || "USC";
       const deposit = Number(acc.deposit) || 0;
       const trades = acc.trades || [];
 
@@ -1296,7 +1386,7 @@
       document.getElementById("accountMetaText").innerHTML =
         `${prefix}Akun Aktif: <span id="activeAccountLabel" class="text-zinc-200 font-medium">${escHtml(acc.name)} (${escHtml(cur)})</span>`;
       document.getElementById("balanceAccountTitle").textContent = acc.name.toUpperCase();
-      document.getElementById("historyHeading").textContent = `Riwayat Transaksi (${acc.name})`;
+      document.getElementById("historyHeading").textContent = `Riwayat Transaksi (${acc.name} — ${cur})`;
 
       document.querySelectorAll("[data-cur]").forEach((b) => {
         b.classList.toggle("is-active-chip", b.dataset.cur === cur);
@@ -1307,8 +1397,8 @@
 
       const grossWin = trades.filter((t) => Number(t.netPnl) > 0).reduce((s, t) => s + Number(t.netPnl), 0);
       const grossLossAbs = Math.abs(trades.filter((t) => Number(t.netPnl) < 0).reduce((s, t) => s + Number(t.netPnl), 0));
-      const netPnl = grossWin - grossLossAbs;
-      const balance = deposit + netPnl;
+      const netPnl = Number((grossWin - grossLossAbs).toFixed(2));
+      const balance = Number((deposit + netPnl).toFixed(2));
       const retPct = deposit > 0 ? (netPnl / deposit) * 100 : 0;
 
       const winCount = trades.filter((t) => Number(t.netPnl) > 0).length;
@@ -1322,7 +1412,7 @@
       let running = deposit;
       let maxDdVal = 0;
       trades.forEach((t) => {
-        running += Number(t.netPnl) || 0;
+        running = Number((running + (Number(t.netPnl) || 0)).toFixed(2));
         if (running > peak) peak = running;
         const dd = peak - running;
         if (dd > maxDdVal) maxDdVal = dd;
@@ -1352,7 +1442,7 @@
           if (!methodMap[m]) methodMap[m] = { count: 0, wins: 0, pnl: 0 };
           methodMap[m].count += 1;
           if (Number(t.netPnl) > 0) methodMap[m].wins += 1;
-          methodMap[m].pnl += Number(t.netPnl) || 0;
+          methodMap[m].pnl = Number((methodMap[m].pnl + (Number(t.netPnl) || 0)).toFixed(2));
         });
       });
 
@@ -1384,12 +1474,13 @@
 
       const tbody = document.getElementById("historyTableBody");
       if (!trades.length) {
-        tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-zinc-400">Belum ada transaksi tercatat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="14" class="py-6 text-center text-zinc-400">Belum ada transaksi tercatat.</td></tr>`;
       } else {
         let runningBal = deposit;
         const rowsWithBal = trades.map((t) => {
-          runningBal += Number(t.netPnl) || 0;
-          return { ...t, calcBal: runningBal };
+          const prevBal = runningBal;
+          runningBal = Number((runningBal + (Number(t.netPnl) || 0)).toFixed(2));
+          return { ...t, prevBal, calcBal: runningBal };
         });
 
         tbody.innerHTML = [...rowsWithBal]
@@ -1406,6 +1497,8 @@
                 <td class="py-3 px-3 num-inter font-semibold text-white whitespace-nowrap">${escHtml(t.pair)}</td>
                 <td class="py-3 px-3 text-zinc-300 whitespace-nowrap">${escHtml(t.session)}</td>
                 <td class="py-3 px-3 whitespace-nowrap"><span class="lg-btn lg-chip !py-0.5 !px-2.5 text-xs">${escHtml(t.direction)}</span></td>
+                <td class="py-3 px-3 num-inter text-zinc-200 whitespace-nowrap">${escHtml(String(t.openPrice ?? "-"))}</td>
+                <td class="py-3 px-3 num-inter whitespace-nowrap">${formatResultLevelBadge(t)}</td>
                 <td class="py-3 px-3 text-zinc-300">${escHtml(t.methods || "-")}</td>
                 <td class="py-3 px-3 num-inter text-zinc-300">${escHtml(String(t.lot))}</td>
                 <td class="py-3 px-3 num-inter text-zinc-200 whitespace-nowrap">${escHtml(t.status)}</td>
@@ -1438,6 +1531,7 @@
     }
 
     document.getElementById("tDate").valueAsDate = new Date();
+    renderPairButtons();
     activateMenu(appData.activeMenu || "beranda");
     renderDashboard();
     recalcTradePreview();
