@@ -99,7 +99,6 @@
       display: none;
     }
 
-    /* Scroll Pair Horizontal Liquid Glass */
     .pair-scroll-box {
       display: flex;
       align-items: center;
@@ -275,6 +274,17 @@
         0 10px 22px -6px rgba(0, 0, 0, 0.92);
     }
 
+    .drop-photo-zone {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(10, 10, 14, 0.85) 100%);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .drop-photo-zone:hover {
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
     .bottom-dock-glass {
       position: fixed;
       bottom: 14px;
@@ -377,7 +387,7 @@
         </div>
       </header>
 
-      <!-- AREA LAYAR AKTIF (TERKUNCI PER MENU) -->
+      <!-- AREA LAYAR AKTIF -->
       <main id="mainStage" class="screen-stage space-y-4">
         <!-- MENU 1: BERANDA -->
         <section id="page-beranda" class="menu-page is-current-page space-y-4">
@@ -400,7 +410,7 @@
               <div class="lg:col-span-6 lg-sub p-4 space-y-3">
                 <div class="flex items-center justify-between text-xs text-zinc-400">
                   <span class="font-medium">DEPOSIT KESELURUHAN AKUN</span>
-                  <span id="unitHintText" class="num-inter text-zinc-300">Gold 1.00 (0.01) = 1.00 USC</span>
+                  <span id="unitHintText" class="num-inter text-zinc-300">100 pip (0.01) = 10 USC</span>
                 </div>
                 <div class="grid grid-cols-4 gap-2">
                   <button type="button" data-cur="USD" onclick="selectCurrency('USD')" class="lg-btn lg-chip !py-1.5">USD</button>
@@ -420,6 +430,7 @@
               </div>
             </div>
 
+            <!-- 6 Metrik Utama -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mt-5 pt-5 border-t border-white/15">
               <div class="lg-sub p-3.5">
                 <div class="text-[11px] font-medium text-zinc-400">RETURN (%)</div>
@@ -454,6 +465,51 @@
             </div>
           </div>
 
+          <!-- REKAP MINGGUAN & REKAP BULANAN (MINIMALIS CLEAN) -->
+          <div class="lg-panel p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-semibold text-white">Rekap Mingguan &amp; Bulanan</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Ringkasan performa bersih minggu berjalan, bulan berjalan, dan riwayat per periode.</p>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-recap="weekly" onclick="switchRecapTab('weekly')" class="lg-btn lg-chip is-active-chip !py-1.5 !px-3.5">Mingguan</button>
+                <button type="button" data-recap="monthly" onclick="switchRecapTab('monthly')" class="lg-btn lg-chip !py-1.5 !px-3.5">Bulanan</button>
+              </div>
+            </div>
+
+            <!-- Highlight Minggu Ini vs Bulan Ini -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="lg-sub p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-medium text-zinc-400">MINGGU INI</div>
+                  <div id="thisWeekPnl" class="num-inter text-xl font-bold text-white mt-1">0 USC</div>
+                  <div id="thisWeekMeta" class="num-inter text-xs text-zinc-400 mt-0.5">0 Trade • WR 0%</div>
+                </div>
+                <div class="w-24 h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="thisWeekBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="lg-sub p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-medium text-zinc-400">BULAN INI</div>
+                  <div id="thisMonthPnl" class="num-inter text-xl font-bold text-white mt-1">0 USC</div>
+                  <div id="thisMonthMeta" class="num-inter text-xs text-zinc-400 mt-0.5">0 Trade • WR 0%</div>
+                </div>
+                <div class="w-24 h-2 rounded-full bg-white/10 overflow-hidden">
+                  <div id="thisMonthBar" class="h-full bg-white rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Daftar Baris Rekap Mingguan / Bulanan -->
+            <div id="recapPeriodList" class="lg-sub p-3.5 space-y-2 text-xs text-zinc-400 text-center">
+              Belum ada rekap transaksi.
+            </div>
+          </div>
+
+          <!-- KURVA EKUITAS & PERFORMA PER METODE -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div class="lg:col-span-7 lg-panel p-5 sm:p-6 space-y-3">
               <div class="flex items-start justify-between gap-2">
@@ -488,7 +544,7 @@
             <div class="flex items-start justify-between gap-3">
               <div>
                 <h2 class="text-lg font-semibold text-white">Catat Eksekusi Trade</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L riil sesuai satuan akun, dan sinkron ke Google Sheets.</p>
+                <p class="text-xs text-zinc-400 mt-0.5">Otomatis hitung R:R, P&amp;L riil sesuai satuan akun (100 pip / 0.01 = 10 USC), dan sinkron ke Sheets.</p>
               </div>
               <button type="button" onclick="resetTradeForm()" class="lg-btn px-4 py-1.5 rounded-full text-xs font-medium">
                 Reset
@@ -565,11 +621,11 @@
               </div>
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1.5">SL PRICE</label>
-                <input id="tSl" type="number" step="any" value="3604.83" oninput="recalcTradePreview()" class="lg-input num-inter" />
+                <input id="tSl" type="number" step="any" value="3650.63" oninput="recalcTradePreview()" class="lg-input num-inter" />
               </div>
               <div>
                 <label class="block text-xs font-medium text-zinc-400 mb-1.5">TP PRICE</label>
-                <input id="tTp" type="number" step="any" value="3755.83" oninput="recalcTradePreview()" class="lg-input num-inter" />
+                <input id="tTp" type="number" step="any" value="3665.63" oninput="recalcTradePreview()" class="lg-input num-inter" />
               </div>
             </div>
 
@@ -584,8 +640,39 @@
               </div>
             </div>
 
+            <!-- UPLOAD / TEMPEL FOTO ENTRY & HASIL TRADING MT5 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="drop-photo-zone p-3.5 space-y-2.5" data-slot="entry">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-zinc-300">FOTO ENTRY (CHART / MT5)</span>
+                  <button type="button" onclick="clearSlotPhoto('entry')" id="clearEntryPhotoBtn" class="hidden text-[11px] text-zinc-400 hover:text-white">Hapus</button>
+                </div>
+                <label class="lg-btn w-full py-2 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span>Pilih Foto / Paste (Ctrl+V)</span>
+                  <input id="entryPhotoFile" type="file" accept="image/*" onchange="handlePhotoFile(event, 'entry')" class="hidden" />
+                </label>
+                <div id="entryPhotoPreviewBox" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black/50">
+                  <img id="entryPhotoPreviewImg" alt="Preview Entry" class="w-full h-32 object-cover cursor-pointer" onclick="openLightbox(this.src, 'Foto Entry')" />
+                </div>
+              </div>
+
+              <div class="drop-photo-zone p-3.5 space-y-2.5" data-slot="result">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-medium text-zinc-300">FOTO HASIL TRADING MT5</span>
+                  <button type="button" onclick="clearSlotPhoto('result')" id="clearResultPhotoBtn" class="hidden text-[11px] text-zinc-400 hover:text-white">Hapus</button>
+                </div>
+                <label class="lg-btn w-full py-2 px-3 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span>Pilih Foto Hasil MT5</span>
+                  <input id="resultPhotoFile" type="file" accept="image/*" onchange="handlePhotoFile(event, 'result')" class="hidden" />
+                </label>
+                <div id="resultPhotoPreviewBox" class="hidden rounded-xl overflow-hidden border border-white/15 bg-black/50">
+                  <img id="resultPhotoPreviewImg" alt="Preview Hasil MT5" class="w-full h-32 object-cover cursor-pointer" onclick="openLightbox(this.src, 'Foto Hasil MT5')" />
+                </div>
+              </div>
+            </div>
+
             <div>
-              <label class="block text-xs font-medium text-zinc-400 mb-1.5">LINK GAMBAR ENTRY TRADINGVIEW</label>
+              <label class="block text-xs font-medium text-zinc-400 mb-1.5">LINK CHART TRADINGVIEW (OPSIONAL)</label>
               <div class="flex items-center gap-2">
                 <input id="tTvLink" type="text" placeholder="https://www.tradingview.com/x/..." class="lg-input flex-1" />
                 <button type="button" onclick="previewTvLink()" class="lg-btn px-4 py-2.5 rounded-full text-xs font-medium shrink-0">
@@ -624,8 +711,8 @@
           <div class="lg-panel p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 id="historyHeading" class="text-lg font-semibold text-white">Riwayat Transaksi (Akun Utama)</h2>
-                <p class="text-xs text-zinc-400 mt-0.5">Menampilkan harga Open (Entry), SL/TP hasil, Net P&amp;L, dan saldo sesuai mata uang akun.</p>
+                <h2 id="historyHeading" class="text-lg font-semibold text-white">Riwayat Transaksi (Akun Utama — USC)</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Menampilkan harga Open (Entry), SL/TP hasil, foto bukti entry &amp; hasil MT5, serta saldo berjalan.</p>
               </div>
               <div class="flex items-center gap-2">
                 <button type="button" onclick="exportTradesCsv()" class="lg-btn px-4 py-2 rounded-full text-xs font-medium">
@@ -638,7 +725,7 @@
             </div>
 
             <div class="overflow-x-auto lg-sub p-2">
-              <table class="w-full text-left border-collapse min-w-[980px]">
+              <table class="w-full text-left border-collapse min-w-[1060px]">
                 <thead>
                   <tr class="border-b border-white/15 text-xs font-medium text-zinc-400">
                     <th class="py-3 px-3">TANGGAL</th>
@@ -653,7 +740,7 @@
                     <th class="py-3 px-3">R:R</th>
                     <th class="py-3 px-3">NET P&amp;L</th>
                     <th class="py-3 px-3">SALDO</th>
-                    <th class="py-3 px-3">CHART</th>
+                    <th class="py-3 px-3">BUKTI FOTO / CHART</th>
                     <th class="py-3 px-3 text-center">AKSI</th>
                   </tr>
                 </thead>
@@ -670,7 +757,7 @@
               <div class="text-xs font-medium text-zinc-400">KONEKSI TERPISAH PER PENGGUNA</div>
               <h2 class="text-lg font-semibold text-white mt-0.5">Pengaturan Google Sheets &amp; Apps Script</h2>
               <p class="text-xs text-zinc-400 mt-1">
-                Setiap pengguna menempelkan URL Web App Apps Script dan Link Google Sheets miliknya sendiri di browser masing-masing agar data tersimpan di sheet pribadi secara terpisah.
+                Tempelkan URL Web App Apps Script dan Link Google Sheets kamu. Foto entry &amp; hasil MT5 juga otomatis terunggah ke folder Google Drive kamu jika Apps Script mendukung upload foto.
               </p>
             </div>
 
@@ -737,6 +824,17 @@
     </div>
   </div>
 
+  <!-- MODAL LIGHTBOX PRATINJAU FOTO -->
+  <div id="photoLightbox" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox()">
+    <div class="lg-panel max-w-3xl w-full p-4 space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between">
+        <span id="lightboxTitle" class="text-xs font-semibold text-white">Pratinjau Bukti Trading</span>
+        <button type="button" onclick="closeLightbox()" class="lg-btn px-3.5 py-1 rounded-full text-xs">Tutup</button>
+      </div>
+      <img id="lightboxImg" alt="Bukti Trading" class="w-full max-h-[75dvh] object-contain rounded-2xl bg-black/60" />
+    </div>
+  </div>
+
   <!-- BOTTOM DOCK LIQUID GLASS MONOKROM -->
   <nav aria-label="Navigasi Menu" class="bottom-dock-glass grid grid-cols-4 gap-1">
     <button type="button" data-tab="beranda" onclick="activateMenu('beranda')" class="dock-item is-selected-tab">
@@ -758,7 +856,7 @@
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V8";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_LOCKED_V9";
     const MENUS = ["beranda", "trade", "riwayat", "sheets"];
 
     const MT5_TV_PAIRS = [
@@ -772,6 +870,7 @@
     const DEFAULT_DATA = {
       activeMenu: "beranda",
       activeId: "acc-main",
+      recapTab: "weekly",
       sheets: {
         label: "Ruang Pribadi",
         execUrl: "",
@@ -794,7 +893,9 @@
       direction: "BUY",
       session: "London",
       outcome: "TP",
-      modalCurrency: "USC"
+      modalCurrency: "USC",
+      entryPhotoData: "",
+      resultPhotoData: ""
     };
 
     let appData = loadData();
@@ -819,6 +920,7 @@
         return {
           activeMenu: MENUS.includes(parsed.activeMenu) ? parsed.activeMenu : "beranda",
           activeId: parsed.activeId || "acc-main",
+          recapTab: parsed.recapTab === "monthly" ? "monthly" : "weekly",
           sheets: {
             label: parsed.sheets?.label ?? "Ruang Pribadi",
             execUrl: parsed.sheets?.execUrl ?? "",
@@ -834,7 +936,11 @@
     }
 
     function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch {
+        showNotice("Memori lokal hampir penuh. Hapus foto lama atau sambungkan Google Sheets/Drive.");
+      }
     }
 
     function showNotice(msg) {
@@ -842,7 +948,7 @@
       box.textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(showNotice._timer);
-      showNotice._timer = setTimeout(() => box.classList.add("hidden"), 3200);
+      showNotice._timer = setTimeout(() => box.classList.add("hidden"), 3400);
     }
 
     document.addEventListener("pointerdown", (e) => {
@@ -895,10 +1001,10 @@
 
     function updateUnitHint(currency) {
       const hints = {
-        USD: "Gold 1.00 (0.01) = 0.01 USD",
-        USC: "Gold 1.00 (0.01) = 1.00 USC",
-        IDR: "Gold 1.00 (0.01) = 160 IDR",
-        IDC: "Gold 1.00 (0.01) = 1.60 IDC"
+        USD: "100 pip (0.01) = 0.10 USD",
+        USC: "100 pip (0.01) = 10 USC",
+        IDR: "100 pip (0.01) = 1,600 IDR",
+        IDC: "100 pip (0.01) = 16 IDC"
       };
       document.getElementById("unitHintText").textContent = hints[currency] || hints.USC;
     }
@@ -1058,19 +1164,19 @@
     }
 
     /**
-     * Perhitungan Profit & Loss Riil sesuai standar broker MT5:
-     * - XAUUSD / XAGUSD: 1.00 pergerakan harga pada 1.00 lot = 100 USD (0.01 lot = 1 USD = 100 USC).
-     *   Sehingga pada XAUUSD.vxc (USC), selisih harga 100.20 dengan 0.01 lot = 100.20 * 0.01 * 100 = +100.20 USC.
-     * - Forex 4 desimal (EURUSD, GBPUSD, dll): 1.0000 pergerakan harga pada 1.00 lot = 100,000 USD (0.01 lot = 1,000 USD = 100,000 USC).
-     * - Pair JPY (USDJPY, GBPJPY, dll): 1.00 pergerakan harga pada 1.00 lot = ~1,000 USD (0.01 lot = 10 USD = 1,000 USC).
-     * - Kripto / Indeks / Oil (BTCUSD, ETHUSD, US30, NAS100, SPX500, USOIL): 1.00 pergerakan harga pada 1.00 lot = 1 USD (0.01 lot = 0.01 USD = 1 USC).
+     * Hitungan Pip & Nilai USC/USD Akurat:
+     * - 100 pip pada 0.01 lot = 10 USC (= 0.10 USD).
+     * - XAUUSD / XAGUSD: 1 pip = 0.10 harga (100 pip = 10.00 harga = 10 USC pada 0.01 lot).
+     * - Forex 4 desimal (EURUSD, GBPUSD, dll): 1 pip = 0.0001 harga (100 pip = 0.0100 harga = 10 USC pada 0.01 lot).
+     * - Pair JPY (USDJPY, GBPJPY, dll): 1 pip = 0.01 harga (100 pip = 1.00 harga = 10 USC pada 0.01 lot).
+     * - Indeks / Kripto / Oil: 1 pip = 1.00 harga (100 pip = 100.00 harga = 10 USC pada 0.01 lot).
      */
-    function getUsdPerPriceUnitAtOneLot(pairName) {
+    function getPipSize(pairName) {
       const p = String(pairName || "").toUpperCase();
-      if (p.includes("XAU") || p.includes("XAG")) return 100;
-      if (p.includes("BTC") || p.includes("ETH") || p.includes("US30") || p.includes("NAS100") || p.includes("SPX500") || p.includes("OIL")) return 1;
-      if (p.includes("JPY")) return 1000;
-      return 100000;
+      if (p.includes("XAU") || p.includes("XAG")) return 0.1;
+      if (p.includes("BTC") || p.includes("ETH") || p.includes("US30") || p.includes("NAS100") || p.includes("SPX500") || p.includes("OIL")) return 1.0;
+      if (p.includes("JPY")) return 0.01;
+      return 0.0001;
     }
 
     function getCurrencyScaleFromUsd(currency) {
@@ -1100,8 +1206,9 @@
       }
 
       const signedMove = formState.direction === "BUY" ? (effectiveExit - open) : (open - effectiveExit);
-      const usdPerUnitOneLot = getUsdPerPriceUnitAtOneLot(formState.pair);
-      const usdPnl = signedMove * lot * usdPerUnitOneLot;
+      const pips = signedMove / getPipSize(formState.pair);
+      // 100 pip pada 0.01 lot = 0.10 USD -> 1 pip pada 1.00 lot = 0.10 USD
+      const usdPnl = pips * lot * 0.10;
       let estPnl = Number((usdPnl * getCurrencyScaleFromUsd(acc.currency)).toFixed(2));
       if (formState.outcome === "BEP") estPnl = 0;
 
@@ -1138,6 +1245,92 @@
       return Number(((Number(acc.deposit) || 0) + pnlSum).toFixed(2));
     }
 
+    /* Kompresi & Unggah Foto Entry / Hasil MT5 */
+    function compressImageToDataUrl(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function applyPhotoToSlot(file, slot) {
+      if (!file || !file.type.startsWith("image/")) return;
+      try {
+        const compressed = await compressImageToDataUrl(file);
+        if (slot === "entry") {
+          formState.entryPhotoData = compressed;
+          document.getElementById("entryPhotoPreviewImg").src = compressed;
+          document.getElementById("entryPhotoPreviewBox").classList.remove("hidden");
+          document.getElementById("clearEntryPhotoBtn").classList.remove("hidden");
+        } else {
+          formState.resultPhotoData = compressed;
+          document.getElementById("resultPhotoPreviewImg").src = compressed;
+          document.getElementById("resultPhotoPreviewBox").classList.remove("hidden");
+          document.getElementById("clearResultPhotoBtn").classList.remove("hidden");
+        }
+        showNotice(`Foto ${slot === "entry" ? "Entry" : "Hasil MT5"} siap disimpan.`);
+      } catch {
+        showNotice("Gagal memproses foto.");
+      }
+    }
+
+    function handlePhotoFile(event, slot) {
+      const file = event.target.files?.[0];
+      if (file) applyPhotoToSlot(file, slot);
+    }
+
+    function clearSlotPhoto(slot) {
+      if (slot === "entry") {
+        formState.entryPhotoData = "";
+        document.getElementById("entryPhotoFile").value = "";
+        document.getElementById("entryPhotoPreviewBox").classList.add("hidden");
+        document.getElementById("clearEntryPhotoBtn").classList.add("hidden");
+      } else {
+        formState.resultPhotoData = "";
+        document.getElementById("resultPhotoFile").value = "";
+        document.getElementById("resultPhotoPreviewBox").classList.add("hidden");
+        document.getElementById("clearResultPhotoBtn").classList.add("hidden");
+      }
+    }
+
+    document.addEventListener("paste", (e) => {
+      if (appData.activeMenu !== "trade") return;
+      const items = e.clipboardData?.items || [];
+      for (const item of items) {
+        if (item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          const targetSlot = !formState.entryPhotoData ? "entry" : "result";
+          applyPhotoToSlot(file, targetSlot);
+          break;
+        }
+      }
+    });
+
+    function openLightbox(src, title) {
+      document.getElementById("lightboxTitle").textContent = title || "Pratinjau Bukti Trading";
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("photoLightbox").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      document.getElementById("photoLightbox").classList.add("hidden");
+    }
+
     async function submitTradeEntry(e) {
       e.preventDefault();
       const acc = getCurrentAccount();
@@ -1159,7 +1352,9 @@
         status: formState.outcome,
         rr: calc.rrShort,
         netPnl: calc.estPnl,
-        tvLink: document.getElementById("tTvLink").value.trim()
+        tvLink: document.getElementById("tTvLink").value.trim(),
+        entryPhoto: formState.entryPhotoData || "",
+        resultPhoto: formState.resultPhotoData || ""
       };
 
       acc.trades.push(trade);
@@ -1167,6 +1362,9 @@
       saveData();
       renderDashboard();
       recalcTradePreview();
+
+      clearSlotPhoto("entry");
+      clearSlotPhoto("result");
 
       const endpoint = (appData.sheets.execUrl || "").trim();
       if (!endpoint) {
@@ -1194,18 +1392,22 @@
             netPnl: trade.netPnl,
             runningBalance,
             status: trade.status,
-            tvLink: trade.tvLink
+            tvLink: trade.tvLink,
+            entryPhotoBase64: trade.entryPhoto,
+            resultPhotoBase64: trade.resultPhoto
           })
         });
         showNotice(`Trade tersimpan (${trade.netPnl > 0 ? "+" : ""}${fmtNumber(trade.netPnl)} ${acc.currency}) & dikirim ke "${acc.name}".`);
       } catch {
-        showNotice("Gagal sinkron ke Sheet; trade tetap tersimpan lokal.");
+        showNotice("Gagal sinkron ke Sheet; trade & foto tetap tersimpan lokal.");
       }
     }
 
     function resetTradeForm() {
       document.getElementById("tExit").value = "";
       document.getElementById("tTvLink").value = "";
+      clearSlotPhoto("entry");
+      clearSlotPhoto("result");
       selectPair("XAUUSD");
       selectDirection("BUY");
       selectSession("London");
@@ -1277,6 +1479,123 @@
         return;
       }
       window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    /* Rekap Mingguan & Bulanan */
+    function getIsoWeekKey(dateStr) {
+      const d = new Date(dateStr + "T00:00:00");
+      if (Number.isNaN(d.getTime())) return "Unknown";
+      const tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = tmp.getUTCDay() || 7;
+      tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+      return `${tmp.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+    }
+
+    function getMonthKey(dateStr) {
+      return String(dateStr || "").slice(0, 7) || "Unknown";
+    }
+
+    function formatMonthLabel(ym) {
+      const [y, m] = ym.split("-");
+      const names = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+      const idx = Number(m) - 1;
+      return idx >= 0 && idx < 12 ? `${names[idx]} ${y}` : ym;
+    }
+
+    function switchRecapTab(mode) {
+      appData.recapTab = mode === "monthly" ? "monthly" : "weekly";
+      saveData();
+      document.querySelectorAll("[data-recap]").forEach((b) => {
+        b.classList.toggle("is-active-chip", b.dataset.recap === appData.recapTab);
+      });
+      renderRecapSection(getCurrentAccount());
+    }
+
+    function renderRecapSection(acc) {
+      const cur = acc.currency || "USC";
+      const trades = acc.trades || [];
+      const todayStr = getTodayKey();
+      const currentWeek = getIsoWeekKey(todayStr);
+      const currentMonth = getMonthKey(todayStr);
+
+      let weekPnl = 0, weekCount = 0, weekWins = 0;
+      let monthPnl = 0, monthCount = 0, monthWins = 0;
+
+      const weeklyBuckets = {};
+      const monthlyBuckets = {};
+
+      trades.forEach((t) => {
+        const pnl = Number(t.netPnl) || 0;
+        const wk = getIsoWeekKey(t.date);
+        const mo = getMonthKey(t.date);
+
+        if (!weeklyBuckets[wk]) weeklyBuckets[wk] = { label: `Minggu ${wk.split("-W")[1]} (${wk.split("-W")[0]})`, count: 0, wins: 0, pnl: 0 };
+        weeklyBuckets[wk].count += 1;
+        if (pnl > 0) weeklyBuckets[wk].wins += 1;
+        weeklyBuckets[wk].pnl = Number((weeklyBuckets[wk].pnl + pnl).toFixed(2));
+
+        if (!monthlyBuckets[mo]) monthlyBuckets[mo] = { label: formatMonthLabel(mo), count: 0, wins: 0, pnl: 0 };
+        monthlyBuckets[mo].count += 1;
+        if (pnl > 0) monthlyBuckets[mo].wins += 1;
+        monthlyBuckets[mo].pnl = Number((monthlyBuckets[mo].pnl + pnl).toFixed(2));
+
+        if (wk === currentWeek) {
+          weekCount += 1;
+          if (pnl > 0) weekWins += 1;
+          weekPnl = Number((weekPnl + pnl).toFixed(2));
+        }
+        if (mo === currentMonth) {
+          monthCount += 1;
+          if (pnl > 0) monthWins += 1;
+          monthPnl = Number((monthPnl + pnl).toFixed(2));
+        }
+      });
+
+      const weekWr = weekCount > 0 ? Math.round((weekWins / weekCount) * 100) : 0;
+      const monthWr = monthCount > 0 ? Math.round((monthWins / monthCount) * 100) : 0;
+
+      const wkEl = document.getElementById("thisWeekPnl");
+      wkEl.textContent = `${weekPnl > 0 ? "+" : ""}${fmtNumber(weekPnl)} ${cur}`;
+      wkEl.className = `num-inter text-xl font-bold mt-1 ${weekPnl > 0 ? "text-emerald-400" : weekPnl < 0 ? "text-rose-400" : "text-white"}`;
+      document.getElementById("thisWeekMeta").textContent = `${weekCount} Trade • WR ${weekWr}%`;
+      document.getElementById("thisWeekBar").style.width = `${weekWr}%`;
+
+      const moEl = document.getElementById("thisMonthPnl");
+      moEl.textContent = `${monthPnl > 0 ? "+" : ""}${fmtNumber(monthPnl)} ${cur}`;
+      moEl.className = `num-inter text-xl font-bold mt-1 ${monthPnl > 0 ? "text-emerald-400" : monthPnl < 0 ? "text-rose-400" : "text-white"}`;
+      document.getElementById("thisMonthMeta").textContent = `${monthCount} Trade • WR ${monthWr}%`;
+      document.getElementById("thisMonthBar").style.width = `${monthWr}%`;
+
+      const sourceMap = appData.recapTab === "monthly" ? monthlyBuckets : weeklyBuckets;
+      const keys = Object.keys(sourceMap).sort().reverse();
+      const listEl = document.getElementById("recapPeriodList");
+
+      if (!keys.length) {
+        listEl.className = "lg-sub p-3.5 text-xs text-zinc-400 text-center";
+        listEl.textContent = "Belum ada rekap transaksi.";
+        return;
+      }
+
+      listEl.className = "lg-sub p-3.5 space-y-2 text-xs";
+      listEl.innerHTML = keys
+        .map((k) => {
+          const item = sourceMap[k];
+          const wr = item.count > 0 ? Math.round((item.wins / item.count) * 100) : 0;
+          return `
+            <div class="flex items-center justify-between py-1.5 border-b border-white/10 last:border-none">
+              <div class="text-left">
+                <span class="font-semibold text-white">${escHtml(item.label)}</span>
+                <span class="num-inter text-zinc-400 ml-2">${item.count} Trade • WR ${wr}%</span>
+              </div>
+              <span class="num-inter font-semibold ${item.pnl >= 0 ? "text-emerald-400" : "text-rose-400"}">
+                ${item.pnl > 0 ? "+" : ""}${fmtNumber(item.pnl)} ${escHtml(cur)}
+              </span>
+            </div>
+          `;
+        })
+        .join("");
     }
 
     function renderEquityCurve(acc) {
@@ -1366,6 +1685,20 @@
         return `<span class="text-emerald-300 font-medium">TP: ${escHtml(String(val))}</span>`;
       }
       return `<span class="text-zinc-300">BEP: ${escHtml(String(t.openPrice ?? "-"))}</span>`;
+    }
+
+    function buildEvidenceCell(t) {
+      const parts = [];
+      if (t.entryPhoto) {
+        parts.push(`<button type="button" onclick="openLightbox('${t.entryPhoto}', 'Foto Entry (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">Entry 🖼</button>`);
+      }
+      if (t.resultPhoto) {
+        parts.push(`<button type="button" onclick="openLightbox('${t.resultPhoto}', 'Hasil MT5 (${escHtml(t.pair)})')" class="lg-btn px-2.5 py-1 rounded-full text-[11px]">MT5 🖼</button>`);
+      }
+      if (t.tvLink) {
+        parts.push(`<a href="${escHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white text-[11px]">TV ↗</a>`);
+      }
+      return parts.length ? `<div class="flex items-center gap-1.5">${parts.join("")}</div>` : `<span class="text-zinc-500">-</span>`;
     }
 
     function renderDashboard() {
@@ -1478,9 +1811,8 @@
       } else {
         let runningBal = deposit;
         const rowsWithBal = trades.map((t) => {
-          const prevBal = runningBal;
           runningBal = Number((runningBal + (Number(t.netPnl) || 0)).toFixed(2));
-          return { ...t, prevBal, calcBal: runningBal };
+          return { ...t, calcBal: runningBal };
         });
 
         tbody.innerHTML = [...rowsWithBal]
@@ -1488,9 +1820,6 @@
           .map((t) => {
             const pnl = Number(t.netPnl) || 0;
             const pnlColor = pnl > 0 ? "text-emerald-400" : pnl < 0 ? "text-rose-400" : "text-zinc-300";
-            const chartCell = t.tvLink
-              ? `<a href="${escHtml(t.tvLink)}" target="_blank" rel="noopener noreferrer" class="underline text-zinc-200 hover:text-white">Chart ↗</a>`
-              : `<span class="text-zinc-500">-</span>`;
             return `
               <tr class="hover:bg-white/[0.04]">
                 <td class="py-3 px-3 num-inter text-zinc-300 whitespace-nowrap">${escHtml(t.date)}</td>
@@ -1505,7 +1834,7 @@
                 <td class="py-3 px-3 num-inter text-zinc-300 whitespace-nowrap">${escHtml(t.rr || "0R")}</td>
                 <td class="py-3 px-3 num-inter font-semibold whitespace-nowrap ${pnlColor}">${pnl > 0 ? "+" : ""}${fmtNumber(pnl)} ${escHtml(cur)}</td>
                 <td class="py-3 px-3 num-inter font-medium text-white whitespace-nowrap">${fmtNumber(t.calcBal)} ${escHtml(cur)}</td>
-                <td class="py-3 px-3 whitespace-nowrap">${chartCell}</td>
+                <td class="py-3 px-3 whitespace-nowrap">${buildEvidenceCell(t)}</td>
                 <td class="py-3 px-3 text-center">
                   <button type="button" onclick="deleteTrade('${t.id}')" class="lg-btn px-2.5 py-1 rounded-full text-xs text-zinc-200">
                     ✕
@@ -1521,6 +1850,7 @@
       document.getElementById("cfgExec").value = appData.sheets.execUrl || "";
       document.getElementById("cfgSheet").value = appData.sheets.sheetUrl || "";
 
+      renderRecapSection(acc);
       renderEquityCurve(acc);
     }
 
@@ -1535,7 +1865,3 @@
     activateMenu(appData.activeMenu || "beranda");
     renderDashboard();
     recalcTradePreview();
-    window.addEventListener("resize", () => renderEquityCurve(getCurrentAccount()));
-  </script>
-</body>
-</html>
