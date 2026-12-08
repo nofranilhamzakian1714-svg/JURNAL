@@ -29,10 +29,10 @@
   <style>
     :root {
       --bg-void: #060608;
-      --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.068) 0%, rgba(16, 16, 20, 0.78) 45%, rgba(8, 8, 10, 0.92) 100%);
-      --glass-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(10, 10, 13, 0.75) 100%);
+      --glass-card: linear-gradient(155deg, rgba(255, 255, 255, 0.068) 0%, rgba(16, 16, 20, 0.80) 48%, rgba(8, 8, 10, 0.94) 100%);
+      --glass-inner: linear-gradient(180deg, rgba(255, 255, 255, 0.042) 0%, rgba(10, 10, 13, 0.78) 100%);
       --border-glass: rgba(255, 255, 255, 0.12);
-      --border-bright: rgba(255, 255, 255, 0.24);
+      --border-bright: rgba(255, 255, 255, 0.25);
     }
 
     * {
@@ -54,7 +54,7 @@
         radial-gradient(ellipse 90% 55% at 50% 100%, rgba(39, 39, 42, 0.28), transparent 75%);
       color: #F4F4F5;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      padding-bottom: 104px;
+      padding-bottom: 112px;
     }
 
     .noir-card {
@@ -91,7 +91,7 @@
       color: #FAFAFA;
       outline: none;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
     }
 
     .noir-input:focus {
@@ -103,18 +103,66 @@
         0 8px 22px -6px rgba(255, 255, 255, 0.14);
     }
 
+    .noir-input:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: rgba(8, 8, 10, 0.7);
+      border-color: rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Liquid Glass Bergradasi Menonjol pada Bottom Bar */
+    .bottom-liquid-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 2rem);
+      max-width: 28rem;
+      border-radius: 9999px;
+      padding: 6px;
+      background:
+        linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.22) 0%,
+          rgba(212, 212, 216, 0.10) 28%,
+          rgba(24, 24, 28, 0.72) 62%,
+          rgba(255, 255, 255, 0.18) 100%
+        );
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+        0 18px 45px -10px rgba(0, 0, 0, 0.95),
+        0 0 28px -6px rgba(255, 255, 255, 0.18);
+      z-index: 40;
+    }
+
+    .dock-active-pill {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 58%, #D4D4D8 100%) !important;
+      color: #09090B !important;
+      font-weight: 600 !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 6px 18px rgba(255, 255, 255, 0.28),
+        0 4px 10px rgba(0, 0, 0, 0.5) !important;
+    }
+
     /* Efek shadow saat tombol dipencet & dilepas */
     .press-shadow {
       position: relative;
       transition:
         transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.2s ease,
         border-color 0.2s ease,
-        color 0.2s ease;
+        color 0.2s ease,
+        opacity 0.2s ease;
     }
 
-    .press-shadow:hover {
+    .press-shadow:hover:not(:disabled) {
       border-color: var(--border-bright);
       box-shadow:
         inset 0 1px 0 0 rgba(255, 255, 255, 0.25),
@@ -122,14 +170,20 @@
         0 6px 16px -4px rgba(0, 0, 0, 0.85);
     }
 
-    .press-shadow:active,
-    .press-shadow.is-pressed-shadow {
+    .press-shadow:active:not(:disabled),
+    .press-shadow.is-pressed-shadow:not(:disabled) {
       transform: translateY(2px) scale(0.985);
       box-shadow:
-        inset 0 3px 10px rgba(0, 0, 0, 0.85),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-        0 12px 30px -4px rgba(255, 255, 255, 0.28),
-        0 8px 20px rgba(0, 0, 0, 0.95);
+        inset 0 3px 10px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+        0 14px 32px -4px rgba(255, 255, 255, 0.30),
+        0 10px 22px rgba(0, 0, 0, 0.96);
+    }
+
+    .press-shadow:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      box-shadow: none;
     }
 
     .pill-choice {
@@ -157,10 +211,10 @@
 </head>
 <body>
   <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-    <!-- Toast / Notifikasi -->
+    <!-- Toast Notifikasi -->
     <div id="toastBox" class="hidden fixed top-4 right-4 z-50 noir-card !rounded-2xl px-4 py-3 text-xs font-medium text-white border-white/25 max-w-sm"></div>
 
-    <!-- HERO / HEADER MONOKROM LIQUID GLASS -->
+    <!-- HEADER & RINGKASAN AKUN -->
     <section id="sec-overview" class="noir-card p-5 sm:p-7">
       <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-5">
         <div>
@@ -169,7 +223,7 @@
             NOIR LEDGER // MT5 &amp; TRADINGVIEW
           </div>
           <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-[0.06em] text-white leading-none mt-3">
-            JURNAL<br />TRADING
+            TRADING<br />JOURNAL
           </h1>
           <p id="accountMetaText" class="text-xs text-zinc-400 mt-2">
             Ruang Pribadi • Akun Aktif: <span id="activeAccountLabel" class="text-zinc-200 font-medium">Akun Utama (USD)</span>
@@ -190,7 +244,7 @@
         </div>
       </div>
 
-      <!-- Saldo Berjalan & Deposit Keseluruhan Akun -->
+      <!-- Saldo Berjalan & Deposit Keseluruhan Akun (Maksimal 1x Per Hari) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-6 pt-5 border-t border-white/10 items-end">
         <div class="lg:col-span-6">
           <div class="text-[11px] uppercase tracking-[0.16em] text-zinc-400">
@@ -219,9 +273,12 @@
           </div>
           <div class="flex items-center gap-2.5">
             <input id="depositInput" type="number" step="any" value="1000" class="noir-input font-mono flex-1" />
-            <button type="button" onclick="saveDeposit()" class="press-shadow px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950 shrink-0">
+            <button id="saveDepositBtn" type="button" onclick="saveDeposit()" class="press-shadow px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-zinc-950 shrink-0">
               Simpan Deposit
             </button>
+          </div>
+          <div id="depositLimitHint" class="text-[11px] text-zinc-400">
+            Batas deposit: 1 kali per hari.
           </div>
         </div>
       </div>
@@ -261,9 +318,8 @@
       </div>
     </section>
 
-    <!-- GRID UTAMA: FORM EKSEKUSI TRADE + KURVA EKUITAS & PERFORMA PER METODE -->
+    <!-- FORM EKSEKUSI TRADE + KURVA EKUITAS SALDO & PERFORMA PER METODE -->
     <div id="sec-trade" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Form Eksekusi Trade -->
       <form onsubmit="submitTradeEntry(event)" class="lg:col-span-7 noir-card p-5 sm:p-6 space-y-4">
         <div class="flex items-start justify-between gap-3">
           <div>
@@ -385,7 +441,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Kalkulasi Otomatis -->
         <div class="noir-subbox p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <div class="text-[10px] uppercase tracking-[0.14em] text-zinc-400">PLANNED R:R</div>
@@ -410,7 +465,6 @@
         </button>
       </form>
 
-      <!-- Kolom Kanan: Kurva Ekuitas Saldo & Performa Per Metode -->
       <div class="lg:col-span-5 space-y-5">
         <div class="noir-card p-5 sm:p-6 space-y-4">
           <div class="flex items-start justify-between gap-2">
@@ -549,24 +603,24 @@
     </div>
   </div>
 
-  <!-- BOTTOM NAVIGATION BAR -->
-  <nav aria-label="Navigasi Bawah" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md noir-card !rounded-full p-1.5 grid grid-cols-4 gap-1 z-40">
-    <button type="button" data-nav="sec-overview" onclick="navJump('sec-overview', this)" class="press-shadow nav-pill py-2 rounded-full text-xs font-semibold bg-white text-zinc-950">
+  <!-- BOTTOM BAR LIQUID GLASS BERGRADASI -->
+  <nav aria-label="Navigasi Bawah" class="bottom-liquid-dock grid grid-cols-4 gap-1">
+    <button type="button" data-nav="sec-overview" onclick="navJump('sec-overview', this)" class="press-shadow dock-nav-btn dock-active-pill py-2 rounded-full text-xs text-center">
       Beranda
     </button>
-    <button type="button" data-nav="sec-trade" onclick="navJump('sec-trade', this)" class="press-shadow nav-pill py-2 rounded-full text-xs font-medium text-zinc-300">
+    <button type="button" data-nav="sec-trade" onclick="navJump('sec-trade', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
       Trade
     </button>
-    <button type="button" data-nav="sec-history" onclick="navJump('sec-history', this)" class="press-shadow nav-pill py-2 rounded-full text-xs font-medium text-zinc-300">
+    <button type="button" data-nav="sec-history" onclick="navJump('sec-history', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
       Riwayat
     </button>
-    <button type="button" data-nav="sec-sheets" onclick="navJump('sec-sheets', this)" class="press-shadow nav-pill py-2 rounded-full text-xs font-medium text-zinc-300">
+    <button type="button" data-nav="sec-sheets" onclick="navJump('sec-sheets', this)" class="press-shadow dock-nav-btn py-2 rounded-full text-xs font-medium text-zinc-200 text-center">
       Sheets
     </button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "JURNAL_TRADING_NOIR_GLASS_V2";
+    const STORAGE_KEY = "JURNAL_TRADING_NOIR_GLASS_V4";
 
     const DEFAULT_DATA = {
       activeId: "acc-main",
@@ -581,6 +635,7 @@
           name: "Akun Utama",
           currency: "USD",
           deposit: 1000,
+          lastDepositDate: "",
           trades: []
         }
       ]
@@ -594,6 +649,18 @@
 
     let appData = loadData();
 
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function hasDepositedToday(acc) {
+      return Boolean(acc && acc.lastDepositDate === getTodayKey());
+    }
+
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -606,7 +673,9 @@
             execUrl: parsed.sheets?.execUrl ?? "",
             sheetUrl: parsed.sheets?.sheetUrl ?? ""
           },
-          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length ? parsed.accounts : structuredClone(DEFAULT_DATA.accounts)
+          accounts: Array.isArray(parsed.accounts) && parsed.accounts.length
+            ? parsed.accounts.map((a) => ({ ...a, lastDepositDate: a.lastDepositDate || "" }))
+            : structuredClone(DEFAULT_DATA.accounts)
         };
       } catch {
         return structuredClone(DEFAULT_DATA);
@@ -627,19 +696,19 @@
 
     document.addEventListener("pointerdown", (e) => {
       const btn = e.target?.closest?.(".press-shadow");
-      if (!btn) return;
+      if (!btn || btn.disabled) return;
       btn.classList.add("is-pressed-shadow");
       setTimeout(() => btn.classList.remove("is-pressed-shadow"), 220);
     });
 
     function navJump(sectionId, btnEl) {
-      document.querySelectorAll(".nav-pill").forEach((el) => {
-        el.classList.remove("bg-white", "text-zinc-950", "font-semibold");
-        el.classList.add("text-zinc-300", "font-medium");
+      document.querySelectorAll(".dock-nav-btn").forEach((el) => {
+        el.classList.remove("dock-active-pill");
+        el.classList.add("font-medium", "text-zinc-200");
       });
       if (btnEl) {
-        btnEl.classList.remove("text-zinc-300", "font-medium");
-        btnEl.classList.add("bg-white", "text-zinc-950", "font-semibold");
+        btnEl.classList.remove("font-medium", "text-zinc-200");
+        btnEl.classList.add("dock-active-pill");
       }
       scrollToSection(sectionId);
     }
@@ -683,20 +752,47 @@
       acc.currency = cur;
       saveData();
       renderDashboard();
+      recalcTradePreview();
+    }
+
+    function syncDepositLockUI(acc) {
+      const locked = hasDepositedToday(acc);
+      const inputEl = document.getElementById("depositInput");
+      const btnEl = document.getElementById("saveDepositBtn");
+      const hintEl = document.getElementById("depositLimitHint");
+
+      inputEl.disabled = locked;
+      btnEl.disabled = locked;
+
+      if (locked) {
+        hintEl.textContent = `Deposit hari ini (${getTodayKey()}) sudah disimpan — kolom terkunci hingga besok.`;
+        hintEl.className = "text-[11px] text-zinc-400 font-mono";
+      } else {
+        hintEl.textContent = "Batas deposit: 1 kali per hari. Setelah disimpan, kolom terkunci sampai hari berikutnya.";
+        hintEl.className = "text-[11px] text-zinc-400";
+      }
     }
 
     function saveDeposit() {
       const acc = getCurrentAccount();
+      if (hasDepositedToday(acc)) {
+        showNotice("Deposit hari ini sudah digunakan. Silakan deposit lagi besok.");
+        syncDepositLockUI(acc);
+        return;
+      }
+
       const val = Number(document.getElementById("depositInput").value);
       if (Number.isNaN(val)) {
         showNotice("Masukkan nilai deposit yang valid.");
         return;
       }
+
       acc.deposit = val;
+      acc.lastDepositDate = getTodayKey();
       saveData();
       renderDashboard();
       recalcTradePreview();
-      showNotice(`Deposit ${acc.name} diperbarui menjadi ${fmtNumber(val)} ${acc.currency}.`);
+      showNotice(`Deposit ${fmtNumber(val)} ${acc.currency} tersimpan. Kolom deposit dikunci sampai besok.`);
     }
 
     function switchAccount(id) {
@@ -724,7 +820,14 @@
         return;
       }
       const id = "acc-" + Date.now();
-      appData.accounts.push({ id, name, currency, deposit, trades: [] });
+      appData.accounts.push({
+        id,
+        name,
+        currency,
+        deposit,
+        lastDepositDate: getTodayKey(),
+        trades: []
+      });
       appData.activeId = id;
       saveData();
       closeAddAccountModal();
@@ -847,7 +950,6 @@
 
       acc.trades.push(trade);
       const runningBalance = getAccountBalance(acc);
-      trade.balanceAfter = runningBalance;
       saveData();
       renderDashboard();
       recalcTradePreview();
@@ -1056,6 +1158,7 @@
       });
       updateUnitHint(cur);
       document.getElementById("depositInput").value = deposit;
+      syncDepositLockUI(acc);
 
       const grossWin = trades.filter((t) => Number(t.netPnl) > 0).reduce((s, t) => s + Number(t.netPnl), 0);
       const grossLossAbs = Math.abs(trades.filter((t) => Number(t.netPnl) < 0).reduce((s, t) => s + Number(t.netPnl), 0));
